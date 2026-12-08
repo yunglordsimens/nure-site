@@ -21,12 +21,12 @@ export const ui = {
     'nav.lang': 'EN',
 
     // Hero
-    'hero.badge': 'QS Europe 2026 — у рейтингу',
+    'hero.badge': 'QS Europe 2026: у рейтингу',
     'hero.title.line1': 'Там, де',
     'hero.title.accent1': 'інженерія',
     'hero.title.line2': 'зустрічає',
     'hero.title.accent2': 'інновації',
-    'hero.desc': 'Один з найбільш профільних технічних університетів України — прикладні IT, радіоелектроніка та сталий розвиток у тісній співпраці з індустрією.',
+    'hero.desc': 'Один з найбільш профільних технічних університетів України: прикладні IT, радіоелектроніка та сталий розвиток у тісній співпраці з індустрією.',
     'hero.cta.programs': 'Спеціальності',
     'hero.cta.tour': 'Віртуальний тур',
 
@@ -38,9 +38,9 @@ export const ui = {
     'stats.faculties': 'Факультетів та ННІ',
 
     // Quick Links
-    'quick.title': 'Я — ...',
+    'quick.title': 'Швидкий старт',
     'quick.applicant': 'Абітурієнт',
-    'quick.applicant.desc': 'Спеціальності, вступна кампанія, подання документів — бакалаврат, магістратура, PhD.',
+    'quick.applicant.desc': 'Спеціальності, вступна кампанія та подання документів: бакалаврат, магістратура, PhD.',
     'quick.student': 'Студент',
     'quick.student.desc': 'Розклад занять, кампус, бібліотека, працевлаштування та студентське життя.',
     'quick.international': 'Іноземний студент',
@@ -89,7 +89,7 @@ export const ui = {
     'footer.distance': 'Дистанційне навчання',
 
     // Meta
-    'meta.title': 'ХНУРЕ — Харківський національний університет радіоелектроніки',
+    'meta.title': 'ХНУРЕ · Харківський національний університет радіоелектроніки',
     'meta.description': 'Один з найбільш профільних технічних університетів України. Прикладні IT, радіоелектроніка, кібербезпека та автоматизація.',
     'meta.university.full': 'Харківський національний університет радіоелектроніки',
     'meta.university.short': 'ХНУРЕ',
@@ -111,7 +111,7 @@ export const ui = {
     'hero.title.accent1': 'Engineering',
     'hero.title.line2': 'Meets',
     'hero.title.accent2': 'Innovation',
-    'hero.desc': 'One of Ukraine\'s most distinctly profiled universities — integrating applied IT, radio electronics, and sustainable engineering with real-world industry collaboration.',
+    'hero.desc': 'One of Ukraine\'s most distinctly profiled technical universities: applied IT, radio electronics, and sustainable engineering with real-world industry collaboration.',
     'hero.cta.programs': 'Explore Programs',
     'hero.cta.tour': 'Virtual Tour',
 
@@ -121,7 +121,7 @@ export const ui = {
     'stats.partners': 'Industry Partners',
     'stats.faculties': 'Faculties & Institutes',
 
-    'quick.title': 'I am a...',
+    'quick.title': 'Get Started',
     'quick.applicant': 'Prospective Student',
     'quick.applicant.desc': 'Explore programs, admission requirements, and apply for Bachelor\'s, Master\'s, or PhD degrees.',
     'quick.student': 'Current Student',
@@ -167,7 +167,7 @@ export const ui = {
     'footer.employment': 'Employment',
     'footer.distance': 'Distance Learning',
 
-    'meta.title': 'NURE — Kharkiv National University of Radio Electronics',
+    'meta.title': 'NURE · Kharkiv National University of Radio Electronics',
     'meta.description': 'One of the most distinctly profiled technical universities in Ukraine. Applied IT, radio electronics, cybersecurity, and automation.',
     'meta.university.full': 'Kharkiv National University of Radio Electronics',
     'meta.university.short': 'NURE',

@@ -5,6 +5,7 @@ export default defineConfig({
   site: 'https://nure-site.vercel.app',
   // output: 'hybrid',
   redirects: {
+    '/services': '/ecosystem',
     '/faculties/ki': '/faculties/kiit',
     '/faculties/am': '/faculties/akits',
     '/faculties/ikm': '/faculties/kb',

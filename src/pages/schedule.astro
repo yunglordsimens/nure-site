@@ -11,7 +11,7 @@ const initialLessons = (mockSchedulesByGroup[defaultGroupId] || []).filter(l => 
 const schedule = groupByDay(initialLessons, lang);
 ---
 
-<BaseLayout lang={lang} title="Розклад занять — ХНУРЕ" description="Розклад занять ХНУРЕ. Оберіть групу для перегляду.">
+<BaseLayout lang={lang} title="Розклад занять · ХНУРЕ" description="Розклад занять ХНУРЕ. Оберіть групу для перегляду.">
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
@@ -57,7 +57,7 @@ const schedule = groupByDay(initialLessons, lang);
                       <div class="text-[0.75rem] text-text-muted mt-0.5">{lesson.teacher}</div>
                     </div>
                     <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
-                      <span class={`font-mono text-[0.6rem] px-2 py-0.5 rounded ${t.color}`}>{t.uk}</span>
+                      <span class={`font-mono text-[0.6rem] px-2 py-0.5 rounded-md ${t.color}`}>{t.uk}</span>
                       <span class="font-mono text-[0.68rem] text-text-muted">{lesson.building}-{lesson.room}</span>
                     </div>
                   </div>
@@ -156,7 +156,7 @@ const schedule = groupByDay(initialLessons, lang);
               <div class="text-[0.75rem] text-text-muted mt-0.5">${lesson.teacher}</div>
             </div>
             <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
-              <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded ${tm.color}">${tm.label}</span>
+              <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded-md ${tm.color}">${tm.label}</span>
               <span class="font-mono text-[0.68rem] text-text-muted">${lesson.building}-${lesson.room}</span>
             </div>
           </div>`;

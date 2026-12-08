@@ -1,6 +1,6 @@
 ---
 /**
- * Web Vitals monitoring — tracks CLS, FID, LCP, FCP, TTFB.
+ * Web Vitals monitoring: tracks CLS, INP, LCP, FCP, TTFB.
  * Logs to console in dev, can POST to analytics endpoint in production.
  * Add <WebVitals /> before </body> in BaseLayout.
  */
@@ -12,7 +12,7 @@
 
     const vitals: Record<string, number> = {};
 
-    // LCP — Largest Contentful Paint
+    // LCP: Largest Contentful Paint
     try {
       new PerformanceObserver((list) => {
         const entries = list.getEntries();
@@ -21,7 +21,7 @@
       }).observe({ type: 'largest-contentful-paint', buffered: true });
     } catch {}
 
-    // INP — Interaction to Next Paint (replaces deprecated FID)
+    // INP: Interaction to Next Paint (replaces deprecated FID)
     try {
       let worstInp = 0;
       new PerformanceObserver((list) => {
@@ -34,7 +34,7 @@
       }).observe({ type: 'event', durationThreshold: 40, buffered: true } as PerformanceObserverInit);
     } catch {}
 
-    // CLS — Cumulative Layout Shift
+    // CLS: Cumulative Layout Shift
     try {
       let cls = 0;
       new PerformanceObserver((list) => {
@@ -45,7 +45,7 @@
       }).observe({ type: 'layout-shift', buffered: true });
     } catch {}
 
-    // FCP — First Contentful Paint
+    // FCP: First Contentful Paint
     try {
       new PerformanceObserver((list) => {
         const entry = list.getEntries()[0];
@@ -53,7 +53,7 @@
       }).observe({ type: 'paint', buffered: true });
     } catch {}
 
-    // TTFB — Time to First Byte
+    // TTFB: Time to First Byte
     try {
       const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
       if (nav) vitals.ttfb = Math.round(nav.responseStart);

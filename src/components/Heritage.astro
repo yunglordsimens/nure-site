@@ -6,8 +6,8 @@ const { lang = 'uk' } = Astro.props;
 ---
 
 <section class="py-14 md:py-16 px-6 lg:px-8 border-b border-border fade-in-up">
-  <div class="max-w-[1320px] mx-auto grid grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
-    <div class="font-mono text-[4rem] md:text-[4.5rem] font-extrabold text-nure-blue leading-none tracking-tight">
+  <div class="max-w-[1320px] mx-auto grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 sm:gap-10 items-start sm:items-center">
+    <div class="font-mono tabular-nums text-[3.25rem] sm:text-[4rem] md:text-[4.5rem] font-extrabold text-nure-blue leading-none tracking-tight">
       1930
     </div>
     <div>
@@ -19,8 +19,8 @@ const { lang = 'uk' } = Astro.props;
       </h2>
       <p class="text-[0.92rem] text-text-secondary leading-relaxed max-w-[560px]">
         {lang === 'uk'
-          ? 'Від Харківського інституту інженерів будівництва до сучасного університету радіоелектроніки — ХНУРЕ пройшов шлях трансформації, зберігаючи головне: підготовку інженерів, які створюють технології, що працюють.'
-          : 'From the Kharkiv Institute of Civil Engineering to a modern university of radio electronics — NURE has undergone a transformation while preserving what matters: training engineers who build technology that works.'}
+          ? 'Від Харківського інституту інженерів будівництва до сучасного університету радіоелектроніки: ХНУРЕ пройшов шлях трансформації, зберігаючи головне: підготовку інженерів, які створюють технології, що працюють.'
+          : 'From the Kharkiv Institute of Civil Engineering to a modern university of radio electronics, NURE has evolved while preserving what matters: training engineers who build technology that works.'}
       </p>
     </div>
   </div>

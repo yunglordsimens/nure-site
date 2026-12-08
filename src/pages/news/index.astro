@@ -12,7 +12,7 @@ const featured = allArticles[0];
 const rest = allArticles.slice(1);
 ---
 
-<BaseLayout lang={lang} title="Новини — ХНУРЕ" description="Останні новини ХНУРЕ.">
+<BaseLayout lang={lang} title="Новини · ХНУРЕ" description="Останні новини ХНУРЕ.">
   <Header lang={lang} />
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
@@ -24,7 +24,7 @@ const rest = allArticles.slice(1);
       {featured && (
         <a href={`/news/${featured.slug}`} class="block group mt-10 mb-8">
           <div class="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
-            <div class="rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
+            <div class="rounded-lg overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
               {featured.image ? (
                 <img src={featured.image} alt={featured.imageCaption || featured.title} class="w-full h-full object-cover object-top" loading="lazy" />
               ) : (
@@ -33,7 +33,7 @@ const rest = allArticles.slice(1);
             </div>
             <div>
               <div class="flex items-center gap-3 mb-3">
-                <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-[3px] border border-nure-blue-border text-nure-blue">{tagLabels[featured.tag] || featured.tag}</span>
+                <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-md border border-nure-blue-border text-nure-blue">{tagLabels[featured.tag] || featured.tag}</span>
                 <span class="font-mono text-[0.72rem] text-text-muted">{formatDate(featured.date, lang)}</span>
               </div>
               <h2 class="text-[1.35rem] font-bold leading-snug tracking-tight mb-2 group-hover:text-nure-blue transition-colors">{featured.title}</h2>

@@ -15,7 +15,7 @@ function formatDate(d: string): string {
 }
 ---
 
-<BaseLayout lang={lang} title="Календар подій — ХНУРЕ" description="Заходи, конференції, хакатони та академічні події ХНУРЕ.">
+<BaseLayout lang={lang} title="Календар подій · ХНУРЕ" description="Заходи, конференції, хакатони та академічні події ХНУРЕ.">
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
@@ -61,7 +61,7 @@ function formatDate(d: string): string {
                     <h3 class="text-[0.95rem] font-semibold">{event.title.uk}</h3>
                     {event.description && <p class="text-[0.82rem] text-text-secondary mt-1">{event.description.uk}</p>}
                     <div class="flex flex-wrap gap-3 mt-2 text-[0.72rem] text-text-muted font-mono">
-                      <span>{formatDate(event.date)}{event.endDate ? ` — ${formatDate(event.endDate)}` : ''}</span>
+                      <span>{formatDate(event.date)}{event.endDate ? ` – ${formatDate(event.endDate)}` : ''}</span>
                       {event.location && <span>{event.location}</span>}
                     </div>
                   </div>

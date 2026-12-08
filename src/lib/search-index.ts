@@ -149,12 +149,12 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
   // 5. Core pages & high-intent student/applicant synonyms
   const corePages: SearchEntry[] = [
     {
-      title: lang === 'uk' ? 'Єдина екосистема ХНУРЕ' : 'Unified NURE Ecosystem',
+      title: lang === 'uk' ? 'Сервіси ХНУРЕ' : 'NURE Services',
       subtitle: '/ecosystem',
       url: '/ecosystem',
       group: 'pages',
       badge: 'Усі сервіси',
-      tags: 'екосистема сервіси сайти хнуре moodle cist elar кнмз бібліотека на ладоні всі сайти',
+      tags: 'сервіси екосистема сайти хнуре moodle cist elar кнмз бібліотека',
     },
     {
       title: lang === 'uk' ? 'Вступна кампанія та вимоги' : 'Admissions & Requirements',

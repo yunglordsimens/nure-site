@@ -20,7 +20,7 @@ const initialOsmUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${in
 const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initial.lat},${initial.lng}`;
 ---
 
-<BaseLayout lang={lang} title="Кампус — ХНУРЕ" description="Корпуси, гуртожитки та інфраструктура кампусу ХНУРЕ у Харкові.">
+<BaseLayout lang={lang} title="Кампус · ХНУРЕ" description="Корпуси, гуртожитки та інфраструктура кампусу ХНУРЕ у Харкові.">
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
@@ -36,7 +36,7 @@ const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initi
       </div>
 
       <div class="py-8">
-        <div class="bg-surface-sunken rounded-xl p-4 sm:p-6 mb-8 border border-border">
+        <div class="bg-surface-sunken rounded-lg p-4 sm:p-6 mb-8 border border-border">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex flex-wrap gap-1.5" role="group" aria-label="Оберіть корпус на карті">
               {buildings.map((b, idx) => (
@@ -98,7 +98,7 @@ const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initi
                 {b.faculties.length > 0 && (
                   <div class="flex flex-wrap gap-1.5 mb-2">
                     {b.faculties.map(f => (
-                      <a href={`/faculties/${f.slug}`} class="font-mono text-[0.62rem] px-2 py-0.5 bg-nure-blue/10 text-nure-blue rounded hover:bg-nure-blue hover:text-white transition-colors">{f.label}</a>
+                      <a href={`/faculties/${f.slug}`} class="font-mono text-[0.62rem] px-2 py-0.5 bg-nure-blue/10 text-nure-blue rounded-md hover:bg-nure-blue hover:text-white transition-colors">{f.label}</a>
                     ))}
                   </div>
                 )}
@@ -121,11 +121,11 @@ const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initi
         <div class="grid md:grid-cols-2 gap-6 text-[0.88rem] text-text-secondary">
           <div>
             <div class="font-semibold text-text-primary mb-1">Метро</div>
-            <p>Станція «Наукова» (лінія 2) — 5 хвилин пішки до головного корпусу.</p>
+            <p>Станція «Наукова» (лінія 2): 5 хвилин пішки до головного корпусу.</p>
           </div>
           <div>
             <div class="font-semibold text-text-primary mb-1">Автобус/Тролейбус</div>
-            <p>Зупинка «Проспект Науки» — маршрути №35, 40, 47, тролейбуси №2, 3.</p>
+            <p>Зупинка «Проспект Науки»: маршрути №35, 40, 47, тролейбуси №2, 3.</p>
           </div>
         </div>
       </section>

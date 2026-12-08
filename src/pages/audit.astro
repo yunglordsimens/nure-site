@@ -44,18 +44,18 @@ const pages = [
   { url: '/', name: 'Головна (UA)', type: 'page' },
   { url: '/en/', name: 'Головна (EN)', type: 'page' },
   { url: '/about', name: 'Про університет', type: 'page' },
-  { url: '/applicants', name: 'Абітурієнтам — Admission Flow', type: 'page' },
+  { url: '/applicants', name: 'Абітурієнтам: Admission Flow', type: 'page' },
   { url: '/applicants/specialties/121', name: '121 Інженерія ПЗ', type: 'template' },
   { url: '/applicants/specialties/122', name: '122 Комп\'ютерні науки', type: 'template' },
   { url: '/applicants/specialties/125', name: '125 Кібербезпека', type: 'template' },
-  { url: '/news', name: 'Новини — список', type: 'page' },
+  { url: '/news', name: 'Новини: список', type: 'page' },
   { url: '/news/nure-qs-europe-2026', name: 'Стаття: QS Europe 2026', type: 'template' },
   { url: '/news/the-natural-sciences', name: 'Стаття: THE Rankings', type: 'template' },
   { url: '/news/scopus-journal', name: 'Стаття: Scopus', type: 'template' },
   { url: '/students', name: 'Студентам', type: 'page' },
   { url: '/science', name: 'Наука та дослідження', type: 'page' },
   { url: '/contacts', name: 'Контакти', type: 'page' },
-  { url: '/faculties', name: 'Факультети — список', type: 'page' },
+  { url: '/faculties', name: 'Факультети: список', type: 'page' },
   { url: '/faculties/kn', name: 'Факультет КН', type: 'template' },
   { url: '/faculties/ki', name: 'Факультет КІ', type: 'template' },
   { url: '/faculties/ikm', name: 'Факультет ІКМ', type: 'template' },
@@ -95,7 +95,7 @@ const metrics = [
 
 const phases = [
   {
-    num: 1, title: 'Фаза 1 — Frontend Foundation', status: 'done',
+    num: 1, title: 'Фаза 1: Frontend Foundation', status: 'done',
     items: [
       'Головна сторінка UA + EN',
       'Шаблон спеціальності',
@@ -110,7 +110,7 @@ const phases = [
     ],
   },
   {
-    num: 2, title: 'Фаза 2 — Content & Infrastructure', status: 'done',
+    num: 2, title: 'Фаза 2: Content & Infrastructure', status: 'done',
     items: [
       'Шаблон факультету (6 факультетів)',
       'Mega-menu з факультетами',
@@ -125,7 +125,7 @@ const phases = [
     ],
   },
   {
-    num: 3, title: 'Фаза 3 — Infrastructure & Integration', status: 'done',
+    num: 3, title: 'Фаза 3: Infrastructure & Integration', status: 'done',
     items: [
       'WordPress API клієнт (mock↔live через PUBLIC_USE_MOCK)',
       'Webhook auto-rebuild (/api/webhook, Vercel Deploy Hook)',
@@ -137,7 +137,7 @@ const phases = [
     ],
   },
   {
-    num: 4, title: 'Фаза 4 — Polish & UX', status: 'done',
+    num: 4, title: 'Фаза 4: Polish & UX', status: 'done',
     items: [
       'Карта кампусу (5 корпусів, транспорт)',
       'Календар подій (8 подій, типи, кольори)',
@@ -155,7 +155,7 @@ const phases = [
     ],
   },
   {
-    num: 5, title: 'Фаза 5 — Launch (потребує університет)', status: 'next',
+    num: 5, title: 'Фаза 5: Launch (потребує університет)', status: 'next',
     items: [
       'Підключення до live WordPress API',
       'Реальний контент та фотографії',
@@ -168,7 +168,7 @@ const phases = [
 ];
 ---
 
-<BaseLayout lang={lang} title="Аудит та прогрес — Редизайн ХНУРЕ" noindex={true}>
+<BaseLayout lang={lang} title="Аудит та прогрес · Редизайн ХНУРЕ" noindex={true}>
   <Header lang={lang} />
   <div class="min-h-screen bg-surface dark:bg-surface-dark text-text-primary dark:text-text-inverse">
 
@@ -251,7 +251,7 @@ const phases = [
             <div class="border border-border dark:border-white/10 rounded-lg p-5">
               <div class="flex items-center gap-3 mb-3">
                 <span class:list={[
-                  "font-mono text-[0.6rem] tracking-wider uppercase px-2 py-0.5 rounded",
+                  "font-mono text-[0.6rem] tracking-wider uppercase px-2 py-0.5 rounded-md",
                   phase.status === 'done' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : '',
                   phase.status === 'next' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' : '',
                   phase.status === 'future' ? 'bg-gray-100 text-gray-500 dark:bg-white/5 dark:text-white/40' : '',

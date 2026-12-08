@@ -26,7 +26,7 @@ const tgShareHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&
 const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
 ---
 
-<BaseLayout lang={lang} title={`${article.title} — ХНУРЕ`} description={article.excerpt}>
+<BaseLayout lang={lang} title={`${article.title} · ХНУРЕ`} description={article.excerpt}>
   <Header lang={lang} />
   <main id="main-content" class="px-6 lg:px-8">
     <article class="max-w-[1320px] mx-auto">
@@ -34,7 +34,7 @@ const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICom
 
       <div class="max-w-[720px] pb-8">
         <div class="flex items-center gap-3 mb-4">
-          <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-[3px] border border-nure-blue-border text-nure-blue">{tagLabels[article.tag] || article.tag}</span>
+          <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-md border border-nure-blue-border text-nure-blue">{tagLabels[article.tag] || article.tag}</span>
           <span class="font-mono text-[0.72rem] text-text-muted">{formatDate(article.date, lang)}</span>
         </div>
         <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight mb-4">{article.title}</h1>
@@ -42,7 +42,7 @@ const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICom
       </div>
 
       {article.image && (
-        <div class="mb-10 rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
+        <div class="mb-10 rounded-lg overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
           <img src={article.image} alt={article.imageCaption || article.title} class="w-full h-full object-cover object-top" loading="lazy" />
           {article.imageCaption && (
             <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-4">

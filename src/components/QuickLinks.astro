@@ -7,25 +7,25 @@ const { lang = 'uk' } = Astro.props;
 
 const cards = [
   {
-    icon: '🎓',
+    icon: 'cap' as const,
     title: t('quick.applicant', lang),
     desc: t('quick.applicant.desc', lang),
     href: getLocalePath('/applicants', lang),
   },
   {
-    icon: '👨‍🎓',
+    icon: 'grid' as const,
     title: t('quick.student', lang),
     desc: t('quick.student.desc', lang),
     href: getLocalePath('/students', lang),
   },
   {
-    icon: '🌍',
+    icon: 'globe' as const,
     title: t('quick.international', lang),
     desc: t('quick.international.desc', lang),
     href: '/applicants#foreign',
   },
   {
-    icon: '🔬',
+    icon: 'lab' as const,
     title: t('quick.researcher', lang),
     desc: t('quick.researcher.desc', lang),
     href: getLocalePath('/science', lang),
@@ -46,10 +46,33 @@ const cards = [
       {cards.map(card => (
         <a
           href={card.href}
-          class="group relative bg-surface-raised border border-border rounded-2xl p-6 no-underline text-text-primary hover:border-nure-blue hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,71,204,0.08)] transition-all duration-300"
+          class="group relative bg-surface-raised border border-border rounded-lg p-6 no-underline text-text-primary hover:border-nure-blue hover:-translate-y-0.5 transition-all duration-200"
         >
-          <div class="w-11 h-11 rounded-[10px] bg-nure-blue-muted border border-nure-blue-border flex items-center justify-center text-xl mb-4">
-            {card.icon}
+          <div class="w-10 h-10 rounded-md bg-nure-blue-muted border border-nure-blue-border text-nure-blue flex items-center justify-center mb-4">
+            {card.icon === 'cap' && (
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4L2 9l10 5 10-5-10-5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5" />
+              </svg>
+            )}
+            {card.icon === 'grid' && (
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path stroke-linecap="round" d="M8 2v4M16 2v4M3 10h18" />
+              </svg>
+            )}
+            {card.icon === 'globe' && (
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+            )}
+            {card.icon === 'lab' && (
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v5.5L5.2 17.4A2 2 0 0 0 7 20.2h10a2 2 0 0 0 1.8-2.8L14 8.5V3" />
+                <path stroke-linecap="round" d="M7.5 14h9" />
+              </svg>
+            )}
           </div>
 
           <h3 class="text-base font-semibold mb-2 leading-snug">{card.title}</h3>

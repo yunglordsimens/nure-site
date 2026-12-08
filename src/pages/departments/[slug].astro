@@ -33,7 +33,7 @@ const degreeLabels: Record<string, string> = {
 
 <BaseLayout
   lang={lang}
-  title={`${department.name.uk} (${department.code}) — ХНУРЕ`}
+  title={`${department.name.uk} (${department.code}) · ХНУРЕ`}
   description={`${department.name.uk} факультету ${faculty.code} ХНУРЕ. Спеціальності, контакти та ресурси в єдиному порталі.`}
 >
   <Header lang={lang} />
@@ -57,12 +57,12 @@ const degreeLabels: Record<string, string> = {
               {faculty.unitType === 'institute' ? faculty.code : `Факультет ${faculty.code}`}
             </a>
             {department.legacySubdomain && (
-              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded border border-nure-blue-border bg-nure-blue-muted text-nure-blue">
-                Єдиний портал · об'єднано з {department.legacySubdomain}
+              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded-md border border-border bg-surface-sunken text-text-muted">
+                {department.legacySubdomain}
               </span>
             )}
             {department.legacyNote && (
-              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded border border-border text-text-muted">
+              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded-md border border-border text-text-muted">
                 {department.legacyNote.uk}
               </span>
             )}
@@ -167,11 +167,11 @@ const degreeLabels: Record<string, string> = {
         </div>
 
         <div>
-          <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Інструменти в екосистемі</div>
+          <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Цифрові сервіси</div>
           <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">Швидкий доступ для студентів</h2>
           <div class="grid sm:grid-cols-2 gap-3">
             <a href="/schedule" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
-              <div class="font-mono text-[0.62rem] text-nure-blue mb-1">У порталі →</div>
+              <div class="font-mono text-[0.62rem] text-nure-blue mb-1">Портал →</div>
               <div class="text-[0.9rem] font-semibold">Розклад занять</div>
             </a>
             <a href="https://dl.nure.ua/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">

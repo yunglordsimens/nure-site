@@ -18,7 +18,7 @@ const lang = 'uk' as const;
 const specs = faculty.specialties.map(c => getSpecialty(c)).filter((s): s is NonNullable<typeof s> => Boolean(s));
 ---
 
-<BaseLayout lang={lang} title={`${faculty.fullName.uk} — ХНУРЕ`} description={faculty.description.uk}>
+<BaseLayout lang={lang} title={`${faculty.fullName.uk} · ХНУРЕ`} description={faculty.description.uk}>
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
@@ -33,7 +33,7 @@ const specs = faculty.specialties.map(c => getSpecialty(c)).filter((s): s is Non
               {faculty.unitType === 'institute' ? faculty.code : `Факультет ${faculty.code}`}
             </span>
             {faculty.legacyNote && (
-              <span class="font-mono text-[0.64rem] px-2.5 py-0.5 rounded border border-border bg-surface-sunken text-text-muted">
+              <span class="font-mono text-[0.64rem] px-2.5 py-0.5 rounded-md border border-border bg-surface-sunken text-text-muted">
                 {faculty.legacyNote.uk}
               </span>
             )}
@@ -62,7 +62,7 @@ const specs = faculty.specialties.map(c => getSpecialty(c)).filter((s): s is Non
       </div>
 
       <section class="py-10 border-b border-border" id="departments">
-        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Єдина структура порталу</div>
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Структура підрозділу</div>
         <h2 class="text-[1.25rem] font-bold tracking-tight mb-6">Кафедри ({faculty.departments.length})</h2>
         <div class="space-y-0">
           {faculty.departments.map(d => (
@@ -74,12 +74,12 @@ const specs = faculty.specialties.map(c => getSpecialty(c)).filter((s): s is Non
                     {d.name.uk} →
                   </a>
                   {d.legacySubdomain && (
-                    <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded bg-nure-blue-muted border border-nure-blue-border text-nure-blue">
-                      об'єднано з {d.legacySubdomain}
+                    <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border text-text-muted">
+                      {d.legacySubdomain}
                     </span>
                   )}
                   {d.legacyNote && (
-                    <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded bg-surface-sunken border border-border text-text-muted">
+                    <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border text-text-muted">
                       {d.legacyNote.uk}
                     </span>
                   )}

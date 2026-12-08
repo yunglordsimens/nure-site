@@ -50,7 +50,7 @@ const steps = [
     num: '05',
     title: 'Очікуй зарахування',
     desc: 'Рейтингові списки публікуються на ЄДЕБО та на сайті ХНУРЕ. Після зарахування користуйся розкладом, Moodle та сервісами єдиного порталу.',
-    action: { label: 'Екосистема ХНУРЕ →', href: '/ecosystem' },
+    action: { label: 'Сервіси ХНУРЕ →', href: '/ecosystem' },
   },
 ];
 
@@ -100,7 +100,7 @@ const dates = [
 ];
 ---
 
-<BaseLayout lang={lang} title="Абітурієнтам — ХНУРЕ" description="Вступна кампанія ХНУРЕ 2026. Актуальні спеціальності F/G та відповідність старим кодам, вимоги та етапи вступу.">
+<BaseLayout lang={lang} title="Абітурієнтам · ХНУРЕ" description="Вступна кампанія ХНУРЕ 2026. Актуальні спеціальності F/G та відповідність старим кодам, вимоги та етапи вступу.">
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
@@ -263,7 +263,7 @@ const dates = [
             class="inline-flex items-center justify-between gap-3 px-3.5 py-2 rounded-md border border-border bg-surface-raised text-[0.82rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors"
           >
             <span>Швидкий пошук спеціальності, коду (F3 / 122) чи кафедри...</span>
-            <kbd class="font-mono text-[0.62rem] px-1.5 py-0.5 rounded border border-border">Cmd K</kbd>
+            <kbd class="font-mono text-[0.62rem] px-1.5 py-0.5 rounded-md border border-border">Cmd K</kbd>
           </button>
         </div>
 
@@ -332,7 +332,7 @@ const dates = [
 
               <div class="pt-3 border-t border-border flex items-center justify-between gap-2 text-[0.72rem] text-text-muted">
                 <span>{prog.degrees.map(d => degreeLabels[d]).join(' · ')}</span>
-                <span class="font-mono text-[0.64rem] px-2 py-0.5 rounded bg-surface-sunken border border-border">{prog.faculty}</span>
+                <span class="font-mono text-[0.64rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border">{prog.faculty}</span>
               </div>
               <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">↗</span>
             </a>

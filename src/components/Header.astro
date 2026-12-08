@@ -30,81 +30,18 @@ const groupLabels = searchGroupLabels[lang];
       </div>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-0" role="navigation" aria-label={lang === 'uk' ? 'Головна навігація' : 'Main navigation'}>
-      <div class="relative" id="mega-trigger">
-        <button id="mega-btn" type="button" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-[4px] transition-all flex items-center gap-1" aria-expanded="false" aria-haspopup="true" aria-controls="mega-dropdown">
+    <nav class="hidden lg:flex items-center gap-0.5" role="navigation" aria-label={lang === 'uk' ? 'Головна навігація' : 'Main navigation'}>
+      <div id="mega-trigger">
+        <button id="mega-btn" type="button" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all flex items-center gap-1" aria-expanded="false" aria-haspopup="true" aria-controls="mega-dropdown">
           {t('nav.university', lang)}
           <svg class="w-3 h-3 opacity-50 transition-transform" id="mega-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg>
         </button>
-
-        <div id="mega-dropdown" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-surface-raised border border-border rounded-lg shadow-lg p-5 hidden opacity-0 transition-opacity duration-150">
-          <div class="grid grid-cols-[240px_1fr] gap-5">
-            <div class="space-y-1">
-              <a href="/about" class="flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-                <span class="w-6 h-6 bg-nure-blue/10 rounded flex items-center justify-center text-nure-blue text-[0.65rem] font-bold shrink-0">i</span>
-                <div>
-                  <div class="text-[0.82rem] font-semibold">Про університет</div>
-                  <div class="text-[0.68rem] text-text-muted">Історія, рейтинги, місія</div>
-                </div>
-              </a>
-              <a href="/ecosystem" class="flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-                <span class="w-6 h-6 bg-nure-blue/10 rounded flex items-center justify-center text-nure-blue text-[0.65rem] font-mono font-bold shrink-0">⊞</span>
-                <div>
-                  <div class="text-[0.82rem] font-semibold">Екосистема ХНУРЕ</div>
-                  <div class="text-[0.68rem] text-text-muted">Усі сервіси та кафедри</div>
-                </div>
-              </a>
-              <a href="/schedule" class="flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-                <span class="w-6 h-6 bg-nure-blue/10 rounded flex items-center justify-center text-nure-blue text-[0.65rem] font-mono font-bold shrink-0">◷</span>
-                <div>
-                  <div class="text-[0.82rem] font-semibold">Розклад занять</div>
-                  <div class="text-[0.68rem] text-text-muted">Пари груп і CIST</div>
-                </div>
-              </a>
-              <a href="/campus" class="flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-                <span class="w-6 h-6 bg-nure-blue/10 rounded flex items-center justify-center text-nure-blue text-[0.65rem] font-mono font-bold shrink-0">⌖</span>
-                <div>
-                  <div class="text-[0.82rem] font-semibold">Кампус</div>
-                  <div class="text-[0.68rem] text-text-muted">Корпуси, карта, метро</div>
-                </div>
-              </a>
-              <a href="/events" class="flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-                <span class="w-6 h-6 bg-nure-blue/10 rounded flex items-center justify-center text-nure-blue text-[0.65rem] font-mono font-bold shrink-0">◈</span>
-                <div>
-                  <div class="text-[0.82rem] font-semibold">Календар подій</div>
-                  <div class="text-[0.68rem] text-text-muted">Івенти та конференції</div>
-                </div>
-              </a>
-              <a href="/contacts" class="flex items-center gap-2.5 px-3 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-                <span class="w-6 h-6 bg-nure-blue/10 rounded flex items-center justify-center text-nure-blue text-[0.65rem] font-bold shrink-0">@</span>
-                <div>
-                  <div class="text-[0.82rem] font-semibold">Контакти</div>
-                  <div class="text-[0.68rem] text-text-muted">Адреса, телефони, відділи</div>
-                </div>
-              </a>
-            </div>
-            <div class="border-l border-border pl-4 min-w-0">
-              <a href="/faculties" class="flex items-center justify-between font-mono text-[0.6rem] text-nure-blue uppercase tracking-[0.15em] px-2.5 mb-2 hover:underline">
-                <span>Факультети та ННІ ({facultyList.length})</span>
-                <span>Усі →</span>
-              </a>
-              <div class="space-y-0.5">
-                {facultyList.map(([key, f]) => (
-                  <a href={`/faculties/${key}`} class="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-nure-blue-muted transition-colors">
-                    <span class="font-mono text-[0.62rem] text-nure-blue w-14 shrink-0 font-semibold">{f.code}</span>
-                    <span class="text-[0.78rem] text-text-secondary truncate">{f.name.uk}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <a href="/applicants" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-[4px] transition-all">{t('nav.applicants', lang)}</a>
-      <a href="/students" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-[4px] transition-all">{t('nav.students', lang)}</a>
-      <a href="/science" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-[4px] transition-all">{t('nav.science', lang)}</a>
-      <a href="/news" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-[4px] transition-all">{t('nav.news', lang)}</a>
+      <a href="/applicants" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.applicants', lang)}</a>
+      <a href="/students" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.students', lang)}</a>
+      <a href="/science" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.science', lang)}</a>
+      <a href="/news" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.news', lang)}</a>
     </nav>
 
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -129,7 +66,101 @@ const groupLabels = searchGroupLabels[lang];
   </div>
 </header>
 
-<dialog id="search-modal" closedby="any" aria-label={lang === 'uk' ? 'Пошук по сайту' : 'Site search'} class="m-auto mt-[10vh] w-[calc(100%-2rem)] max-w-[620px] bg-surface-raised text-text-primary border border-border rounded-xl shadow-lg p-0 overflow-hidden">
+<!-- Full-width top-anchored mega-panel & backdrop (siblings outside header so fixed viewport sizing works cleanly) -->
+<div id="mega-backdrop" class="fixed inset-0 top-[72px] z-30 bg-black/25 dark:bg-black/50 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-150" aria-hidden="true"></div>
+
+<div id="mega-dropdown" class="fixed left-0 right-0 top-[72px] z-40 bg-surface-raised border-b border-border shadow-lg hidden opacity-0 transition-opacity duration-150">
+  <div class="max-w-[1320px] mx-auto px-6 lg:px-8 py-7">
+    <div class="grid grid-cols-[220px_1fr_240px] gap-8 items-start">
+
+      <!-- Column 1: University links -->
+      <div>
+        <div class="font-mono text-[0.62rem] text-text-muted uppercase tracking-[0.15em] mb-3 px-2.5">
+          Університет
+        </div>
+        <div class="space-y-1">
+          <a href="/about" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">Про університет</div>
+            <div class="text-[0.72rem] text-text-muted">Історія, рейтинги, місія</div>
+          </a>
+          <a href="/campus" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">Кампус</div>
+            <div class="text-[0.72rem] text-text-muted">Корпуси, карта, метро</div>
+          </a>
+          <a href="/events" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">Календар подій</div>
+            <div class="text-[0.72rem] text-text-muted">Івенти та конференції</div>
+          </a>
+          <a href="/contacts" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">Контакти</div>
+            <div class="text-[0.72rem] text-text-muted">Адреса, телефони, відділи</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: All 7 Faculties & Institute without ellipsis clipping -->
+      <div class="border-l border-border pl-6 min-w-0">
+        <div class="flex items-center justify-between px-2.5 mb-3">
+          <span class="font-mono text-[0.62rem] text-text-muted uppercase tracking-[0.15em]">
+            Факультети та інститут ({facultyList.length})
+          </span>
+          <a href="/faculties" class="font-mono text-[0.64rem] text-nure-blue uppercase tracking-wider hover:underline">
+            Усі підрозділи →
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+          {facultyList.map(([key, f]) => (
+            <a href={`/faculties/${key}`} class="flex items-start gap-2.5 px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors group">
+              <span class="font-mono text-[0.65rem] text-nure-blue font-semibold px-1.5 py-0.5 rounded-md bg-nure-blue-muted border border-nure-blue-border shrink-0 mt-0.5">
+                {f.code}
+              </span>
+              <span class="text-[0.82rem] text-text-secondary group-hover:text-text-primary leading-snug">
+                {f.name.uk}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Column 3: Quick Digital Services -->
+      <div class="border-l border-border pl-6 min-w-0">
+        <div class="flex items-center justify-between px-2.5 mb-3">
+          <span class="font-mono text-[0.62rem] text-text-muted uppercase tracking-[0.15em]">
+            Цифрові сервіси
+          </span>
+          <a href="/ecosystem" class="font-mono text-[0.64rem] text-nure-blue uppercase tracking-wider hover:underline">
+            Усі сервіси →
+          </a>
+        </div>
+        <div class="space-y-1">
+          <a href="/schedule" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
+            <span>Розклад занять</span>
+            <span class="font-mono text-[0.68rem] text-nure-blue">→</span>
+          </a>
+          <a href="https://dl.nure.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
+            <span>Moodle (dl.nure.ua)</span>
+            <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
+          </a>
+          <a href="https://lib.nure.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
+            <span>Наукова бібліотека</span>
+            <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
+          </a>
+          <a href="https://openarchive.nure.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
+            <span>Репозиторій ElAr</span>
+            <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
+          </a>
+          <a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
+            <span>Вступ ЄДЕБО</span>
+            <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<dialog id="search-modal" closedby="any" aria-label={lang === 'uk' ? 'Пошук по сайту' : 'Site search'} class="m-auto mt-[10vh] w-[calc(100%-2rem)] max-w-[620px] bg-surface-raised text-text-primary border border-border rounded-lg shadow-lg p-0 overflow-hidden">
   <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-border">
     <svg class="w-4 h-4 text-text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
     <input
@@ -139,7 +170,7 @@ const groupLabels = searchGroupLabels[lang];
       class="flex-1 bg-transparent text-[0.92rem] text-text-primary placeholder:text-text-muted outline-none"
       autocomplete="off"
     />
-    <button id="search-close" type="button" class="font-mono text-[0.65rem] text-text-muted hover:text-text-primary border border-border rounded px-2 py-1" aria-label={lang === 'uk' ? 'Закрити пошук' : 'Close search'}>ESC</button>
+    <button id="search-close" type="button" class="font-mono text-[0.65rem] text-text-muted hover:text-text-primary border border-border rounded-md px-2 py-1" aria-label={lang === 'uk' ? 'Закрити пошук' : 'Close search'}>ESC</button>
   </div>
   <div id="search-results" class="max-h-[60vh] overflow-y-auto" role="listbox"></div>
 </dialog>
@@ -163,7 +194,7 @@ const groupLabels = searchGroupLabels[lang];
         </a>
       ))}
     </div>
-    <a href="/ecosystem" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Екосистема ХНУРЕ</a>
+    <a href="/ecosystem" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Сервіси ХНУРЕ</a>
     <a href="/applicants" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Абітурієнтам</a>
     <a href="/students" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Студентам</a>
     <a href="/schedule" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Розклад занять</a>
@@ -182,7 +213,7 @@ const groupLabels = searchGroupLabels[lang];
     <a href={langSwitchHref} class="min-w-[64px] min-h-[44px] inline-flex items-center justify-center font-mono text-xs px-4 border border-border rounded-md text-text-secondary hover:border-nure-blue hover:text-nure-blue transition-colors">{t('nav.lang', lang)}</a>
   </div>
 
-  <a href="/applicants" class="mt-4 text-center py-3.5 bg-nure-blue text-white font-semibold rounded-xl text-base">{t('nav.apply', lang)}</a>
+  <a href="/applicants" class="mt-4 text-center py-3.5 bg-nure-blue text-white font-semibold rounded-md text-base">{t('nav.apply', lang)}</a>
 </div>
 
 <div class="h-[72px]"></div>
@@ -259,10 +290,11 @@ const groupLabels = searchGroupLabels[lang];
     shortcutHint.textContent = isApple ? 'Cmd K' : 'Ctrl+K';
   }
 
-  // Mega-menu (fixed click vs mouseenter race with explicit pinned state)
+  // Full-width top-anchored mega-panel with backdrop
   const trigger = document.getElementById('mega-trigger');
   const megaBtn = document.getElementById('mega-btn');
   const dropdown = document.getElementById('mega-dropdown');
+  const megaBackdrop = document.getElementById('mega-backdrop');
   const chevron = document.getElementById('mega-chevron');
   let megaTimeout: ReturnType<typeof setTimeout> | undefined;
   let megaOpen = false;
@@ -272,7 +304,11 @@ const groupLabels = searchGroupLabels[lang];
     clearTimeout(megaTimeout);
     megaOpen = true;
     dropdown?.classList.remove('hidden');
-    requestAnimationFrame(() => dropdown?.classList.remove('opacity-0'));
+    megaBackdrop?.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      dropdown?.classList.remove('opacity-0');
+      megaBackdrop?.classList.remove('opacity-0');
+    });
     chevron?.classList.add('rotate-180');
     megaBtn?.setAttribute('aria-expanded', 'true');
   }
@@ -283,14 +319,18 @@ const groupLabels = searchGroupLabels[lang];
       megaOpen = false;
       megaPinnedByClick = false;
       dropdown?.classList.add('opacity-0');
+      megaBackdrop?.classList.add('opacity-0');
       setTimeout(() => {
-        if (!megaOpen) dropdown?.classList.add('hidden');
+        if (!megaOpen) {
+          dropdown?.classList.add('hidden');
+          megaBackdrop?.classList.add('hidden');
+        }
       }, 150);
       chevron?.classList.remove('rotate-180');
       megaBtn?.setAttribute('aria-expanded', 'false');
     };
     if (immediate) run();
-    else megaTimeout = setTimeout(run, 140);
+    else megaTimeout = setTimeout(run, 160);
   }
 
   trigger?.addEventListener('mouseenter', () => openMega());
@@ -310,8 +350,12 @@ const groupLabels = searchGroupLabels[lang];
       openMega();
     }
   });
+  megaBackdrop?.addEventListener('click', () => closeMega(true));
   document.addEventListener('click', (e) => {
-    if (megaOpen && trigger && !trigger.contains(e.target as Node)) {
+    const target = e.target as Node;
+    const insideTrigger = trigger?.contains(target);
+    const insideDropdown = dropdown?.contains(target);
+    if (megaOpen && !insideTrigger && !insideDropdown) {
       closeMega(true);
     }
   });
@@ -366,7 +410,7 @@ const groupLabels = searchGroupLabels[lang];
         <div class="text-[0.86rem] text-text-primary font-medium truncate">${escapeHtml(item.title)}</div>
         <div class="text-[0.72rem] text-text-muted truncate">${escapeHtml(item.subtitle)}</div>
       </div>
-      <span class="font-mono text-[0.62rem] px-2 py-0.5 rounded bg-surface-sunken border border-border text-text-muted shrink-0">${escapeHtml(item.badge)} ${arrow}</span>
+      <span class="font-mono text-[0.62rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border text-text-muted shrink-0">${escapeHtml(item.badge)} ${arrow}</span>
     </a>`;
   }
 
@@ -388,6 +432,7 @@ const groupLabels = searchGroupLabels[lang];
 
   function openSearch() {
     if (!searchModal || searchModal.open) return;
+    if (megaOpen) closeMega(true);
     searchModal.showModal();
     document.body.style.overflow = 'hidden';
     renderDefaultSuggestions();

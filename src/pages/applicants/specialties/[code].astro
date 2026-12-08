@@ -27,7 +27,7 @@ const relatedSpecs = getRelatedSpecialties(spec.code, 3);
 
 <BaseLayout
   lang={lang}
-  title={`${spec.code} (раніше ${spec.legacyCode}) ${spec.name.uk} — ХНУРЕ`}
+  title={`${spec.code} (раніше ${spec.legacyCode}) ${spec.name.uk} · ХНУРЕ`}
   description={spec.description.uk}
 >
   <Header lang={lang} />
@@ -141,7 +141,7 @@ const relatedSpecs = getRelatedSpecialties(spec.code, 3);
             <div class="grid sm:grid-cols-2 gap-2">
               {spec.careers.uk.map(career => (
                 <div class="flex items-center gap-2.5 py-2 px-3 border border-border rounded-md">
-                  <span class="w-1.5 h-1.5 rounded-[1px] bg-nure-blue shrink-0"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-nure-blue shrink-0"></span>
                   <span class="text-[0.85rem]">{career}</span>
                 </div>
               ))}
@@ -225,7 +225,7 @@ const relatedSpecs = getRelatedSpecialties(spec.code, 3);
               </a>
               <a href="/ecosystem" class="flex items-center gap-2 text-[0.82rem] text-text-secondary hover:text-nure-blue transition-colors">
                 <span class="font-mono text-[0.68rem]">HUB</span>
-                <span>Єдина екосистема ХНУРЕ →</span>
+                <span>Сервіси ХНУРЕ →</span>
               </a>
             </div>
           </div>
