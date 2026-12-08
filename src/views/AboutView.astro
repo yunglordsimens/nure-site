@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { faculties as facultyData } from '../lib/faculties';
 import { getRankingsByGroup } from '../lib/rankings';
+import { partners as allPartners } from '../lib/api';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
@@ -14,6 +15,7 @@ const { lang = 'uk' } = Astro.props;
 const facultyList = Object.entries(facultyData);
 const uaRankings = getRankingsByGroup('ukraine');
 const globalRankings = getRankingsByGroup('global');
+const featuredPartners = allPartners.slice(0, 9);
 
 const milestones = lang === 'uk'
   ? [
@@ -188,10 +190,15 @@ const pageDesc = lang === 'uk'
               {lang === 'uk' ? 'Наші партнери працевлаштовують наших випускників' : 'Partners hiring NURE graduates'}
             </h2>
             <div class="grid grid-cols-3 gap-3">
-              {['Microsoft', 'EPAM', 'GlobalLogic', 'Cisco', 'SoftServe', 'Sigma', 'NIX', 'Gameloft', 'DataArt'].map(p => (
-                <div class="flex items-center justify-center h-14 border border-border rounded-md text-[0.78rem] text-text-muted font-medium">
-                  {p}
-                </div>
+              {featuredPartners.map(p => (
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-center justify-center h-14 px-2 text-center border border-border rounded-md text-[0.78rem] text-text-muted font-medium hover:border-nure-blue hover:text-nure-blue transition-colors"
+                >
+                  {p.name}
+                </a>
               ))}
             </div>
           </div>

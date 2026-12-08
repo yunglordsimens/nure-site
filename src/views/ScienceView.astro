@@ -11,20 +11,20 @@ const { lang = 'uk' } = Astro.props;
 
 const researchAreas = lang === 'uk'
   ? [
-      { code: 'ІТ', title: 'Інформаційні технології', desc: 'Штучний інтелект, машинне навчання, обробка даних, хмарні обчислення' },
-      { code: 'КБ', title: 'Кібербезпека', desc: 'Криптографія, захист інформації, аналіз вразливостей, мережева безпека' },
-      { code: 'РЕ', title: 'Радіоелектроніка', desc: 'Антенні системи, НВЧ-техніка, радіолокація, телекомунікації' },
-      { code: 'АТ', title: 'Автоматизація', desc: 'Робототехніка, IoT, вбудовані системи, промислова автоматизація' },
-      { code: 'БІ', title: 'Біомедична інженерія', desc: 'Медичні прилади, обробка біосигналів, телемедицина' },
-      { code: 'МН', title: 'Математичне моделювання', desc: 'Обчислювальна математика, оптимізація, чисельні методи' },
+      { code: 'ІТ', track: 'it-ai', title: 'Інформаційні технології', desc: 'Штучний інтелект, машинне навчання, обробка даних, хмарні обчислення' },
+      { code: 'КБ', track: 'cyber-net', title: 'Кібербезпека', desc: 'Криптографія, захист інформації, аналіз вразливостей, мережева безпека' },
+      { code: 'РЕ', track: 'hardware-robotics', title: 'Радіоелектроніка', desc: 'Антенні системи, НВЧ-техніка, радіолокація, телекомунікації' },
+      { code: 'АТ', track: 'hardware-robotics', title: 'Автоматизація', desc: 'Робототехніка, IoT, вбудовані системи, промислова автоматизація' },
+      { code: 'БІ', track: 'biomed-physics', title: 'Біомедична інженерія', desc: 'Медичні прилади, обробка біосигналів, телемедицина' },
+      { code: 'МН', track: 'analytics-econ', title: 'Математичне моделювання', desc: 'Обчислювальна математика, оптимізація, чисельні методи' },
     ]
   : [
-      { code: 'IT', title: 'Information Technology', desc: 'Artificial intelligence, machine learning, big data analytics, and cloud computing' },
-      { code: 'SEC', title: 'Cybersecurity', desc: 'Applied cryptography, vulnerability research, network security, and critical infrastructure protection' },
-      { code: 'RE', title: 'Radio Electronics', desc: 'Antenna arrays, microwave engineering, radar systems, and 5G/6G communications' },
-      { code: 'AUTO', title: 'Automation & Robotics', desc: 'Industrial robotics, IoT platforms, embedded systems, and smart factory control' },
-      { code: 'BME', title: 'Biomedical Engineering', desc: 'Diagnostic medical devices, biosignal processing, and telemedicine' },
-      { code: 'MATH', title: 'Mathematical Modeling', desc: 'Computational mathematics, optimization algorithms, and numerical simulation' },
+      { code: 'IT', track: 'it-ai', title: 'Information Technology', desc: 'Artificial intelligence, machine learning, big data analytics, and cloud computing' },
+      { code: 'SEC', track: 'cyber-net', title: 'Cybersecurity', desc: 'Applied cryptography, vulnerability research, network security, and critical infrastructure protection' },
+      { code: 'RE', track: 'hardware-robotics', title: 'Radio Electronics', desc: 'Antenna arrays, microwave engineering, radar systems, and 5G/6G communications' },
+      { code: 'AUTO', track: 'hardware-robotics', title: 'Automation & Robotics', desc: 'Industrial robotics, IoT platforms, embedded systems, and smart factory control' },
+      { code: 'BME', track: 'biomed-physics', title: 'Biomedical Engineering', desc: 'Diagnostic medical devices, biosignal processing, and telemedicine' },
+      { code: 'MATH', track: 'analytics-econ', title: 'Mathematical Modeling', desc: 'Computational mathematics, optimization algorithms, and numerical simulation' },
     ];
 
 const publications = lang === 'uk'
@@ -123,11 +123,12 @@ const pageDesc = lang === 'uk'
         </h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {researchAreas.map(r => (
-            <div class="border border-border rounded-lg p-5">
+            <a href={getLocalePath(`/applicants?track=${r.track}#specialties`, lang)} class="group relative border border-border rounded-lg p-5 hover:border-nure-blue transition-colors">
               <div class="font-mono text-[0.65rem] text-nure-blue tracking-wider mb-1">{r.code}</div>
-              <h3 class="text-[0.95rem] font-semibold mb-1.5">{r.title}</h3>
+              <h3 class="text-[0.95rem] font-semibold mb-1.5 group-hover:text-nure-blue transition-colors pr-6">{r.title}</h3>
               <p class="text-[0.82rem] text-text-muted leading-relaxed">{r.desc}</p>
-            </div>
+              <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">→</span>
+            </a>
           ))}
         </div>
       </section>
@@ -231,8 +232,8 @@ const pageDesc = lang === 'uk'
             <div class="space-y-2 text-[0.85rem] text-text-secondary">
               <p>{lang === 'uk' ? 'Відділ аспірантури та докторантури' : 'Department of Postgraduate & Doctoral Studies'}</p>
               <p>{lang === 'uk' ? 'пр. Науки, 14, корпус А, кімната 410' : 'Nauky Ave, 14, Building A, Room 410'}</p>
-              <p class="font-mono text-nure-blue">phd@nure.ua</p>
-              <p class="font-mono text-nure-blue">+380 57 702 13 91</p>
+              <p><a href="mailto:phd@nure.ua" class="font-mono text-nure-blue hover:underline">phd@nure.ua</a></p>
+              <p><a href="tel:+380577021391" class="font-mono text-nure-blue hover:underline">+380 57 702 13 91</a></p>
               <p class="text-text-muted text-[0.78rem]">{lang === 'uk' ? 'Пн–Пт: 9:00–17:00' : 'Mon–Fri: 9:00–17:00'}</p>
             </div>
           </div>

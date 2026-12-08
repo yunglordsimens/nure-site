@@ -705,6 +705,48 @@ const pageDesc = lang === 'uk'
     });
   });
 
+  function activateFilterValue(buttons: NodeListOf<Element>, attrName: string, requested: string | null) {
+    if (!requested) return false;
+    const match = Array.from(buttons).find(b => (b as HTMLElement).getAttribute(attrName) === requested);
+    if (!match) return false;
+    buttons.forEach(b => {
+      const active = b === match;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    return true;
+  }
+
+  function applyQueryFilters() {
+    const params = new URLSearchParams(window.location.search);
+    const qTrack = params.get('track');
+    const qDegree = params.get('degree');
+    const qFaculty = params.get('faculty');
+    let changed = false;
+
+    if (qTrack && activateFilterValue(trackButtons, 'data-track', qTrack)) {
+      activeTrack = qTrack;
+      changed = true;
+    }
+    if (qDegree && activateFilterValue(degreeButtons, 'data-degree', qDegree)) {
+      activeDegree = qDegree;
+      changed = true;
+    }
+    if (qFaculty && activateFilterValue(facultyButtons, 'data-faculty', qFaculty)) {
+      activeFaculty = qFaculty;
+      changed = true;
+    }
+    if (changed) {
+      applyFilters();
+      if (window.location.hash === '#specialties') {
+        requestAnimationFrame(() => {
+          document.getElementById('specialties')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+      }
+    }
+  }
+  applyQueryFilters();
+
   function syncReqTabFromHash() {
     if (window.location.hash === '#foreign') {
       activateReqTab('foreign');

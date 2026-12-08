@@ -35,16 +35,80 @@ const quickLinks = lang === 'uk'
 
 const services = lang === 'uk'
   ? [
-      { title: 'Гуртожитки', desc: 'ХНУРЕ має гуртожитки поруч із навчальними корпусами та метро. Заселення відбувається на підставі наказу ректора.', contact: 'Студмістечко: +380 57 702 16 45' },
-      { title: 'Медпункт', desc: 'Медичний пункт працює у корпусі А. Надання першої медичної допомоги, профілактичні огляди, довідки.', contact: 'Корпус А, кім. 103 · Пн–Пт 8:00–16:00' },
-      { title: 'Спортивний комплекс', desc: 'Спортзал, басейн, стадіон. Секції з футболу, баскетболу, волейболу, плавання, легкої атлетики.', contact: 'Спорткомплекс · вул. Бакуліна, 12' },
-      { title: 'Психологічна підтримка', desc: 'Конфіденційні консультації з психологом університету. Підтримка у стресових ситуаціях та адаптації.', contact: 'Корпус А, кім. 215 · за записом' },
+      {
+        title: 'Гуртожитки',
+        desc: 'ХНУРЕ має гуртожитки поруч із навчальними корпусами та метро. Заселення відбувається на підставі наказу ректора.',
+        meta: 'Студмістечко ХНУРЕ',
+        actions: [
+          { label: '+380 57 702 16 45', href: 'tel:+380577021645', external: false },
+          { label: 'Карта кампусу →', href: getLocalePath('/campus', lang), external: false },
+        ],
+      },
+      {
+        title: 'Медпункт',
+        desc: 'Медичний пункт працює у корпусі А. Надання першої медичної допомоги, профілактичні огляди, довідки.',
+        meta: 'Корпус А, кім. 103 · Пн–Пт 8:00–16:00',
+        actions: [
+          { label: 'Корпус А на карті →', href: getLocalePath('/campus', lang), external: false },
+          { label: '+380 57 702 10 13', href: 'tel:+380577021013', external: false },
+        ],
+      },
+      {
+        title: 'Спортивний комплекс',
+        desc: 'Спортзал, басейн, стадіон. Секції з футболу, баскетболу, волейболу, плавання, легкої атлетики.',
+        meta: 'вул. Бакуліна, 12',
+        actions: [
+          { label: 'Спорткомплекс на Maps ↗', href: 'https://maps.google.com/?q=Bakulina+12+Kharkiv', external: true },
+          { label: 'Кампус →', href: getLocalePath('/campus', lang), external: false },
+        ],
+      },
+      {
+        title: 'Психологічна підтримка',
+        desc: 'Конфіденційні консультації з психологом університету. Підтримка у стресових ситуаціях та адаптації.',
+        meta: 'Корпус А, кім. 215 · за записом',
+        actions: [
+          { label: 'Записатися через email →', href: 'mailto:info@nure.ua?subject=Psychological%20Support%20Appointment', external: false },
+          { label: 'Корпус А на карті →', href: getLocalePath('/campus', lang), external: false },
+        ],
+      },
     ]
   : [
-      { title: 'Student Dormitories', desc: 'NURE dormitories are located within walking distance of academic buildings and Naukova metro station.', contact: 'Campus housing: +380 57 702 16 45' },
-      { title: 'Medical Center', desc: 'On-campus health station in Building A providing first aid, preventive checkups, and medical certificates.', contact: 'Building A, Room 103 · Mon–Fri 8:00–16:00' },
-      { title: 'Sports Complex', desc: 'Indoor swimming pool, gym, and stadium. University teams in football, basketball, volleyball, and swimming.', contact: 'Sports Complex · Bakulina St, 12' },
-      { title: 'Psychological Support', desc: 'Confidential student counseling sessions supporting stress management and academic adaptation.', contact: 'Building A, Room 215 · by appointment' },
+      {
+        title: 'Student Dormitories',
+        desc: 'NURE dormitories are located within walking distance of academic buildings and Naukova metro station.',
+        meta: 'NURE Campus Housing',
+        actions: [
+          { label: '+380 57 702 16 45', href: 'tel:+380577021645', external: false },
+          { label: 'Campus map →', href: getLocalePath('/campus', lang), external: false },
+        ],
+      },
+      {
+        title: 'Medical Center',
+        desc: 'On-campus health station in Building A providing first aid, preventive checkups, and medical certificates.',
+        meta: 'Building A, Room 103 · Mon–Fri 8:00–16:00',
+        actions: [
+          { label: 'Building A on map →', href: getLocalePath('/campus', lang), external: false },
+          { label: '+380 57 702 10 13', href: 'tel:+380577021013', external: false },
+        ],
+      },
+      {
+        title: 'Sports Complex',
+        desc: 'Indoor swimming pool, gym, and stadium. University teams in football, basketball, volleyball, and swimming.',
+        meta: 'Bakulina St, 12',
+        actions: [
+          { label: 'Open in Maps ↗', href: 'https://maps.google.com/?q=Bakulina+12+Kharkiv', external: true },
+          { label: 'Campus map →', href: getLocalePath('/campus', lang), external: false },
+        ],
+      },
+      {
+        title: 'Psychological Support',
+        desc: 'Confidential student counseling sessions supporting stress management and academic adaptation.',
+        meta: 'Building A, Room 215 · by appointment',
+        actions: [
+          { label: 'Book via email →', href: 'mailto:info@nure.ua?subject=Psychological%20Support%20Appointment', external: false },
+          { label: 'Building A on map →', href: getLocalePath('/campus', lang), external: false },
+        ],
+      },
     ];
 
 const pageTitle = lang === 'uk' ? 'Студентам · ХНУРЕ' : 'Students · NURE';
@@ -127,7 +191,7 @@ const pageDesc = lang === 'uk'
             </p>
             <div class="space-y-1.5 text-[0.85rem] text-text-secondary">
               <p>{lang === 'uk' ? 'Корпус Б, 1-й поверх' : 'Building B, 1st floor'}</p>
-              <p class="font-mono text-nure-blue">library@nure.ua</p>
+              <p><a href="mailto:library@nure.ua" class="font-mono text-nure-blue hover:underline">library@nure.ua</a></p>
               <p class="text-text-muted text-[0.78rem]">{lang === 'uk' ? 'Пн–Пт: 8:00–18:00, Сб: 9:00–14:00' : 'Mon–Fri: 8:00–18:00, Sat: 9:00–14:00'}</p>
             </div>
           </div>
@@ -147,7 +211,7 @@ const pageDesc = lang === 'uk'
             </p>
             <div class="space-y-1.5 text-[0.85rem] text-text-secondary">
               <p>{lang === 'uk' ? 'Міжнародний відділ · Корпус А, кім. 321' : 'International Office · Building A, Room 321'}</p>
-              <p class="font-mono text-nure-blue">international@nure.ua</p>
+              <p><a href="mailto:international@nure.ua" class="font-mono text-nure-blue hover:underline">international@nure.ua</a></p>
             </div>
           </div>
         </div>
@@ -188,10 +252,24 @@ const pageDesc = lang === 'uk'
         </h2>
         <div class="grid sm:grid-cols-2 gap-4">
           {services.map(s => (
-            <div class="border border-border rounded-lg p-5">
-              <h3 class="text-[0.95rem] font-semibold mb-2">{s.title}</h3>
-              <p class="text-[0.85rem] text-text-secondary leading-relaxed mb-2">{s.desc}</p>
-              <p class="font-mono text-[0.72rem] text-text-muted">{s.contact}</p>
+            <div class="border border-border rounded-lg p-5 flex flex-col justify-between bg-surface-raised">
+              <div>
+                <h3 class="text-[0.95rem] font-semibold mb-2">{s.title}</h3>
+                <p class="text-[0.85rem] text-text-secondary leading-relaxed mb-3">{s.desc}</p>
+                <p class="font-mono text-[0.72rem] text-text-muted">{s.meta}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-border">
+                {s.actions.map(act => (
+                  <a
+                    href={act.href}
+                    target={act.external ? '_blank' : undefined}
+                    rel={act.external ? 'noopener' : undefined}
+                    class="inline-flex items-center min-h-[36px] font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border bg-surface-sunken text-nure-blue hover:border-nure-blue transition-colors"
+                  >
+                    {act.label}
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
         </div>

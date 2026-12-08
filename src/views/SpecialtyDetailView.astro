@@ -68,22 +68,31 @@ function formatDuration(val: string): string {
             {spec.description[lang]}
           </p>
 
-          <!-- Degree badges -->
+          <!-- Clickable filter / language links -->
           <div class="flex flex-wrap gap-2 mt-6">
             {trackObj && (
-              <span class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-nure-blue-border bg-nure-blue-muted rounded-md text-nure-blue">
-                {trackObj.label[lang]}
-              </span>
+              <a
+                href={getLocalePath(`/applicants?track=${spec.track}#specialties`, lang)}
+                class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-nure-blue-border bg-nure-blue-muted rounded-md text-nure-blue hover:bg-nure-blue hover:text-white transition-colors"
+              >
+                {trackObj.label[lang]} →
+              </a>
             )}
             {spec.degrees.map(d => (
-              <span class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-border rounded-md text-text-secondary">
+              <a
+                href={getLocalePath(`/applicants?degree=${d}#specialties`, lang)}
+                class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-border rounded-md text-text-secondary hover:border-nure-blue hover:text-nure-blue transition-colors"
+              >
                 {degreeLabels[d]}
-              </span>
+              </a>
             ))}
             {spec.languages.includes('en') && (
-              <span class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-nure-blue-border rounded-md text-nure-blue">
-                English program
-              </span>
+              <a
+                href={lang === 'uk' ? `/en/applicants/specialties/${spec.code}` : '/en/applicants#foreign'}
+                class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-nure-blue-border rounded-md text-nure-blue hover:bg-nure-blue hover:text-white transition-colors"
+              >
+                {lang === 'uk' ? 'English program (EN) →' : 'English-taught track →'}
+              </a>
             )}
           </div>
         </div>
@@ -151,11 +160,11 @@ function formatDuration(val: string): string {
             <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">
               {lang === 'uk' ? 'Ким працюють випускники' : 'Where graduates work'}
             </h2>
-            <div class="grid sm:grid-cols-2 gap-2">
+            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-0">
               {spec.careers[lang].map(career => (
-                <div class="flex items-center gap-2.5 py-2 px-3 border border-border rounded-md">
+                <div class="flex items-center gap-2.5 py-2.5 border-b border-border">
                   <span class="w-1.5 h-1.5 rounded-full bg-nure-blue shrink-0"></span>
-                  <span class="text-[0.85rem]">{career}</span>
+                  <span class="text-[0.86rem] text-text-primary">{career}</span>
                 </div>
               ))}
             </div>

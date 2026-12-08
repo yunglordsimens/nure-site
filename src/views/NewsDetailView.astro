@@ -36,7 +36,12 @@ const siteLabel = lang === 'uk' ? 'ХНУРЕ' : 'NURE';
 
       <div class="max-w-[720px] pb-8">
         <div class="flex items-center gap-3 mb-4">
-          <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-md border border-nure-blue-border text-nure-blue">{tagLabels[article.tag] || article.tag}</span>
+          <a
+            href={getLocalePath(`/news?tag=${article.tag}`, lang)}
+            class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-md border border-nure-blue-border text-nure-blue hover:bg-nure-blue hover:text-white transition-colors"
+          >
+            {tagLabels[article.tag] || article.tag}
+          </a>
           <span class="font-mono text-[0.72rem] text-text-muted">{formatDate(article.date, lang)}</span>
         </div>
         <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight mb-4">{article.title}</h1>

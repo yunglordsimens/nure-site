@@ -47,8 +47,8 @@ const siteLabel = lang === 'uk' ? 'ХНУРЕ' : 'NURE';
                 : (lang === 'uk' ? `Факультет ${faculty.code}` : `Faculty ${faculty.code}`)}
             </span>
             {faculty.legacyNote && (
-              <span class="font-mono text-[0.64rem] px-2.5 py-0.5 rounded-md border border-border bg-surface-sunken text-text-muted">
-                {faculty.legacyNote[lang]}
+              <span class="font-mono text-[0.68rem] text-text-muted">
+                · {faculty.legacyNote[lang]}
               </span>
             )}
           </div>
@@ -98,13 +98,13 @@ const siteLabel = lang === 'uk' ? 'ХНУРЕ' : 'NURE';
                     {d.name[lang]} →
                   </a>
                   {d.legacySubdomain && (
-                    <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border text-text-muted">
-                      {d.legacySubdomain}
+                    <span class="font-mono text-[0.68rem] text-text-muted">
+                      · {d.legacySubdomain}
                     </span>
                   )}
                   {d.legacyNote && (
-                    <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border text-text-muted">
-                      {d.legacyNote[lang]}
+                    <span class="font-mono text-[0.68rem] text-text-muted">
+                      · {d.legacyNote[lang]}
                     </span>
                   )}
                 </div>

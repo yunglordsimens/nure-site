@@ -27,7 +27,7 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
       <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Новини' : 'News' }]} />
-      <div class="pb-10 border-b border-border">
+      <div class="pb-8 border-b border-border">
         <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-3">
           {lang === 'uk' ? 'Новини' : 'News'}
         </h1>
@@ -35,8 +35,21 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
           {lang === 'uk' ? 'Рейтинги, наукові досягнення, події та життя університету.' : 'Rankings, research milestones, conferences, and university life.'}
         </p>
       </div>
+
+      <!-- Interactive Category Filters -->
+      <div class="flex flex-wrap gap-2 py-5 border-b border-border" role="group" aria-label={lang === 'uk' ? 'Фільтр новин за тегами' : 'Filter news by tag'}>
+        <button type="button" class="news-filter active font-mono text-[0.72rem] px-3.5 py-1.5 rounded-md border border-border transition-all" data-tag="all" aria-pressed="true">
+          {lang === 'uk' ? `Усі (${allArticles.length})` : `All (${allArticles.length})`}
+        </button>
+        {Object.entries(tagLabels).map(([key, label]) => (
+          <button type="button" class="news-filter font-mono text-[0.72rem] px-3.5 py-1.5 rounded-md border border-border transition-all" data-tag={key} aria-pressed="false">
+            {label}
+          </button>
+        ))}
+      </div>
+
       {featured && (
-        <a href={getLocalePath(`/news/${featured.slug}`, lang)} class="block group mt-10 mb-8">
+        <a href={getLocalePath(`/news/${featured.slug}`, lang)} class="news-card block group mt-8 mb-8" data-tag={featured.tag}>
           <div class="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
             <div class="rounded-lg overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
               {featured.image ? (
@@ -47,7 +60,7 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
             </div>
             <div>
               <div class="flex items-center gap-3 mb-3">
-                <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-md border border-nure-blue-border text-nure-blue">{tagLabels[featured.tag] || featured.tag}</span>
+                <span class="font-mono text-[0.66rem] tracking-wider uppercase text-nure-blue font-semibold">{tagLabels[featured.tag] || featured.tag}</span>
                 <span class="font-mono text-[0.72rem] text-text-muted">{formatDate(featured.date, lang)}</span>
               </div>
               <h2 class="text-[1.35rem] font-bold leading-snug tracking-tight mb-2 group-hover:text-nure-blue transition-colors">{featured.title}</h2>
@@ -56,9 +69,10 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
           </div>
         </a>
       )}
+
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 py-8 border-t border-border">
         {rest.map(article => (
-          <a href={getLocalePath(`/news/${article.slug}`, lang)} class="group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all">
+          <a href={getLocalePath(`/news/${article.slug}`, lang)} class="news-card group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all" data-tag={article.tag}>
             <div class="flex items-center gap-2 mb-3">
               <span class="font-mono text-[0.58rem] tracking-wider uppercase text-nure-blue">{tagLabels[article.tag] || article.tag}</span>
               <span class="font-mono text-[0.68rem] text-text-muted">{formatDate(article.date, lang)}</span>
@@ -68,7 +82,57 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
           </a>
         ))}
       </div>
+
+      <div id="news-empty" class="hidden py-10 text-center border border-border rounded-lg bg-surface-sunken mb-8">
+        <div class="text-[0.92rem] text-text-muted mb-3">
+          {lang === 'uk' ? 'У цій категорії поки немає новин.' : 'No articles in this category yet.'}
+        </div>
+        <button id="news-reset-btn" type="button" class="px-4 py-2 bg-nure-blue text-white text-[0.82rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-colors">
+          {lang === 'uk' ? 'Показати всі новини' : 'Show all news'}
+        </button>
+      </div>
     </div>
   </main>
   <Footer lang={lang} />
 </BaseLayout>
+
+<style>
+  .news-filter { color: var(--color-text-muted); background: var(--color-surface-raised); }
+  .news-filter:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .news-filter.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+</style>
+
+<script>
+  const tagBtns = document.querySelectorAll('.news-filter');
+  const newsCards = document.querySelectorAll('.news-card') as NodeListOf<HTMLElement>;
+  const newsEmpty = document.getElementById('news-empty');
+  const newsReset = document.getElementById('news-reset-btn');
+
+  function applyNewsTag(selected: string) {
+    let visible = 0;
+    tagBtns.forEach(b => {
+      const active = (b as HTMLElement).dataset.tag === selected;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    newsCards.forEach(card => {
+      const match = selected === 'all' || card.dataset.tag === selected;
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    newsEmpty?.classList.toggle('hidden', visible > 0);
+  }
+
+  tagBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyNewsTag((btn as HTMLElement).dataset.tag || 'all');
+    });
+  });
+
+  newsReset?.addEventListener('click', () => applyNewsTag('all'));
+
+  const initialTag = new URLSearchParams(window.location.search).get('tag');
+  if (initialTag && Array.from(tagBtns).some(b => (b as HTMLElement).dataset.tag === initialTag)) {
+    applyNewsTag(initialTag);
+  }
+</script>

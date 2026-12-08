@@ -22,7 +22,8 @@ const cards = [
     icon: 'globe' as const,
     title: t('quick.international', lang),
     desc: t('quick.international.desc', lang),
-    href: getLocalePath('/applicants#foreign', lang),
+    href: '/en/applicants#foreign',
+    cue: lang === 'uk' ? 'International? Switch to English →' : undefined,
   },
   {
     icon: 'lab' as const,
@@ -78,6 +79,12 @@ const cards = [
           <h3 class="text-base font-semibold mb-2 leading-snug">{card.title}</h3>
 
           <p class="text-[0.82rem] text-text-muted leading-relaxed">{card.desc}</p>
+
+          {'cue' in card && card.cue && (
+            <div class="font-mono text-[0.68rem] text-nure-blue mt-3 pt-2.5 border-t border-border">
+              {card.cue}
+            </div>
+          )}
 
           <span class="absolute top-5 right-5 text-text-muted text-sm group-hover:text-nure-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
             ↗

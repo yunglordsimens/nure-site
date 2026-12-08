@@ -58,13 +58,13 @@ const siteLabel = lang === 'uk' ? 'ХНУРЕ' : 'NURE';
                 : (lang === 'uk' ? `Факультет ${faculty.code}` : `Faculty ${faculty.code}`)}
             </a>
             {department.legacySubdomain && (
-              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded-md border border-border bg-surface-sunken text-text-muted">
-                {department.legacySubdomain}
+              <span class="font-mono text-[0.68rem] text-text-muted">
+                · {department.legacySubdomain}
               </span>
             )}
             {department.legacyNote && (
-              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded-md border border-border text-text-muted">
-                {department.legacyNote[lang]}
+              <span class="font-mono text-[0.68rem] text-text-muted">
+                · {department.legacyNote[lang]}
               </span>
             )}
           </div>
@@ -173,10 +173,11 @@ const siteLabel = lang === 'uk' ? 'ХНУРЕ' : 'NURE';
             {lang === 'uk' ? 'Дослідження та практика' : 'Research & Practice'}
           </h2>
           {department.labs && department.labs[lang].length > 0 ? (
-            <div class="space-y-2.5">
+            <div class="space-y-0 border-t border-border">
               {department.labs[lang].map(lab => (
-                <div class="border border-border rounded-md px-4 py-3 text-[0.88rem] text-text-secondary">
-                  {lab}
+                <div class="flex items-start gap-2.5 py-3 border-b border-border text-[0.88rem] text-text-secondary">
+                  <span class="font-mono text-[0.72rem] text-nure-blue mt-0.5 shrink-0">→</span>
+                  <span>{lab}</span>
                 </div>
               ))}
             </div>
