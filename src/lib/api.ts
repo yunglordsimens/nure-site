@@ -9,9 +9,10 @@
 
 import { articles } from './articles';
 import { specialties, type TrackId } from './specialties';
+import { fetchLiveWpNews } from './nure-live';
 
 const WP_API_URL = import.meta.env.WP_API_URL || 'https://nure.ua/wp-json/wp/v2';
-const USE_MOCK = import.meta.env.PUBLIC_USE_MOCK !== 'false';
+const USE_MOCK = import.meta.env.PUBLIC_USE_MOCK === 'true';
 
 export interface NewsItem {
   id: number;
@@ -25,6 +26,7 @@ export interface NewsItem {
   imageCaption?: string;
   featured?: boolean;
   related?: string[];
+  sourceUrl?: string;
 }
 
 export interface Program {
@@ -155,28 +157,28 @@ export const partners: Partner[] = [
 
 // ─── Public API ───
 
-export async function getNews(lang: 'uk' | 'en' = 'uk'): Promise<NewsItem[]> {
-  if (USE_MOCK) return mockNews[lang];
+export async function getNewsWithMeta(lang: 'uk' | 'en' = 'uk'): Promise<{ items: NewsItem[]; isLive: boolean }> {
+  if (USE_MOCK) return { items: mockNews[lang], isLive: false };
 
-  const posts = await wpFetch<WPPost[]>(`/posts?per_page=10&_embed&lang=${lang}`);
-  if (!posts) return mockNews[lang];
-  return posts.map(mapWPPost);
+  const live = await fetchLiveWpNews(lang);
+  if (live.isLive && live.items.length >= 3) {
+    return { items: live.items, isLive: true };
+  }
+  return { items: mockNews[lang], isLive: false };
+}
+
+export async function getNews(lang: 'uk' | 'en' = 'uk'): Promise<NewsItem[]> {
+  const { items } = await getNewsWithMeta(lang);
+  return items;
 }
 
 export async function getNewsPost(slug: string, lang: 'uk' | 'en' = 'uk'): Promise<NewsItem | null> {
-  if (USE_MOCK) {
-    return mockNews[lang].find(n => n.slug === slug) || null;
-  }
-
-  const posts = await wpFetch<WPPost[]>(`/posts?slug=${slug}&_embed&lang=${lang}`);
-  if (!posts || posts.length === 0) {
-    return mockNews[lang].find(n => n.slug === slug) || null;
-  }
-  return mapWPPost(posts[0]);
+  const items = await getNews(lang);
+  return items.find(n => n.slug === slug) || mockNews[lang].find(n => n.slug === slug) || null;
 }
 
-export async function getAllNewsSlugs(): Promise<string[]> {
-  const news = await getNews('uk');
+export async function getAllNewsSlugs(lang: 'uk' | 'en' = 'uk'): Promise<string[]> {
+  const news = await getNews(lang);
   return news.map(n => n.slug);
 }
 

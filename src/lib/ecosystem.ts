@@ -213,17 +213,17 @@ export const ecosystemEntries: EcosystemEntry[] = [
     category: { uk: 'Навчальні плани', en: 'Curricula' },
   },
   {
-    id: 'international-portal',
-    tier: 'services',
-    title: { uk: 'Міжнародне співробітництво та Erasmus+', en: 'International Office & Erasmus+' },
+    id: 'international-hub',
+    tier: 'portal',
+    title: { uk: 'Міжнародний вступ та Erasmus+', en: 'International Admission & Erasmus+' },
     subtitle: {
-      uk: 'Програми академічної мобільності, подвійні дипломи та підтримка іноземних студентів.',
-      en: 'Academic mobility calls, double-degree tracks, and international student support.',
+      uk: 'Програми англійською, академічна мобільність у Європі та підтримка іноземних студентів.',
+      en: 'English-taught degree tracks, Erasmus+ mobility calls, and international student guidance.',
     },
-    url: 'https://i.nure.ua/',
-    domainLabel: 'i.nure.ua',
-    external: true,
-    keywords: ['erasmus', 'international', 'мобільність', 'обмін', 'гранти', 'іноземні'],
+    url: '/applicants#foreign',
+    domainLabel: 'nure.ua/applicants#foreign',
+    external: false,
+    keywords: ['erasmus', 'international', 'мобільність', 'обмін', 'гранти', 'іноземні', 'foreign'],
     category: { uk: 'Міжнародна діяльність', en: 'International' },
   },
   {
@@ -239,20 +239,6 @@ export const ecosystemEntries: EcosystemEntry[] = [
     external: true,
     keywords: ['itssi', 'scopus', 'журнал', 'публікація', 'науковий'],
     category: { uk: 'Публікації', en: 'Journal' },
-  },
-  {
-    id: 'pmw-conferences',
-    tier: 'services',
-    title: { uk: 'Наукові конференції ХНУРЕ', en: 'NURE Scientific Conferences' },
-    subtitle: {
-      uk: 'Платформа реєстрації тез, програм конференцій та міжнародних наукових семінарів.',
-      en: 'Registration platform for conference proceedings, programs, and symposiums.',
-    },
-    url: 'https://pmw.nure.ua/',
-    domainLabel: 'pmw.nure.ua',
-    external: true,
-    keywords: ['конференції', 'pmw', 'форум', 'тези', 'наука'],
-    category: { uk: 'Конференції', en: 'Conferences' },
   },
 
   // Tier 3: National Portals

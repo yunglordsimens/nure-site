@@ -4,12 +4,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { mockGroups, mockSchedulesByGroup, groupByDay, getTypeLabel, localizeLesson, getDayName } from '../lib/schedule';
+import { mockGroups, mockSchedulesByGroup, groupByDay, getTypeLabel, localizeLesson, getDayName, getLiveCistDirectory } from '../lib/schedule';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
 
 const defaultGroupId = 10306631;
+const cistDir = await getLiveCistDirectory();
+const topFaculties = cistDir.faculties.slice(0, 7);
+const cistCompactList = cistDir.isLive ? cistDir.groups.map(g => [g.id, g.name, g.faculty] as const) : [];
+const previewGroupMap = Object.fromEntries(mockGroups.map(g => [g.name.toLowerCase(), g.id]));
 
 // Pre-localize all schedules per active language for crisp client switching with 0 mixed text
 const localizedSchedules = Object.fromEntries(
@@ -128,6 +132,65 @@ const pageDesc = lang === 'uk'
         ))}
       </div>
 
+      {cistDir.isLive ? (
+        <section class="py-8 border-t border-border" id="cist-directory">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-[0.65rem] text-nure-blue tracking-[0.15em] uppercase">
+                  {lang === 'uk' ? 'Інтеграція з CIST' : 'CIST Live Connector'}
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full bg-success/15 text-success border border-success/25">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  Live · CIST · {cistDir.groups.length.toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-US')} {lang === 'uk' ? 'груп' : 'groups'}
+                </span>
+              </div>
+              <h2 class="text-[1.25rem] font-bold tracking-tight">
+                {lang === 'uk' ? 'Пошук групи у системі CIST' : 'Search All Live CIST Groups'}
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <input
+              type="search"
+              id="cist-search"
+              autocomplete="off"
+              placeholder={lang === 'uk' ? 'Пошук групи: ТЕМВм-26-1, ПЗПІ-24-2, КІБС...' : 'Search group: TEMVm-26-1, PZPI-24-2, KIBS...'}
+              class="flex-1 bg-surface-raised border border-border rounded-lg px-4 py-2.5 text-[0.88rem] font-mono focus:border-nure-blue focus:outline-none transition-colors"
+            />
+            <span id="cist-dir-count" class="self-center font-mono text-[0.72rem] text-text-muted shrink-0"></span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-5" role="group" aria-label={lang === 'uk' ? 'Фільтр факультетів CIST' : 'Filter CIST faculties'}>
+            <button type="button" class="cist-fac-btn active font-mono text-[0.68rem] px-3 py-1.5 rounded-md border border-border transition-colors" data-fac="all" aria-pressed="true">
+              {lang === 'uk' ? 'Усі' : 'All'}
+            </button>
+            {topFaculties.map(fac => (
+              <button type="button" class="cist-fac-btn font-mono text-[0.68rem] px-3 py-1.5 rounded-md border border-border transition-colors" data-fac={fac} aria-pressed="false">
+                {fac}
+              </button>
+            ))}
+          </div>
+
+          <div id="cist-dir-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </section>
+      ) : (
+        <section class="py-6 border-t border-border">
+          <div class="border border-border rounded-lg bg-surface-sunken px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-[0.82rem] text-text-secondary leading-relaxed">
+              <span class="font-mono text-[0.68rem] text-nure-blue uppercase tracking-wider mr-2">CIST API</span>
+              {lang === 'uk'
+                ? 'CIST API (cist.nure.ua/ias/app/tt/P_API_GROUP_JSON) підключено з автоматичним резервом. Під час збірки сервер CIST не відповів, тому показані 9 типових розкладів факультетів; повний розклад усіх груп доступний напряму в CIST.'
+                : 'CIST API (cist.nure.ua/ias/app/tt/P_API_GROUP_JSON) is wired with automatic build-time fallback. CIST did not respond during build, so 9 representative faculty timetables are shown; full real-time group schedules open directly in CIST.'}
+            </div>
+            <a href="https://cist.nure.ua/" target="_blank" rel="noopener" class="font-mono text-[0.74rem] text-nure-blue hover:underline shrink-0">
+              cist.nure.ua ↗
+            </a>
+          </div>
+        </section>
+      )}
+
       <div class="py-8 border-t border-border text-center">
         <p class="text-[0.82rem] text-text-muted mb-3">
           {lang === 'uk' ? 'Повний розклад доступний у системі CIST' : 'Full real-time timetable is available in CIST'}
@@ -144,11 +207,26 @@ const pageDesc = lang === 'uk'
 </BaseLayout>
 
 <script type="application/json" id="schedule-data" set:html={JSON.stringify(clientPayload)}></script>
+{cistDir.isLive && (
+  <script
+    type="application/json"
+    id="cist-directory-data"
+    set:html={JSON.stringify({
+      groups: cistCompactList,
+      previewMap: previewGroupMap,
+      shownLabel: lang === 'uk' ? 'Показано' : 'Showing',
+      ofLabel: lang === 'uk' ? 'із' : 'of',
+      openCistLabel: lang === 'uk' ? 'CIST ↗' : 'CIST ↗',
+      previewBtnLabel: lang === 'uk' ? 'Тиждень ↑' : 'Preview ↑',
+      emptyDirLabel: lang === 'uk' ? 'Груп за цим запитом не знайдено.' : 'No matching groups found.',
+    })}
+  ></script>
+)}
 
 <style>
-  .week-btn { color: var(--color-text-muted); }
-  .week-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
-  .week-btn.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+  .week-btn, .cist-fac-btn { color: var(--color-text-muted); }
+  .week-btn:hover, .cist-fac-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .week-btn.active, .cist-fac-btn.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
 </style>
 
 <script>
@@ -267,4 +345,85 @@ const pageDesc = lang === 'uk'
       renderSchedule();
     });
   });
+
+  // Live CIST directory explorer (active when build reached cist.nure.ua)
+  const dirDataEl = document.getElementById('cist-directory-data');
+  if (dirDataEl?.textContent) {
+    interface DirPayload {
+      groups: Array<[number, string, string]>;
+      previewMap: Record<string, number>;
+      shownLabel: string;
+      ofLabel: string;
+      openCistLabel: string;
+      previewBtnLabel: string;
+      emptyDirLabel: string;
+    }
+    const dirPayload = JSON.parse(dirDataEl.textContent) as DirPayload;
+    const dirInput = document.getElementById('cist-search') as HTMLInputElement | null;
+    const dirGrid = document.getElementById('cist-dir-grid');
+    const dirCount = document.getElementById('cist-dir-count');
+    const facButtons = document.querySelectorAll('.cist-fac-btn');
+    let activeFac = 'all';
+
+    function renderDirectory() {
+      if (!dirGrid) return;
+      const q = (dirInput?.value || '').trim().toLowerCase();
+      const matches = dirPayload.groups.filter(([, name, fac]) => {
+        const facOk = activeFac === 'all' || fac === activeFac;
+        if (!facOk) return false;
+        return !q || name.toLowerCase().includes(q) || fac.toLowerCase().includes(q);
+      });
+      const shown = matches.slice(0, 18);
+      if (dirCount) {
+        dirCount.textContent = `${dirPayload.shownLabel} ${shown.length} ${dirPayload.ofLabel} ${matches.length}`;
+      }
+      if (shown.length === 0) {
+        dirGrid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 border border-border rounded-lg p-6 text-center text-[0.85rem] text-text-muted">${dirPayload.emptyDirLabel}</div>`;
+        return;
+      }
+      dirGrid.innerHTML = shown.map(([id, name, fac]) => {
+        const previewId = dirPayload.previewMap[name.toLowerCase()];
+        const previewAction = previewId
+          ? `<button type="button" class="cist-load-preview font-mono text-[0.68rem] px-2.5 py-1 rounded-md border border-nure-blue-border text-nure-blue hover:bg-nure-blue hover:text-white transition-colors" data-preview-id="${previewId}">${dirPayload.previewBtnLabel}</button>`
+          : '';
+        return `
+          <div class="border border-border rounded-lg px-4 py-3 bg-surface-raised flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-mono text-[0.86rem] font-semibold truncate">${name}</div>
+              <div class="font-mono text-[0.66rem] text-text-muted truncate">${fac} · ID ${id}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${previewAction}
+              <a href="https://cist.nure.ua/" target="_blank" rel="noopener" class="font-mono text-[0.68rem] px-2.5 py-1 rounded-md border border-border text-nure-blue hover:border-nure-blue transition-colors">${dirPayload.openCistLabel}</a>
+            </div>
+          </div>`;
+      }).join('');
+
+      dirGrid.querySelectorAll('.cist-load-preview').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = (btn as HTMLElement).dataset.previewId;
+          if (targetId && select && schedulesByGroup[targetId]) {
+            select.value = targetId;
+            try { localStorage.setItem('nure_schedule_group', targetId); } catch {}
+            renderSchedule();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    dirInput?.addEventListener('input', renderDirectory);
+    facButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFac = (btn as HTMLElement).dataset.fac || 'all';
+        facButtons.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderDirectory();
+      });
+    });
+    renderDirectory();
+  }
 </script>

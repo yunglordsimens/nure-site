@@ -20,7 +20,8 @@ const cleanUkPath = rawPath === '/en' || rawPath === '/en/' ? '/' : rawPath.repl
 const cleanEnPath = cleanUkPath === '/' ? '/en/' : `/en${cleanUkPath}`;
 const canonicalUrl = `${siteBase}${rawPath}`;
 const ogImageUrl = `${siteBase}/images/hero.webp`;
-const hasEnCounterpart = !noindex && !cleanUkPath.endsWith('/404');
+const isSingleLangNewsDetail = cleanUkPath.startsWith('/news/');
+const hasEnCounterpart = !noindex && !cleanUkPath.endsWith('/404') && !isSingleLangNewsDetail;
 ---
 
 <!DOCTYPE html>
@@ -67,9 +68,15 @@ const hasEnCounterpart = !noindex && !cleanUkPath.endsWith('/404');
   <link rel="canonical" href={canonicalUrl} />
   {!noindex && (
     <>
-      <link rel="alternate" hreflang="uk" href={`${siteBase}${cleanUkPath}`} />
-      {hasEnCounterpart && <link rel="alternate" hreflang="en" href={`${siteBase}${cleanEnPath}`} />}
-      <link rel="alternate" hreflang="x-default" href={`${siteBase}${cleanUkPath}`} />
+      {isSingleLangNewsDetail ? (
+        <link rel="alternate" hreflang={lang} href={canonicalUrl} />
+      ) : (
+        <>
+          <link rel="alternate" hreflang="uk" href={`${siteBase}${cleanUkPath}`} />
+          {hasEnCounterpart && <link rel="alternate" hreflang="en" href={`${siteBase}${cleanEnPath}`} />}
+          <link rel="alternate" hreflang="x-default" href={`${siteBase}${cleanUkPath}`} />
+        </>
+      )}
     </>
   )}
 

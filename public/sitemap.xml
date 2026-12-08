@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://nure-site.vercel.app/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/en/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/"/>
+  </url>
+  <url>
     <loc>https://nure-site.vercel.app/about</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/about"/>
@@ -11,7 +27,7 @@
   <url>
     <loc>https://nure-site.vercel.app/en/about</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/about"/>
@@ -706,23 +722,23 @@
   </url>
   <url>
     <loc>https://nure-site.vercel.app/ecosystem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/ecosystem"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/ecosystem"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/ecosystem"/>
   </url>
   <url>
     <loc>https://nure-site.vercel.app/en/ecosystem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/ecosystem"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/ecosystem"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/ecosystem"/>
   </url>
   <url>
     <loc>https://nure-site.vercel.app/events</loc>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/events"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/events"/>
@@ -730,11 +746,27 @@
   </url>
   <url>
     <loc>https://nure-site.vercel.app/en/events</loc>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/events"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/events"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/events"/>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/faculties</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/faculties"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/faculties"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/faculties"/>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/en/faculties</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/faculties"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/faculties"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/faculties"/>
   </url>
   <url>
     <loc>https://nure-site.vercel.app/faculties/akits</loc>
@@ -751,22 +783,6 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/faculties/akits"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/faculties/akits"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/faculties/akits"/>
-  </url>
-  <url>
-    <loc>https://nure-site.vercel.app/faculties</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/faculties"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/faculties"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/faculties"/>
-  </url>
-  <url>
-    <loc>https://nure-site.vercel.app/en/faculties</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/faculties"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/faculties"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/faculties"/>
   </url>
   <url>
     <loc>https://nure-site.vercel.app/faculties/irtm</loc>
@@ -865,41 +881,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/faculties/nnilbi"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/"/>
-  </url>
-  <url>
-    <loc>https://nure-site.vercel.app/en/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/"/>
-  </url>
-  <url>
-    <loc>https://nure-site.vercel.app/news/education-career-kremenchuk</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/education-career-kremenchuk"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/education-career-kremenchuk"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/education-career-kremenchuk"/>
-  </url>
-  <url>
-    <loc>https://nure-site.vercel.app/en/news/education-career-kremenchuk</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/education-career-kremenchuk"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/education-career-kremenchuk"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/education-career-kremenchuk"/>
-  </url>
-  <url>
     <loc>https://nure-site.vercel.app/news</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news"/>
@@ -907,63 +891,105 @@
   <url>
     <loc>https://nure-site.vercel.app/en/news</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/news/nure-qs-europe-2026</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nure-site.vercel.app/news/do-85-richchia-vid-dnia-narodzhennia-pochesnoho-profesora-khnure-iuriia-ivanovycha-voloshchuka</loc>
+    <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/nure-qs-europe-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/nure-qs-europe-2026"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/nure-qs-europe-2026"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/en/news/nure-qs-europe-2026</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nure-site.vercel.app/news/do-dnia-hidnosti-ta-svobody-v-khnure-vshanuvaly-pam-iat-heroia-ukrainy-vypusknyka-universytetu-ievhena-kotliara-ta-vsikh-bortsiv-za-voliu-ukrainy</loc>
+    <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/nure-qs-europe-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/nure-qs-europe-2026"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/nure-qs-europe-2026"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/news/scopus-journal</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nure-site.vercel.app/news/khnure-oholoshuie-konkurs-na-zamishchennia-vakantnykh-posad-naukovo-pedahohichnykh-pratsivnykiv</loc>
+    <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/scopus-journal"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/scopus-journal"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/scopus-journal"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/en/news/scopus-journal</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nure-site.vercel.app/en/news/nure-academic-council-has-approved-the-regulations-on-the-prevention-of-forced-labour-and-modern-forms-of-exploitation</loc>
+    <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/scopus-journal"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/scopus-journal"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/scopus-journal"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/news/the-natural-sciences</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nure-site.vercel.app/en/news/nure-and-a42-launch-an-ethical-hacking-course-for-master-s-students</loc>
+    <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/the-natural-sciences"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/the-natural-sciences"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/the-natural-sciences"/>
   </url>
   <url>
-    <loc>https://nure-site.vercel.app/en/news/the-natural-sciences</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://nure-site.vercel.app/en/news/nure-hosts-a-horizon-europe-seminar</loc>
+    <changefreq>daily</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/news/the-natural-sciences"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/news/the-natural-sciences"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/news/the-natural-sciences"/>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/en/news/nure-participated-in-the-all-ukrainian-conference-digital-technologies-of-resilience-education-science-and-innovation-of-frontline-cities</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/en/news/nure-receives-platinum-award-from-kharkiv-it-cluster-for-its-contribution-to-it-education</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/protiahom-lystopada-za-pidtrymky-ministerstva-tsyfrovoi-transformatsii-ukrainy-tryvaie-shchorichna-vseukrainska-initsiatyva-misiats-tsyfrovoi-hramotnosti</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/en/news/two-bronze-medals-one-great-victory</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/vchena-rada-khnure-zatverdyla-polozhennia-pro-zapobihannia-prymusovij-pratsi-ta-zakhyst-prav-uchasnykiv-osvitnoho-protsesu</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody-2</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody-2-2</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody-2-2-2</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody-2-2-3</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody-2-2-4</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nure-site.vercel.app/news/z-dnem-hidnosti-ta-svobody-2-2-5</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nure-site.vercel.app/schedule</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/schedule"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/schedule"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/schedule"/>
@@ -971,7 +997,7 @@
   <url>
     <loc>https://nure-site.vercel.app/en/schedule</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/schedule"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/schedule"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/schedule"/>
@@ -995,7 +1021,7 @@
   <url>
     <loc>https://nure-site.vercel.app/students</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/students"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/students"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/students"/>
@@ -1003,7 +1029,7 @@
   <url>
     <loc>https://nure-site.vercel.app/en/students</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://nure-site.vercel.app/students"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nure-site.vercel.app/en/students"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nure-site.vercel.app/students"/>

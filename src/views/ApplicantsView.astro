@@ -602,7 +602,18 @@ const pageDesc = lang === 'uk'
   const counter = document.getElementById('spec-count');
   const emptyState = document.getElementById('spec-empty');
   const resetBtn = document.getElementById('spec-reset-btn');
-  const countUnitLabel = counter?.getAttribute('data-unit-label') || 'програм';
+  const countLang = document.documentElement.lang === 'en' ? 'en' : 'uk';
+
+  function formatProgramCount(n: number): string {
+    if (countLang === 'en') {
+      return `${n} ${n === 1 ? 'program' : 'programs'}`;
+    }
+    const mod100 = n % 100;
+    const mod10 = n % 10;
+    if (mod10 === 1 && mod100 !== 11) return `${n} програма`;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} програми`;
+    return `${n} програм`;
+  }
 
   let activeTrack = 'all';
   let activeDegree = 'all';
@@ -624,7 +635,7 @@ const pageDesc = lang === 'uk'
       if (match) visible++;
     });
 
-    if (counter) counter.textContent = `${visible} ${countUnitLabel}`;
+    if (counter) counter.textContent = formatProgramCount(visible);
     emptyState?.classList.toggle('hidden', visible > 0);
   }
 

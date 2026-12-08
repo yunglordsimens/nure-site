@@ -9,8 +9,10 @@
  * The mock data below simulates a week of classes for demo purposes.
  */
 
+import { fetchLiveCistGroups, type LiveCistDirectory } from './nure-live';
+
 const CIST_API_URL = import.meta.env.CIST_API_URL || 'https://cist.nure.ua/ias/app/tt';
-const USE_MOCK = import.meta.env.PUBLIC_USE_MOCK !== 'false';
+const USE_MOCK = import.meta.env.PUBLIC_USE_MOCK === 'true';
 
 export interface ScheduleGroup {
   id: number;
@@ -261,6 +263,25 @@ async function cistFetch<T>(endpoint: string): Promise<T | null> {
   } catch {
     return null;
   }
+}
+
+export async function getLiveCistDirectory(): Promise<LiveCistDirectory> {
+  if (!USE_MOCK) {
+    const live = await fetchLiveCistGroups();
+    if (live?.isLive && live.groups.length >= 20) {
+      return live;
+    }
+  }
+  const fallbackGroups = mockGroups.map(g => ({
+    id: g.id,
+    name: g.name,
+    faculty: g.faculty,
+  }));
+  return {
+    groups: fallbackGroups,
+    faculties: Array.from(new Set(fallbackGroups.map(g => g.faculty))),
+    isLive: false,
+  };
 }
 
 export async function getGroups(): Promise<ScheduleGroup[]> {

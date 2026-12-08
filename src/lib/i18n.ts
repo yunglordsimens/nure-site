@@ -194,9 +194,15 @@ export function getSwitchLocalePath(pathname: string, currentLang: Lang): string
     if (normalized === '/docs' || normalized === '/audit') {
       return '/en/';
     }
+    if (normalized.startsWith('/news/')) {
+      return '/en/news';
+    }
     return normalized === '/' ? '/en/' : `/en${normalized}`;
   }
   if (normalized === '/en') return '/';
+  if (normalized.startsWith('/en/news/')) {
+    return '/news';
+  }
   const stripped = normalized.replace(/^\/en(?=\/|$)/, '');
   return stripped || '/';
 }

@@ -3,7 +3,7 @@ import NewsDetailView from '../../views/NewsDetailView.astro';
 import { getAllNewsSlugs, getNewsPost } from '../../lib/api';
 
 export async function getStaticPaths() {
-  const slugs = await getAllNewsSlugs();
+  const slugs = await getAllNewsSlugs('uk');
   return slugs.map(slug => ({ params: { slug } }));
 }
 

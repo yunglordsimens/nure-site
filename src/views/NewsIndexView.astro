@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { getNews, formatDate } from '../lib/api';
+import { getNewsWithMeta, formatDate } from '../lib/api';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
@@ -14,7 +14,8 @@ const tagLabels: Record<string, string> = lang === 'uk'
   ? { rankings: 'Рейтинги', science: 'Наука', events: 'Події', university: 'Університет' }
   : { rankings: 'Rankings', science: 'Science', events: 'Events', university: 'University' };
 
-const allArticles = (await getNews(lang)).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const { items: rawArticles, isLive } = await getNewsWithMeta(lang);
+const allArticles = [...rawArticles].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 const featured = allArticles[0];
 const rest = allArticles.slice(1);
 
@@ -28,9 +29,17 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
     <div class="max-w-[1320px] mx-auto">
       <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Новини' : 'News' }]} />
       <div class="pb-8 border-b border-border">
-        <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-3">
-          {lang === 'uk' ? 'Новини' : 'News'}
-        </h1>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight">
+            {lang === 'uk' ? 'Новини' : 'News'}
+          </h1>
+          {isLive && (
+            <span class="inline-flex items-center gap-1.5 font-mono text-[0.65rem] px-2.5 py-1 rounded-full bg-success/15 text-success border border-success/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              Live · nure.ua WordPress
+            </span>
+          )}
+        </div>
         <p class="text-[1rem] text-text-secondary max-w-[480px]">
           {lang === 'uk' ? 'Рейтинги, наукові досягнення, події та життя університету.' : 'Rankings, research milestones, conferences, and university life.'}
         </p>
@@ -53,7 +62,7 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
           <div class="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
             <div class="rounded-lg overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
               {featured.image ? (
-                <img src={featured.image} alt={featured.imageCaption || featured.title} class="w-full h-full object-cover object-top" loading="lazy" />
+                <img src={featured.image} alt={featured.imageCaption || featured.title} class="w-full h-full object-cover object-top" loading="eager" fetchpriority="high" />
               ) : (
                 <div class="absolute inset-0 flex items-center justify-center"><span class="text-white/[0.05] text-3xl font-extrabold">{lang === 'uk' ? 'ХНУРЕ' : 'NURE'}</span></div>
               )}
