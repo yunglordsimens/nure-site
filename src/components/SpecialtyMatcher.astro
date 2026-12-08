@@ -1,0 +1,356 @@
+---
+import type { Lang } from '../lib/i18n';
+import { matcherSteps, specialtyDiffs, interestToTrack } from '../lib/matcher';
+import { specialties, specialtyTracks } from '../lib/specialties';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const specsSummary = Object.values(specialties).map(s => ({
+  code: s.code,
+  legacyCode: s.legacyCode,
+  name: s.name[lang],
+  facultyCode: s.facultyCode,
+  facultySlug: s.facultySlug,
+  track: s.track,
+  hasEn: s.languages.includes('en'),
+  hasPhd: s.degrees.includes('phd'),
+  diff: specialtyDiffs[s.code]?.[lang] || s.description[lang],
+}));
+
+const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.label[lang]]));
+---
+
+<section id="matcher" class="py-10 border-b border-border" aria-label={lang === 'uk' ? 'Інтерактивний підбір спеціальності' : 'Interactive specialty matcher'}>
+  <div class="border border-border rounded-lg bg-surface-raised p-6 sm:p-8">
+    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+      <div>
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Підбір за 20 секунд' : '20-Second Orientation'}
+        </div>
+        <h2 class="text-[1.4rem] sm:text-[1.6rem] font-bold tracking-tight">
+          {lang === 'uk' ? 'Не знаєш, яку спеціальність обрати?' : 'Not sure which specialty fits best?'}
+        </h2>
+        <p class="text-[0.88rem] text-text-secondary mt-1 max-w-[620px]">
+          {lang === 'uk'
+            ? '3 короткі питання покажуть різницю між напрямами ХНУРЕ або чесно підкажуть, якщо твій інтерес поза технічним профілем.'
+            : '3 quick questions highlight real differences between NURE majors, or tell you honestly if your interest fits a non-STEM university better.'}
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="matcher-step-badge" class="font-mono text-[0.7rem] px-2.5 py-1 rounded-md bg-surface-sunken border border-border text-text-muted tabular-nums">
+          {lang === 'uk' ? 'Крок 1 / 3' : 'Step 1 / 3'}
+        </span>
+        <button
+          id="matcher-reset"
+          type="button"
+          class="hidden font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors min-h-[36px]"
+        >
+          {lang === 'uk' ? 'Почати знову' : 'Restart'}
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive steps container -->
+    <div id="matcher-steps-wrap">
+      {matcherSteps.map((step, sIdx) => (
+        <div
+          class:list={['matcher-step', sIdx === 0 ? '' : 'hidden']}
+          data-step-index={sIdx}
+          data-step-id={step.id}
+        >
+          <div class="text-[1rem] font-semibold text-text-primary mb-3.5">{step.prompt[lang]}</div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {step.options.map(opt => (
+              <button
+                type="button"
+                class="matcher-option min-h-[44px] text-left px-4 py-3 rounded-md border border-border bg-surface hover:border-nure-blue hover:bg-nure-blue-muted transition-all flex items-center justify-between gap-3 group"
+                data-step-id={step.id}
+                data-value={opt.id}
+                aria-pressed="false"
+              >
+                <span class="text-[0.86rem] font-medium text-text-primary leading-snug">{opt.label[lang]}</span>
+                <span class="font-mono text-[0.72rem] text-text-muted group-hover:text-nure-blue shrink-0">→</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Result view: STEM/Tech matched specialties -->
+    <div id="matcher-result-stem" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border">
+        <div>
+          <div class="font-mono text-[0.65rem] text-nure-blue uppercase tracking-wider mb-0.5">
+            {lang === 'uk' ? 'Рекомендований вибір у ХНУРЕ' : 'Recommended NURE Tracks'}
+          </div>
+          <div id="matcher-result-headline" class="text-[1.05rem] font-bold"></div>
+        </div>
+
+        <button
+          id="matcher-apply-catalog"
+          type="button"
+          class="px-4 py-2 bg-nure-blue text-white text-[0.82rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-colors min-h-[44px]"
+        >
+          {lang === 'uk' ? 'Показати цей напрям у каталозі ↓' : 'Filter catalog by this track ↓'}
+        </button>
+      </div>
+
+      <div id="matcher-cards" class="grid md:grid-cols-3 gap-3.5"></div>
+
+      <div class="pt-3 border-t border-border flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8rem] text-text-muted">
+        <span class="font-mono text-[0.68rem] uppercase tracking-wider">
+          {lang === 'uk' ? 'Перевірити прохідні бали й порівняти по Україні:' : 'Verify cutoffs & compare across Ukraine:'}
+        </span>
+        <a href="https://vstup.osvita.ua/uni/92/" target="_blank" rel="noopener" class="font-mono text-[0.75rem] text-nure-blue hover:underline">
+          Вступ.ОСВІТА.UA ↗
+        </a>
+        <a href="https://registry.edbo.gov.ua/university/92/" target="_blank" rel="noopener" class="font-mono text-[0.75rem] text-nure-blue hover:underline">
+          Реєстр ЄДЕБО ↗
+        </a>
+        <a href="https://dou.ua/lenta/tags/%D0%92%D0%9D%D0%97/" target="_blank" rel="noopener" class="font-mono text-[0.75rem] text-nure-blue hover:underline">
+          DOU.ua ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Result view: Honest non-profile guidance -->
+    <div id="matcher-result-nonstem" class="hidden space-y-4 border border-border rounded-lg bg-surface-sunken p-5 sm:p-6">
+      <div class="font-mono text-[0.65rem] text-nure-blue uppercase tracking-wider">
+        {lang === 'uk' ? 'Чесна порада вступнику' : 'Transparent Admissions Advice'}
+      </div>
+      <h3 class="text-[1.15rem] font-bold leading-snug">
+        {lang === 'uk'
+          ? 'Ймовірно, тобі краще підійде класичний, юридичний або мистецький ЗВО'
+          : 'A comprehensive, law, clinical medical, or fine arts university is likely a better fit'}
+      </h3>
+      <p class="text-[0.88rem] text-text-secondary leading-relaxed max-w-[700px]">
+        {lang === 'uk'
+          ? 'ХНУРЕ є профільним технічним університетом (IT, радіоелектроніка, інженерія). Ми не готуємо юристів, філологів чи лікарів, тому радимо порівняти інші університети України у відкритих базах.'
+          : 'NURE is a specialized technical university focusing on IT, radio electronics, and engineering. Because we do not train lawyers, philologists, or clinical doctors, we encourage comparing other Ukrainian universities via open national registries.'}
+      </p>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a
+          href="https://vstup.osvita.ua/"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-nure-blue text-white text-[0.82rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-colors min-h-[44px]"
+        >
+          {lang === 'uk' ? 'Усі ЗВО на Вступ.ОСВІТА.UA ↗' : 'All Universities on Vstup.OSVITA.UA ↗'}
+        </a>
+        <a
+          href="https://osvita.ua/vnz/rating/"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 border border-border bg-surface-raised text-[0.82rem] font-semibold rounded-md hover:border-nure-blue hover:text-nure-blue transition-colors min-h-[44px]"
+        >
+          {lang === 'uk' ? 'Консолідований рейтинг ЗВО ↗' : 'Osvita.ua University Ranking ↗'}
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-border flex flex-wrap items-center gap-3 text-[0.82rem] text-text-secondary">
+        <span>
+          {lang === 'uk'
+            ? 'Якщо ж цікавить дизайн або економіка на стику з технологіями:'
+            : 'If you are curious about design or economics at the intersection with tech:'}
+        </span>
+        <a href="/applicants/specialties/G20" class="font-mono text-[0.75rem] px-2.5 py-1 rounded-md border border-border bg-surface-raised text-nure-blue hover:border-nure-blue transition-colors">
+          G20 · Видавництво та поліграфія →
+        </a>
+        <a href="/applicants/specialties/C1" class="font-mono text-[0.75rem] px-2.5 py-1 rounded-md border border-border bg-surface-raised text-nure-blue hover:border-nure-blue transition-colors">
+          C1 · Економіка та міжнародні відносини →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script
+  id="nure-matcher-data"
+  type="application/json"
+  set:html={JSON.stringify({ specsSummary, trackLabels, interestToTrack, lang })}
+></script>
+
+<script>
+  interface SpecItem {
+    code: string;
+    legacyCode: string;
+    name: string;
+    facultyCode: string;
+    facultySlug: string;
+    track: string;
+    hasEn: boolean;
+    hasPhd: boolean;
+    diff: string;
+  }
+
+  const dataEl = document.getElementById('nure-matcher-data');
+  let specsSummary: SpecItem[] = [];
+  let trackLabels: Record<string, string> = {};
+  let interestToTrack: Record<string, string> = {};
+  let mLang = 'uk';
+
+  try {
+    const parsed = JSON.parse(dataEl?.textContent || '{}');
+    specsSummary = parsed.specsSummary || [];
+    trackLabels = parsed.trackLabels || {};
+    interestToTrack = parsed.interestToTrack || {};
+    if (parsed.lang) mLang = parsed.lang;
+  } catch {}
+
+  const steps = document.querySelectorAll('.matcher-step') as NodeListOf<HTMLElement>;
+  const options = document.querySelectorAll('.matcher-option') as NodeListOf<HTMLButtonElement>;
+  const stepBadge = document.getElementById('matcher-step-badge');
+  const resetBtn = document.getElementById('matcher-reset');
+  const stepsWrap = document.getElementById('matcher-steps-wrap');
+  const stemResult = document.getElementById('matcher-result-stem');
+  const nonStemResult = document.getElementById('matcher-result-nonstem');
+  const resultHeadline = document.getElementById('matcher-result-headline');
+  const resultCards = document.getElementById('matcher-cards');
+  const applyCatalogBtn = document.getElementById('matcher-apply-catalog');
+
+  const answers: Record<string, string> = {};
+  let activeTrackResult = 'all';
+
+  function esc(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function rankSpecialties(): { top: SpecItem[]; primaryTrack: string } {
+    const interest = answers.interest || 'code';
+    const style = answers.style || 'build';
+    const goal = answers.goal || 'industry';
+
+    const interestScores: Record<string, Record<string, number>> = {
+      code: { F2: 10, F6: 8, F3: 7, F7: 5 },
+      'ai-data': { F3: 10, F4: 9, F1: 8, F6: 4 },
+      'cyber-net': { F5: 10, G5: 8, F7: 6, G6: 4 },
+      hardware: { F7: 10, G7: 9, G5: 7, G6: 6 },
+      media: { G20: 10, F6: 6, F2: 5, C1: 4 },
+      biomed: { G22: 10, E6: 9, G7: 5, G6: 5 },
+    };
+
+    const styleBoost: Record<string, Record<string, number>> = {
+      build: { F2: 3, F6: 3, F7: 2, G7: 2, F5: 2 },
+      research: { F3: 3, F1: 3, F4: 3, E6: 3, G22: 2 },
+      lab: { F7: 3, G5: 3, G7: 3, G6: 3, G22: 2, F5: 2 },
+      visual: { G20: 4, C1: 3, F4: 2, F6: 2 },
+    };
+
+    const base = interestScores[interest] || {};
+    const boost = styleBoost[style] || {};
+
+    const scored = specsSummary.map(s => {
+      let score = (base[s.code] || 0) * 10 + (boost[s.code] || 0) * 4;
+      if (goal === 'science' && s.hasPhd) score += 5;
+      if (goal === 'intl' && s.hasEn) score += 6;
+      if (goal === 'industry' && ['F2', 'F5', 'F6', 'G20', 'G7'].includes(s.code)) score += 4;
+      return { spec: s, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const primaryTrack = interestToTrack[interest] || scored[0]?.spec.track || 'all';
+    return { top: scored.slice(0, 3).map(x => x.spec), primaryTrack };
+  }
+
+  function showStep(index: number) {
+    stepsWrap?.classList.remove('hidden');
+    stemResult?.classList.add('hidden');
+    nonStemResult?.classList.add('hidden');
+    steps.forEach((s, i) => s.classList.toggle('hidden', i !== index));
+    if (stepBadge) {
+      stepBadge.textContent = mLang === 'uk' ? `Крок ${index + 1} / 3` : `Step ${index + 1} / 3`;
+    }
+    resetBtn?.classList.toggle('hidden', index === 0);
+  }
+
+  function showNonStem() {
+    stepsWrap?.classList.add('hidden');
+    stemResult?.classList.add('hidden');
+    nonStemResult?.classList.remove('hidden');
+    if (stepBadge) stepBadge.textContent = mLang === 'uk' ? 'Порада' : 'Guidance';
+    resetBtn?.classList.remove('hidden');
+  }
+
+  function showStemResult() {
+    const { top, primaryTrack } = rankSpecialties();
+    activeTrackResult = primaryTrack;
+
+    stepsWrap?.classList.add('hidden');
+    nonStemResult?.classList.add('hidden');
+    stemResult?.classList.remove('hidden');
+    resetBtn?.classList.remove('hidden');
+
+    if (stepBadge) stepBadge.textContent = mLang === 'uk' ? 'Готово · 3 / 3' : 'Done · 3 / 3';
+    if (resultHeadline) {
+      const trName = trackLabels[primaryTrack] || '';
+      resultHeadline.textContent =
+        mLang === 'uk'
+          ? `Найкраще збігаються (${trName}):`
+          : `Best matches (${trName}):`;
+    }
+
+    if (resultCards) {
+      const legacyLabel = mLang === 'uk' ? 'раніше' : 'ex-';
+      const moreLabel = mLang === 'uk' ? 'Детальніше →' : 'View specialty →';
+      resultCards.innerHTML = top
+        .map(
+          (s, idx) => `
+        <a href="/applicants/specialties/${esc(s.code)}" class="group border ${idx === 0 ? 'border-nure-blue bg-nure-blue-muted/40' : 'border-border bg-surface'} rounded-lg p-4 hover:border-nure-blue transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-[0.7rem] font-semibold text-nure-blue">${esc(s.code)} (${esc(legacyLabel)} ${esc(s.legacyCode)})</span>
+              <span class="font-mono text-[0.62rem] px-1.5 py-0.5 rounded-md bg-surface-sunken border border-border text-text-muted">${esc(s.facultyCode)}</span>
+            </div>
+            <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">${esc(s.name)}</h3>
+            <p class="text-[0.8rem] text-text-secondary leading-relaxed">${esc(s.diff)}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-border font-mono text-[0.72rem] text-nure-blue">${moreLabel}</div>
+        </a>`
+        )
+        .join('');
+    }
+  }
+
+  options.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stepId = btn.dataset.stepId || '';
+      const val = btn.dataset.value || '';
+      answers[stepId] = val;
+
+      options.forEach(o => {
+        if (o.dataset.stepId === stepId) {
+          o.setAttribute('aria-pressed', o === btn ? 'true' : 'false');
+        }
+      });
+
+      if (stepId === 'interest' && val === 'non-stem') {
+        showNonStem();
+        return;
+      }
+
+      if (stepId === 'interest') showStep(1);
+      else if (stepId === 'style') showStep(2);
+      else showStemResult();
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    delete answers.interest;
+    delete answers.style;
+    delete answers.goal;
+    options.forEach(o => o.setAttribute('aria-pressed', 'false'));
+    showStep(0);
+  });
+
+  applyCatalogBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('nure:filter-track', { detail: { track: activeTrackResult } }));
+  });
+</script>

@@ -3,11 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import SpecialtyMatcher from '../../components/SpecialtyMatcher.astro';
 import { programs } from '../../lib/api';
 import { faculties } from '../../lib/faculties';
 import { specialtyTracks } from '../../lib/specialties';
+import { getRankingsByGroup } from '../../lib/rankings';
 
 const lang = 'uk' as const;
+const uaComparisonSources = getRankingsByGroup('ukraine');
 
 const facultyList = Object.values(faculties);
 
@@ -246,6 +249,9 @@ const dates = [
         </div>
       </section>
 
+      <!-- SPECIALTY MATCHER -->
+      <SpecialtyMatcher lang={lang} />
+
       <!-- SPECIALTIES with Track + Faculty + Degree Filter -->
       <section id="specialties" class="py-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
@@ -348,6 +354,50 @@ const dates = [
         </div>
       </section>
 
+      <!-- UKRAINIAN VERIFICATION & COMPARISON SOURCES -->
+      <section class="py-10 border-t border-border" id="compare">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Незалежні дані</div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight">Перевірити бали й порівняти ХНУРЕ</h2>
+            <p class="text-[0.88rem] text-text-secondary mt-1 max-w-[640px]">
+              Відкриті державні та освітні ресурси України, де можна звірити прохідні бали НМТ, вартість контракту, ліцензії та позиції серед ЗВО.
+            </p>
+          </div>
+          <a href="/about#rankings" class="font-mono text-[0.74rem] text-nure-blue hover:underline">
+            Міжнародні рейтинги QS та THE →
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {uaComparisonSources.map(src => (
+            <a
+              href={src.url}
+              target="_blank"
+              rel="noopener"
+              class="group border border-border rounded-lg p-5 bg-surface-raised hover:border-nure-blue transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-[0.62rem] uppercase tracking-wider px-2 py-0.5 rounded-md bg-nure-blue-muted border border-nure-blue-border text-nure-blue">
+                    {src.badge}
+                  </span>
+                  <span class="font-mono text-[0.65rem] text-text-muted">{src.metric.uk}</span>
+                </div>
+                <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">
+                  {src.title.uk}
+                </h3>
+                <p class="text-[0.8rem] text-text-secondary leading-relaxed">{src.summary.uk}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-border font-mono text-[0.68rem] text-nure-blue flex items-center justify-between">
+                <span>{src.domainLabel}</span>
+                <span>↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <!-- CONTACTS -->
       <section id="contacts" class="py-10 border-t border-border">
         <div class="grid md:grid-cols-2 gap-8">
@@ -445,6 +495,21 @@ const dates = [
   setupFilterGroup(trackButtons, 'data-track', val => { activeTrack = val; });
   setupFilterGroup(degreeButtons, 'data-degree', val => { activeDegree = val; });
   setupFilterGroup(facultyButtons, 'data-faculty', val => { activeFaculty = val; });
+
+  window.addEventListener('nure:filter-track', ((e: CustomEvent<{ track?: string }>) => {
+    const requested = e.detail?.track || 'all';
+    const matchingBtn = Array.from(trackButtons).find(b => (b as HTMLElement).dataset.track === requested);
+    if (matchingBtn) {
+      activeTrack = requested;
+      trackButtons.forEach(b => {
+        const active = b === matchingBtn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      applyFilters();
+    }
+    document.getElementById('specialties')?.scrollIntoView({ behavior: 'smooth' });
+  }) as EventListener);
 
   resetBtn?.addEventListener('click', () => {
     activeTrack = 'all';
