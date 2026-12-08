@@ -1,7 +1,7 @@
 import { faculties, getAllDepartments } from './faculties';
 import { specialties, specialtyTracks } from './specialties';
 import { ecosystemEntries } from './ecosystem';
-import type { Lang } from './i18n';
+import { getLocalePath, type Lang } from './i18n';
 
 export type SearchGroup = 'specialties' | 'units' | 'services' | 'pages';
 
@@ -42,7 +42,7 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
         lang === 'uk'
           ? `Раніше ${spec.legacyCode} · ${spec.facultyCode}`
           : `Formerly ${spec.legacyCode} · ${spec.facultyCode}`,
-      url: `/applicants/specialties/${spec.code}`,
+      url: getLocalePath(`/applicants/specialties/${spec.code}`, lang),
       group: 'specialties',
       badge: `${spec.code} · ${spec.legacyCode}`,
       tags: [
@@ -74,9 +74,9 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
         lang === 'uk'
           ? `${fac.dean}${legacyPart} · ${fac.departments.length} кафедр`
           : `${fac.dean}${legacyPart} · ${fac.departments.length} departments`,
-      url: `/faculties/${fac.slug}`,
+      url: getLocalePath(`/faculties/${fac.slug}`, lang),
       group: 'units',
-      badge: fac.unitType === 'institute' ? 'ННІ' : fac.code,
+      badge: fac.unitType === 'institute' ? (lang === 'uk' ? 'ННІ' : 'Institute') : fac.code,
       tags: [
         fac.code,
         fac.slug,
@@ -98,11 +98,11 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
   // 3. Departments (26 departments + legacy subdomains)
   for (const { department, faculty } of getAllDepartments()) {
     entries.push({
-      title: `Кафедра ${department.code} · ${department.name[lang]}`,
+      title: lang === 'uk' ? `Кафедра ${department.code} · ${department.name[lang]}` : `Dept. ${department.code} · ${department.name[lang]}`,
       subtitle: department.legacySubdomain
         ? `${faculty.code} · ${department.legacySubdomain}`
         : faculty.fullName[lang],
-      url: `/departments/${department.slug}`,
+      url: getLocalePath(`/departments/${department.slug}`, lang),
       group: 'units',
       badge: department.code,
       tags: [
@@ -129,7 +129,7 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
     entries.push({
       title: item.title[lang],
       subtitle: item.domainLabel,
-      url: item.url,
+      url: item.external ? item.url : getLocalePath(item.url, lang),
       group: item.tier === 'portal' ? 'pages' : 'services',
       badge: item.domainLabel,
       external: item.external,
@@ -150,26 +150,26 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
   const corePages: SearchEntry[] = [
     {
       title: lang === 'uk' ? 'Сервіси ХНУРЕ' : 'NURE Services',
-      subtitle: '/ecosystem',
-      url: '/ecosystem',
+      subtitle: getLocalePath('/ecosystem', lang),
+      url: getLocalePath('/ecosystem', lang),
       group: 'pages',
-      badge: 'Усі сервіси',
+      badge: lang === 'uk' ? 'Усі сервіси' : 'All Services',
       tags: 'сервіси екосистема сайти хнуре moodle cist elar кнмз бібліотека',
     },
     {
       title: lang === 'uk' ? 'Вступна кампанія та вимоги' : 'Admissions & Requirements',
-      subtitle: '/applicants',
-      url: '/applicants',
+      subtitle: getLocalePath('/applicants', lang),
+      url: getLocalePath('/applicants', lang),
       group: 'pages',
-      badge: 'Абітурієнтам',
+      badge: lang === 'uk' ? 'Абітурієнтам' : 'Admissions',
       tags: 'вступ абітурієнт документи нмт зно контракт вартість приймальна комісія',
     },
     {
       title: lang === 'uk' ? 'Підбір спеціальності (тест за 20 сек)' : 'Specialty Matcher (20-sec quiz)',
-      subtitle: '/applicants#matcher',
-      url: '/applicants#matcher',
+      subtitle: getLocalePath('/applicants#matcher', lang),
+      url: getLocalePath('/applicants#matcher', lang),
       group: 'pages',
-      badge: 'Підбір',
+      badge: lang === 'uk' ? 'Підбір' : 'Matcher',
       tags: 'підбір тест квіз обрати спеціальність яка підходить порівняння',
     },
     {
@@ -177,7 +177,7 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
       subtitle: 'vstup.osvita.ua/uni/92',
       url: 'https://vstup.osvita.ua/uni/92/',
       group: 'services',
-      badge: 'UA Вступ',
+      badge: lang === 'uk' ? 'UA Вступ' : 'UA Admissions',
       external: true,
       tags: 'освіта osvita бали нмт конкурс вступ порівняти виші',
     },
@@ -186,7 +186,7 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
       subtitle: 'registry.edbo.gov.ua/university/92',
       url: 'https://registry.edbo.gov.ua/university/92/',
       group: 'services',
-      badge: 'МОН / ЄДЕБО',
+      badge: lang === 'uk' ? 'МОН / ЄДЕБО' : 'MES / EDBO',
       external: true,
       tags: 'єдебо реєстр ліцензія єдрпоу 02071197 мон акредитація',
     },
@@ -195,7 +195,7 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
       subtitle: 'dou.ua',
       url: 'https://dou.ua/lenta/tags/%D0%92%D0%9D%D0%97/',
       group: 'services',
-      badge: 'IT-ринок',
+      badge: lang === 'uk' ? 'IT-ринок' : 'IT Market',
       external: true,
       tags: 'dou доу рейтинг іт виші відгуки зарплати',
     },
@@ -204,48 +204,48 @@ export function buildSearchIndex(lang: Lang = 'uk'): SearchEntry[] {
       subtitle: 'osvita.ua/vnz/rating',
       url: 'https://osvita.ua/vnz/rating/',
       group: 'services',
-      badge: 'UA Рейтинг',
+      badge: lang === 'uk' ? 'UA Рейтинг' : 'UA Ranking',
       external: true,
       tags: 'освіта рейтинг топ 200 порівняти університети',
     },
     {
       title: lang === 'uk' ? 'Вступ для іноземців' : 'Admission for International Students',
-      subtitle: '/applicants#foreign',
-      url: '/applicants#foreign',
+      subtitle: getLocalePath('/applicants#foreign', lang),
+      url: getLocalePath('/applicants#foreign', lang),
       group: 'pages',
       badge: 'International',
       tags: 'іноземні студенти foreign віза запрошення англійською english',
     },
     {
       title: lang === 'uk' ? 'Студентам: стипендії, гуртожитки, бібліотека' : 'Students: Scholarships, Dorms, Library',
-      subtitle: '/students',
-      url: '/students',
+      subtitle: getLocalePath('/students', lang),
+      url: getLocalePath('/students', lang),
       group: 'pages',
-      badge: 'Студентам',
+      badge: lang === 'uk' ? 'Студентам' : 'Students',
       tags: 'студентам стипендія гуртожиток медпункт спорт erasmus бібліотека розклад',
     },
     {
       title: lang === 'uk' ? 'Наука, лабораторії та PhD' : 'Science, Labs & PhD',
-      subtitle: '/science',
-      url: '/science',
+      subtitle: getLocalePath('/science', lang),
+      url: getLocalePath('/science', lang),
       group: 'pages',
-      badge: 'Наука',
+      badge: lang === 'uk' ? 'Наука' : 'Science',
       tags: 'наука дослідження scopus аспірантура phd лабораторії itssi',
     },
     {
       title: lang === 'uk' ? 'Про університет та рейтинги QS / THE' : 'About NURE & Rankings',
-      subtitle: '/about',
-      url: '/about',
+      subtitle: getLocalePath('/about', lang),
+      url: getLocalePath('/about', lang),
       group: 'pages',
-      badge: 'Університет',
+      badge: lang === 'uk' ? 'Університет' : 'University',
       tags: 'про університет історія рейтинги qs the партнери epam microsoft',
     },
     {
       title: lang === 'uk' ? 'Контакти підрозділів та деканатів' : 'Contacts & Offices',
-      subtitle: '/contacts',
-      url: '/contacts',
+      subtitle: getLocalePath('/contacts', lang),
+      url: getLocalePath('/contacts', lang),
       group: 'pages',
-      badge: 'Контакти',
+      badge: lang === 'uk' ? 'Контакти' : 'Contacts',
       tags: 'контакти телефон email ректорат приймальна комісія деканат адреса',
     },
   ];

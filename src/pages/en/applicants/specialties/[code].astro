@@ -1,0 +1,12 @@
+---
+import SpecialtyDetailView from '../../../../views/SpecialtyDetailView.astro';
+import { getAllSpecialtyCodes, getSpecialty } from '../../../../lib/specialties';
+
+export function getStaticPaths() {
+  return getAllSpecialtyCodes().map(code => ({ params: { code } }));
+}
+
+const { code } = Astro.params;
+if (!code || !getSpecialty(code)) return Astro.redirect('/en/404');
+---
+<SpecialtyDetailView lang="en" code={code} />

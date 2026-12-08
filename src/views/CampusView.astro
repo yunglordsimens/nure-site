@@ -1,0 +1,219 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const buildings = lang === 'uk'
+  ? [
+      { code: 'А', name: 'Головний корпус', address: 'пр. Науки, 14', lat: 49.9994, lng: 36.2468, faculties: [{ label: 'КН', slug: 'kn' }, { label: 'КІІТ', slug: 'kiit' }, { label: 'ІТМ', slug: 'itm' }, { label: 'КБ', slug: 'kb' }, { label: 'ІРТМ', slug: 'irtm' }, { label: 'ННІ ЛБІ', slug: 'nnilbi' }], floors: 5, features: ['Ректорат', 'Деканати та дирекція', 'Приймальна комісія'] },
+      { code: 'Б', name: 'Корпус Б', address: 'пр. Науки, 14-Б', lat: 49.9991, lng: 36.2458, faculties: [], floors: 4, features: ['Наукова бібліотека', 'Читальний зал', "Лабораторії зв'язку"] },
+      { code: 'В', name: 'Корпус В', address: 'пр. Науки, 14-В', lat: 49.9996, lng: 36.2455, faculties: [], floors: 3, features: ['Мовний центр', 'Лабораторії електроніки', 'Аудиторії'] },
+      { code: 'Д', name: 'Корпус Д', address: 'вул. Бакуліна, 14', lat: 49.9988, lng: 36.2475, faculties: [{ label: 'КН', slug: 'kn' }, { label: 'КБ', slug: 'kb' }], floors: 6, features: ["Комп'ютерні лабораторії", 'Приймальна комісія', 'Коворкінг'] },
+      { code: 'І', name: 'Корпус І', address: 'пр. Науки, 14, корп. І', lat: 49.9998, lng: 36.2464, faculties: [{ label: 'АКІТС', slug: 'akits' }], floors: 4, features: ['Деканат АКІТС (кім. 303)', 'Лабораторії робототехніки та медіасистем'] },
+    ]
+  : [
+      { code: 'A', name: 'Main Building A', address: 'Nauky Ave, 14', lat: 49.9994, lng: 36.2468, faculties: [{ label: 'CS', slug: 'kn' }, { label: 'CEIT', slug: 'kiit' }, { label: 'ITM', slug: 'itm' }, { label: 'Cyber', slug: 'kb' }, { label: 'IRTM', slug: 'irtm' }, { label: 'LBI', slug: 'nnilbi' }], floors: 5, features: ['Rectorate', 'Dean Offices', 'Admissions Office'] },
+      { code: 'B', name: 'Building B', address: 'Nauky Ave, 14-B', lat: 49.9991, lng: 36.2458, faculties: [], floors: 4, features: ['Scientific Library', 'Reading Halls', 'Telecom Labs'] },
+      { code: 'V', name: 'Building V', address: 'Nauky Ave, 14-V', lat: 49.9996, lng: 36.2455, faculties: [], floors: 3, features: ['Language Center', 'Electronics Labs', 'Lecture Halls'] },
+      { code: 'D', name: 'Building D', address: 'Bakulina St, 14', lat: 49.9988, lng: 36.2475, faculties: [{ label: 'CS', slug: 'kn' }, { label: 'Cyber', slug: 'kb' }], floors: 6, features: ['Computer Labs', 'Admissions Office', 'Student Coworking'] },
+      { code: 'I', name: 'Building I', address: 'Nauky Ave, 14, Bldg I', lat: 49.9998, lng: 36.2464, faculties: [{ label: 'ACITS', slug: 'akits' }], floors: 4, features: ['ACITS Dean Office (rm. 303)', 'Robotics & Media Systems Labs'] },
+    ];
+
+const initial = buildings[0];
+const initialBbox = `${initial.lng - 0.004},${initial.lat - 0.0025},${initial.lng + 0.004},${initial.lat + 0.0025}`;
+const initialOsmUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${initialBbox}&layer=mapnik&marker=${initial.lat},${initial.lng}`;
+const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initial.lat},${initial.lng}`;
+
+const pageTitle = lang === 'uk' ? 'Кампус · ХНУРЕ' : 'Campus & Map · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Корпуси, гуртожитки та інфраструктура кампусу ХНУРЕ у Харкові.'
+  : 'NURE campus buildings, OpenStreetMap navigation, laboratories, and public transit in Kharkiv.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb
+        lang={lang}
+        items={[
+          { label: lang === 'uk' ? 'Університет' : 'University', href: '/about' },
+          { label: lang === 'uk' ? 'Кампус' : 'Campus' },
+        ]}
+      />
+
+      <div class="pb-8 border-b border-border">
+        <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight mb-3">
+          {lang === 'uk' ? 'Кампус' : 'Campus'}
+        </h1>
+        <p class="text-[0.95rem] text-text-secondary max-w-[520px]">
+          {lang === 'uk'
+            ? 'Кампус ХНУРЕ розташований у науковому центрі Харкова, на проспекті Науки. 5 навчальних корпусів, бібліотека, спортивний комплекс та гуртожитки.'
+            : 'Located on Nauky Avenue in central Kharkiv: 5 academic buildings, Scientific Library, sports complex, and student dormitories.'}
+        </p>
+      </div>
+
+      <div class="py-8">
+        <div class="bg-surface-sunken rounded-lg p-4 sm:p-6 mb-8 border border-border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label={lang === 'uk' ? 'Оберіть корпус на карті' : 'Select building on map'}>
+              {buildings.map((b, idx) => (
+                <button
+                  type="button"
+                  class={`campus-pin-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all ${idx === 0 ? 'active' : ''}`}
+                  data-code={b.code}
+                  data-name={b.name}
+                  data-address={b.address}
+                  data-lat={b.lat}
+                  data-lng={b.lng}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  {lang === 'uk' ? `Корпус ${b.code}` : `Building ${b.code}`}
+                </button>
+              ))}
+            </div>
+            <a id="campus-gmaps-link" href={initialGmapsUrl} target="_blank" rel="noopener" class="font-mono text-[0.72rem] text-nure-blue hover:underline">
+              {lang === 'uk' ? 'Відкрити у Google Maps ↗' : 'Open in Google Maps ↗'}
+            </a>
+          </div>
+
+          <div class="aspect-[16/9] sm:aspect-[16/7] bg-surface rounded-lg border border-border overflow-hidden relative">
+            <iframe
+              id="campus-osm-frame"
+              title={lang === 'uk' ? 'Карта кампусу ХНУРЕ' : 'NURE Campus Map'}
+              src={initialOsmUrl}
+              class="w-full h-full border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-[0.72rem] text-text-muted font-mono">
+            <span id="campus-map-caption">{initial.name} · {initial.address} ({initial.lat.toFixed(4)}, {initial.lng.toFixed(4)})</span>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="hover:text-nure-blue transition-colors">© OpenStreetMap contributors</a>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-10">
+          <figure class="border border-border rounded-lg overflow-hidden bg-surface-raised">
+            <img src="/images/campus/lab.webp" alt={lang === 'uk' ? "Комп'ютерна лабораторія ХНУРЕ" : 'NURE computer laboratory'} class="w-full aspect-[16/10] object-cover" loading="lazy" />
+            <figcaption class="px-4 py-3 font-mono text-[0.72rem] text-text-muted">
+              {lang === 'uk' ? "Навчальна комп'ютерна лабораторія, корпус Д" : 'Teaching computer lab, Building D'}
+            </figcaption>
+          </figure>
+          <figure class="border border-border rounded-lg overflow-hidden bg-surface-raised">
+            <img src="/images/campus/students.webp" alt={lang === 'uk' ? 'Студенти ХНУРЕ під час занять' : 'NURE students in class'} class="w-full aspect-[16/10] object-cover" loading="lazy" />
+            <figcaption class="px-4 py-3 font-mono text-[0.72rem] text-text-muted">
+              {lang === 'uk' ? 'Студентські проєкти та командна робота' : 'Student engineering projects and teamwork'}
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Інфраструктура' : 'Infrastructure'}
+        </div>
+        <h2 class="text-[1.25rem] font-bold tracking-tight mb-6">
+          {lang === 'uk' ? 'Корпуси' : 'Academic Buildings'}
+        </h2>
+
+        <div class="space-y-4">
+          {buildings.map(b => (
+            <div class="grid md:grid-cols-[80px_1fr_200px] gap-4 items-start border border-border rounded-lg p-5 hover:border-nure-blue/30 transition-colors">
+              <div class="text-[2rem] font-extrabold text-nure-blue/20">{b.code}</div>
+              <div>
+                <h3 class="text-[1rem] font-bold mb-1">{b.name}</h3>
+                <div class="text-[0.82rem] text-text-secondary mb-2">{b.address}</div>
+                {b.faculties.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5 mb-2">
+                    {b.faculties.map(f => (
+                      <a href={getLocalePath(`/faculties/${f.slug}`, lang)} class="font-mono text-[0.62rem] px-2 py-0.5 bg-nure-blue/10 text-nure-blue rounded-md hover:bg-nure-blue hover:text-white transition-colors">{f.label}</a>
+                    ))}
+                  </div>
+                )}
+                <div class="flex flex-wrap gap-2">
+                  {b.features.map(f => (
+                    <span class="text-[0.72rem] text-text-muted">{f}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="font-mono text-[0.72rem] text-text-muted">
+                {b.floors} {lang === 'uk' ? 'поверхів' : 'floors'}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section class="py-8 border-t border-border">
+        <h2 class="text-[1.1rem] font-bold mb-4">{lang === 'uk' ? 'Як дістатися' : 'How to Get Here'}</h2>
+        <div class="grid md:grid-cols-2 gap-6 text-[0.88rem] text-text-secondary">
+          <div>
+            <div class="font-semibold text-text-primary mb-1">{lang === 'uk' ? 'Метро' : 'Metro'}</div>
+            <p>
+              {lang === 'uk'
+                ? 'Станція «Наукова» (лінія 2): 5 хвилин пішки до головного корпусу.'
+                : 'Naukova Station (Line 2): 5-minute walk to the Main Building.'}
+            </p>
+          </div>
+          <div>
+            <div class="font-semibold text-text-primary mb-1">{lang === 'uk' ? 'Автобус/Тролейбус' : 'Bus / Trolleybus'}</div>
+            <p>
+              {lang === 'uk'
+                ? 'Зупинка «Проспект Науки»: маршрути №35, 40, 47, тролейбуси №2, 3.'
+                : 'Prospekt Nauky stop: bus routes 35, 40, 47, trolleybus 2, 3.'}
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .campus-pin-btn { color: var(--color-text-muted); background: var(--color-surface-raised); }
+  .campus-pin-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .campus-pin-btn.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+</style>
+
+<script>
+  const pinBtns = document.querySelectorAll('.campus-pin-btn');
+  const frame = document.getElementById('campus-osm-frame') as HTMLIFrameElement | null;
+  const caption = document.getElementById('campus-map-caption');
+  const gmaps = document.getElementById('campus-gmaps-link') as HTMLAnchorElement | null;
+
+  pinBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = btn as HTMLElement;
+      const lat = Number(el.dataset.lat);
+      const lng = Number(el.dataset.lng);
+      const name = el.dataset.name || '';
+      const address = el.dataset.address || '';
+
+      pinBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (frame && !Number.isNaN(lat) && !Number.isNaN(lng)) {
+        const bbox = `${lng - 0.004},${lat - 0.0025},${lng + 0.004},${lat + 0.0025}`;
+        frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
+      }
+      if (caption) {
+        caption.textContent = `${name} · ${address} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+      }
+      if (gmaps) {
+        gmaps.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      }
+    });
+  });
+</script>

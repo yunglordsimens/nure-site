@@ -179,8 +179,24 @@ export function t(key: keyof typeof ui.uk, lang: Lang = defaultLang): string {
 }
 
 export function getLocalePath(path: string, lang: Lang): string {
-  // Stage 3 will enable `/en/*` subpage prefixes once all English routes exist.
-  // In Stage 1, only `/en/` exists, so subpage links resolve cleanly without 404s.
+  if (!path || path.startsWith('#') || /^(https?:\/\/|mailto:|tel:)/.test(path)) {
+    return path;
+  }
   if (lang === defaultLang) return path;
-  return path === '/' ? '/en/' : path;
+  if (path === '/en' || path.startsWith('/en/')) return path;
+  if (path === '/') return '/en/';
+  return `/en${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function getSwitchLocalePath(pathname: string, currentLang: Lang): string {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+  if (currentLang === 'uk') {
+    if (normalized === '/docs' || normalized === '/audit') {
+      return '/en/';
+    }
+    return normalized === '/' ? '/en/' : `/en${normalized}`;
+  }
+  if (normalized === '/en') return '/';
+  const stripped = normalized.replace(/^\/en(?=\/|$)/, '');
+  return stripped || '/';
 }

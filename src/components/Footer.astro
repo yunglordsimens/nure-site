@@ -35,11 +35,11 @@ const { lang = 'uk' } = Astro.props;
           {t('footer.applicants', lang)}
         </div>
         <ul class="space-y-2 list-none">
-          <li><a href="/applicants" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.programs', lang)}</a></li>
-          <li><a href="/applicants#foreign" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.foreign', lang)}</a></li>
-          <li><a href="/applicants#specialties" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.english', lang)}</a></li>
-          <li><a href="/applicants#requirements" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.prep', lang)}</a></li>
-          <li><a href="/applicants#contacts" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.faq', lang)}</a></li>
+          <li><a href={getLocalePath('/applicants', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.programs', lang)}</a></li>
+          <li><a href={getLocalePath('/applicants#foreign', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.foreign', lang)}</a></li>
+          <li><a href={getLocalePath('/applicants#specialties', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.english', lang)}</a></li>
+          <li><a href={getLocalePath('/applicants#requirements', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.prep', lang)}</a></li>
+          <li><a href={getLocalePath('/applicants#contacts', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.faq', lang)}</a></li>
         </ul>
       </div>
 
@@ -48,12 +48,12 @@ const { lang = 'uk' } = Astro.props;
           {t('footer.university', lang)}
         </div>
         <ul class="space-y-2 list-none">
-          <li><a href="/about" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.about', lang)}</a></li>
-          <li><a href="/faculties" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.structure', lang)}</a></li>
-          <li><a href="/ecosystem" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{lang === 'uk' ? 'Сервіси ХНУРЕ' : 'NURE Services'}</a></li>
-          <li><a href="/about#rankings" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.rankings', lang)}</a></li>
-          <li><a href="/events" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{lang === 'uk' ? 'Календар подій' : 'Events Calendar'}</a></li>
-          <li><a href="/contacts" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('nav.contacts', lang)}</a></li>
+          <li><a href={getLocalePath('/about', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.about', lang)}</a></li>
+          <li><a href={getLocalePath('/faculties', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.structure', lang)}</a></li>
+          <li><a href={getLocalePath('/ecosystem', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{lang === 'uk' ? 'Сервіси ХНУРЕ' : 'NURE Services'}</a></li>
+          <li><a href={getLocalePath('/about#rankings', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.rankings', lang)}</a></li>
+          <li><a href={getLocalePath('/events', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{lang === 'uk' ? 'Календар подій' : 'Events Calendar'}</a></li>
+          <li><a href={getLocalePath('/contacts', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('nav.contacts', lang)}</a></li>
         </ul>
       </div>
 
@@ -62,19 +62,24 @@ const { lang = 'uk' } = Astro.props;
           {t('footer.students', lang)}
         </div>
         <ul class="space-y-2 list-none">
-          <li><a href="/schedule" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.timetable', lang)}</a></li>
-          <li><a href="/campus" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.campus', lang)}</a></li>
-          <li><a href="/students#library" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.library', lang)}</a></li>
-          <li><a href="/about#partners" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.employment', lang)}</a></li>
+          <li><a href={getLocalePath('/schedule', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.timetable', lang)}</a></li>
+          <li><a href={getLocalePath('/campus', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.campus', lang)}</a></li>
+          <li><a href={getLocalePath('/students#library', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.library', lang)}</a></li>
+          <li><a href={getLocalePath('/about#partners', lang)} class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.employment', lang)}</a></li>
           <li><a href="https://dl.nure.ua/" target="_blank" rel="noopener" class="text-white/55 text-[0.85rem] hover:text-white transition-colors no-underline">{t('footer.distance', lang)}</a></li>
         </ul>
       </div>
     </div>
 
     <div class="flex flex-col sm:flex-row items-center justify-between pt-6 gap-4">
-      <span class="text-[0.75rem] text-white/25">
-        © {lang === 'uk' ? 'ХНУРЕ' : 'NURE'}, 2001–2026. {t('footer.rights', lang)}
-      </span>
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="text-[0.75rem] text-white/25">
+          © {lang === 'uk' ? 'ХНУРЕ' : 'NURE'}, 2001–2026. {t('footer.rights', lang)}
+        </span>
+        <a href="/docs" class="font-mono text-[0.7rem] text-white/35 hover:text-white/75 transition-colors no-underline border-l border-white/10 pl-4">
+          {lang === 'uk' ? 'Документація системи' : 'System Docs'}
+        </a>
+      </div>
       <div class="flex gap-5 sm:pr-14">
         <a href="https://tiktok.com/@nure_ua" target="_blank" rel="noopener" class="text-white/40 text-[0.8rem] hover:text-white transition-colors no-underline">TikTok</a>
         <a href="https://youtube.com/@NURETV" target="_blank" rel="noopener" class="text-white/40 text-[0.8rem] hover:text-white transition-colors no-underline">YouTube</a>

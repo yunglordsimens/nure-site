@@ -1,0 +1,12 @@
+---
+import FacultyDetailView from '../../../views/FacultyDetailView.astro';
+import { getAllFacultyCodes, getFaculty } from '../../../lib/faculties';
+
+export function getStaticPaths() {
+  return getAllFacultyCodes().map(code => ({ params: { code } }));
+}
+
+const { code } = Astro.params;
+if (!code || !getFaculty(code)) return Astro.redirect('/en/404');
+---
+<FacultyDetailView lang="en" code={code} />

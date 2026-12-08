@@ -1,0 +1,140 @@
+---
+import type { Lang } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { mockEvents, typeColors, typeLabels } from '../lib/events';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const now = new Date().toISOString().split('T')[0];
+const upcoming = mockEvents.filter(e => e.date >= now).sort((a, b) => a.date.localeCompare(b.date));
+const past = mockEvents.filter(e => e.date < now).sort((a, b) => b.date.localeCompare(a.date));
+
+function formatDate(d: string): string {
+  return new Date(d).toLocaleDateString(lang === 'uk' ? 'uk-UA' : 'en-US', { day: 'numeric', month: 'long' });
+}
+
+function formatMonthShort(d: string): string {
+  return new Date(d).toLocaleDateString(lang === 'uk' ? 'uk-UA' : 'en-US', { month: 'short' });
+}
+
+const pageTitle = lang === 'uk' ? 'Календар подій · ХНУРЕ' : 'Events Calendar · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Заходи, конференції, хакатони та академічні події ХНУРЕ.'
+  : 'Academic sessions, open days, hackathons, conferences, and university events at NURE.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Календар подій' : 'Events Calendar' }]} />
+
+      <div class="pb-8 border-b border-border">
+        <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight mb-3">
+          {lang === 'uk' ? 'Календар подій' : 'Events Calendar'}
+        </h1>
+        <p class="text-[0.95rem] text-text-secondary max-w-[480px]">
+          {lang === 'uk' ? 'Академічні, наукові та культурні заходи університету.' : 'Academic, scientific, admission, and student events across campus.'}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 py-6" role="group" aria-label={lang === 'uk' ? 'Фільтр за категоріями' : 'Filter by category'}>
+        <button type="button" class="event-filter active flex items-center gap-2 font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-type="all" aria-pressed="true">
+          {lang === 'uk' ? `Усі (${mockEvents.length})` : `All (${mockEvents.length})`}
+        </button>
+        {Object.entries(typeLabels).map(([key, label]) => (
+          <button type="button" class="event-filter flex items-center gap-2 font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-type={key} aria-pressed="false">
+            <span class={`w-2 h-2 rounded-full ${typeColors[key]}`}></span>
+            {label[lang]}
+          </button>
+        ))}
+      </div>
+
+      {upcoming.length > 0 && (
+        <section class="pb-8">
+          <h2 class="font-mono text-[0.65rem] text-nure-blue uppercase tracking-[0.15em] mb-4">
+            {lang === 'uk' ? 'Найближчі події' : 'Upcoming Events'}
+          </h2>
+          <div class="space-y-3" id="upcoming-events">
+            {upcoming.map(event => (
+              <div class="event-card border border-border rounded-lg p-5 hover:border-nure-blue/30 transition-colors" data-type={event.type}>
+                <div class="flex items-start gap-4">
+                  <div class="shrink-0 w-14 text-center">
+                    <div class="text-[1.5rem] font-extrabold leading-none">{new Date(event.date).getDate()}</div>
+                    <div class="font-mono text-[0.6rem] text-text-muted uppercase">
+                      {formatMonthShort(event.date)}
+                    </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class={`w-2 h-2 rounded-full shrink-0 ${typeColors[event.type]}`}></span>
+                      <span class="font-mono text-[0.6rem] text-text-muted">{typeLabels[event.type][lang]}</span>
+                    </div>
+                    <h3 class="text-[0.95rem] font-semibold">{event.title[lang]}</h3>
+                    {event.description && <p class="text-[0.82rem] text-text-secondary mt-1">{event.description[lang]}</p>}
+                    <div class="flex flex-wrap gap-3 mt-2 text-[0.72rem] text-text-muted font-mono">
+                      <span>{formatDate(event.date)}{event.endDate ? ` – ${formatDate(event.endDate)}` : ''}</span>
+                      {event.location && <span>{event.location[lang]}</span>}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {past.length > 0 && (
+        <section class="py-8 border-t border-border">
+          <h2 class="font-mono text-[0.65rem] text-text-muted uppercase tracking-[0.15em] mb-4">
+            {lang === 'uk' ? 'Минулі події' : 'Past Events'}
+          </h2>
+          <div class="space-y-2" id="past-events">
+            {past.map(event => (
+              <div class="event-card flex items-center gap-4 py-2 opacity-70" data-type={event.type}>
+                <span class={`w-2 h-2 rounded-full shrink-0 ${typeColors[event.type]}`}></span>
+                <span class="font-mono text-[0.72rem] text-text-muted w-24 shrink-0">{event.date}</span>
+                <span class="text-[0.85rem]">{event.title[lang]}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .event-filter { color: var(--color-text-muted); }
+  .event-filter:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .event-filter.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll('.event-filter');
+  const cards = document.querySelectorAll('.event-card') as NodeListOf<HTMLElement>;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selected = (btn as HTMLElement).dataset.type || 'all';
+      filterBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      cards.forEach(card => {
+        const match = selected === 'all' || card.dataset.type === selected;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>

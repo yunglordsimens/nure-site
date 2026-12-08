@@ -1,0 +1,204 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const quickLinks = lang === 'uk'
+  ? [
+      { title: 'Розклад занять', desc: 'Інтерактивний розклад груп та перехід у CIST', url: getLocalePath('/schedule', lang), external: false, badge: 'У порталі' },
+      { title: 'Moodle (dl.nure.ua)', desc: 'Дистанційні курси, матеріали та тестування', url: 'https://dl.nure.ua/', external: true, badge: 'Сервіс ХНУРЕ' },
+      { title: 'Каталог КНМЗ', desc: 'Освітні програми, силабуси та методичні комплекси', url: 'https://catalogue.nure.ua/knmz/', external: true, badge: 'Сервіс ХНУРЕ' },
+      { title: 'Репозиторій ElAr', desc: 'Відкритий архів наукових праць і кваліфікаційних робіт', url: 'https://openarchive.nure.ua/', external: true, badge: 'Сервіс ХНУРЕ' },
+      { title: 'Наукова бібліотека', desc: 'Каталог (500 000+ примірників), IEEE Xplore, Scopus', url: '#library', external: false, badge: 'У порталі' },
+      { title: 'Календар подій', desc: 'Конференції, хакатони та студентські івенти', url: getLocalePath('/events', lang), external: false, badge: 'У порталі' },
+      { title: 'ЄДЕБО Кабінет', desc: 'Державний електронний кабінет студента та вступника', url: 'https://cabinet.edbo.gov.ua/', external: true, badge: 'Держпортал' },
+      { title: 'Академічна мобільність', desc: 'Erasmus+, обмінні програми у Європі', url: '#mobility', external: false, badge: 'У порталі' },
+      { title: 'Стипендії', desc: 'Умови призначення та актуальні розміри', url: '#scholarships', external: false, badge: 'У порталі' },
+    ]
+  : [
+      { title: 'Class Timetable', desc: 'Interactive group schedules and live CIST sync', url: getLocalePath('/schedule', lang), external: false, badge: 'In Portal' },
+      { title: 'Moodle (dl.nure.ua)', desc: 'Distance courses, lecture materials, and exams', url: 'https://dl.nure.ua/', external: true, badge: 'NURE Service' },
+      { title: 'KNMZ Syllabus Catalog', desc: 'Degree curricula, syllabi, and methodological materials', url: 'https://catalogue.nure.ua/knmz/', external: true, badge: 'NURE Service' },
+      { title: 'ElAr Repository', desc: 'Open archive of research papers and student theses', url: 'https://openarchive.nure.ua/', external: true, badge: 'NURE Service' },
+      { title: 'Scientific Library', desc: 'Catalog (500,000+ items), IEEE Xplore, and Scopus', url: '#library', external: false, badge: 'In Portal' },
+      { title: 'Events Calendar', desc: 'Conferences, hackathons, and student activities', url: getLocalePath('/events', lang), external: false, badge: 'In Portal' },
+      { title: 'EDBO Cabinet', desc: 'Official Ukrainian student and applicant portal', url: 'https://cabinet.edbo.gov.ua/', external: true, badge: 'State Portal' },
+      { title: 'Academic Mobility', desc: 'Erasmus+ and European exchange semesters', url: '#mobility', external: false, badge: 'In Portal' },
+      { title: 'Scholarships', desc: 'Eligibility criteria and current monthly grants', url: '#scholarships', external: false, badge: 'In Portal' },
+    ];
+
+const services = lang === 'uk'
+  ? [
+      { title: 'Гуртожитки', desc: 'ХНУРЕ має гуртожитки поруч із навчальними корпусами та метро. Заселення відбувається на підставі наказу ректора.', contact: 'Студмістечко: +380 57 702 16 45' },
+      { title: 'Медпункт', desc: 'Медичний пункт працює у корпусі А. Надання першої медичної допомоги, профілактичні огляди, довідки.', contact: 'Корпус А, кім. 103 · Пн–Пт 8:00–16:00' },
+      { title: 'Спортивний комплекс', desc: 'Спортзал, басейн, стадіон. Секції з футболу, баскетболу, волейболу, плавання, легкої атлетики.', contact: 'Спорткомплекс · вул. Бакуліна, 12' },
+      { title: 'Психологічна підтримка', desc: 'Конфіденційні консультації з психологом університету. Підтримка у стресових ситуаціях та адаптації.', contact: 'Корпус А, кім. 215 · за записом' },
+    ]
+  : [
+      { title: 'Student Dormitories', desc: 'NURE dormitories are located within walking distance of academic buildings and Naukova metro station.', contact: 'Campus housing: +380 57 702 16 45' },
+      { title: 'Medical Center', desc: 'On-campus health station in Building A providing first aid, preventive checkups, and medical certificates.', contact: 'Building A, Room 103 · Mon–Fri 8:00–16:00' },
+      { title: 'Sports Complex', desc: 'Indoor swimming pool, gym, and stadium. University teams in football, basketball, volleyball, and swimming.', contact: 'Sports Complex · Bakulina St, 12' },
+      { title: 'Psychological Support', desc: 'Confidential student counseling sessions supporting stress management and academic adaptation.', contact: 'Building A, Room 215 · by appointment' },
+    ];
+
+const pageTitle = lang === 'uk' ? 'Студентам · ХНУРЕ' : 'Students · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Ресурси для студентів ХНУРЕ: розклад, Moodle, КНМЗ, ElAr, ЄДЕБО, бібліотека, гуртожитки, стипендії.'
+  : 'NURE student resources: timetable, Moodle, KNMZ syllabi, ElAr repository, library, mobility, and campus services.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Студентам' : 'Students' }]} />
+
+      <div class="pb-10 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">
+            {lang === 'uk' ? 'Студентам' : 'For Students'}
+          </h1>
+          <p class="text-[1rem] text-text-secondary leading-relaxed max-w-[580px]">
+            {lang === 'uk'
+              ? 'Розклад, дистанційне навчання, бібліотека, відкритий репозиторій ElAr, гуртожитки та стипендії в одному навігаційному центрі.'
+              : 'Class schedules, distance learning, scientific library, ElAr open repository, dormitories, and scholarships in one hub.'}
+          </p>
+        </div>
+
+        <a href={getLocalePath('/ecosystem', lang)} class="inline-flex items-center gap-2 px-4 py-2.5 bg-nure-blue text-white text-[0.84rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-colors shrink-0">
+          {lang === 'uk' ? 'Сервіси ХНУРЕ (усі ресурси) →' : 'NURE Services (all tools) →'}
+        </a>
+      </div>
+
+      <section class="py-10 border-b border-border">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Основні платформи' : 'Core Platforms'}
+            </div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight">
+              {lang === 'uk' ? 'Основні сервіси' : 'Essential Tools'}
+            </h2>
+          </div>
+          <a href={getLocalePath('/ecosystem', lang)} class="font-mono text-[0.74rem] text-nure-blue hover:underline">
+            {lang === 'uk' ? 'Усі сервіси ХНУРЕ →' : 'All NURE Services →'}
+          </a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {quickLinks.map(link => (
+            <a
+              href={link.url}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener' : undefined}
+              class="group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative"
+            >
+              <div class="font-mono text-[0.6rem] text-nure-blue uppercase tracking-wider mb-1.5">{link.badge}</div>
+              <h3 class="text-[0.96rem] font-semibold mb-1 pr-6">{link.title}</h3>
+              <p class="text-[0.82rem] text-text-muted">{link.desc}</p>
+              <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">{link.external ? '↗' : '→'}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="py-10 border-b border-border scroll-mt-24" id="library">
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Бібліотека' : 'Library'}
+            </div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight mb-4">
+              {lang === 'uk' ? 'Наукова бібліотека ХНУРЕ' : 'NURE Scientific Library'}
+            </h2>
+            <p class="text-[0.9rem] text-text-secondary leading-relaxed mb-3">
+              {lang === 'uk' ? (
+                <>Фонд понад 500 000 примірників. Електронний каталог <a href="https://lib.nure.ua/" target="_blank" rel="noopener" class="text-nure-blue hover:underline">lib.nure.ua ↗</a>, доступ до міжнародних баз даних IEEE Xplore, Scopus, Web of Science. Читальні зали з Wi-Fi.</>
+              ) : (
+                <>Over 500,000 volumes in print and digital collections. Digital catalog <a href="https://lib.nure.ua/" target="_blank" rel="noopener" class="text-nure-blue hover:underline">lib.nure.ua ↗</a> with institutional access to IEEE Xplore, Scopus, and Web of Science.</>
+              )}
+            </p>
+            <div class="space-y-1.5 text-[0.85rem] text-text-secondary">
+              <p>{lang === 'uk' ? 'Корпус Б, 1-й поверх' : 'Building B, 1st floor'}</p>
+              <p class="font-mono text-nure-blue">library@nure.ua</p>
+              <p class="text-text-muted text-[0.78rem]">{lang === 'uk' ? 'Пн–Пт: 8:00–18:00, Сб: 9:00–14:00' : 'Mon–Fri: 8:00–18:00, Sat: 9:00–14:00'}</p>
+            </div>
+          </div>
+          <div id="mobility" class="scroll-mt-24">
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Мобільність' : 'Mobility'}
+            </div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight mb-4">
+              {lang === 'uk' ? 'Erasmus+ та обмінні програми' : 'Erasmus+ & Exchange Programs'}
+            </h2>
+            <p class="text-[0.9rem] text-text-secondary leading-relaxed mb-3">
+              {lang === 'uk' ? (
+                <>ХНУРЕ має партнерства з університетами Європи в рамках програми Erasmus+. Студенти можуть провести семестр або рік навчання за кордоном з фінансуванням (<a href="https://i.nure.ua/" target="_blank" rel="noopener" class="text-nure-blue hover:underline">i.nure.ua ↗</a>).</>
+              ) : (
+                <>NURE partners with European universities via Erasmus+ academic mobility grants, enabling funded study semesters abroad (<a href="https://i.nure.ua/" target="_blank" rel="noopener" class="text-nure-blue hover:underline">i.nure.ua ↗</a>).</>
+              )}
+            </p>
+            <div class="space-y-1.5 text-[0.85rem] text-text-secondary">
+              <p>{lang === 'uk' ? 'Міжнародний відділ · Корпус А, кім. 321' : 'International Office · Building A, Room 321'}</p>
+              <p class="font-mono text-nure-blue">international@nure.ua</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-10 border-b border-border scroll-mt-24" id="scholarships">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Фінансування' : 'Funding'}
+        </div>
+        <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">
+          {lang === 'uk' ? 'Стипендії' : 'Scholarships'}
+        </h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-surface-sunken rounded-lg p-5">
+            <div class="font-mono text-[1.25rem] font-bold text-nure-blue">{lang === 'uk' ? '1 600 ₴' : '1,600 UAH'}</div>
+            <div class="text-[0.85rem] font-medium mt-1">{lang === 'uk' ? 'Звичайна стипендія' : 'Standard Academic Grant'}</div>
+            <div class="text-[0.75rem] text-text-muted mt-0.5">{lang === 'uk' ? 'для студентів бюджетної форми' : 'for state-funded full-time students'}</div>
+          </div>
+          <div class="bg-surface-sunken rounded-lg p-5">
+            <div class="font-mono text-[1.25rem] font-bold text-nure-blue">{lang === 'uk' ? '2 560 ₴' : '2,560 UAH'}</div>
+            <div class="text-[0.85rem] font-medium mt-1">{lang === 'uk' ? 'Підвищена стипендія' : 'Honors Merit Grant'}</div>
+            <div class="text-[0.75rem] text-text-muted mt-0.5">{lang === 'uk' ? 'за відмінне навчання' : 'for top academic GPA'}</div>
+          </div>
+          <div class="bg-surface-sunken rounded-lg p-5">
+            <div class="font-mono text-[1.25rem] font-bold text-nure-blue">{lang === 'uk' ? '3 200 ₴' : '3,200 UAH'}</div>
+            <div class="text-[0.85rem] font-medium mt-1">{lang === 'uk' ? 'Академічна стипендія' : 'Research Excellence Award'}</div>
+            <div class="text-[0.75rem] text-text-muted mt-0.5">{lang === 'uk' ? 'за наукові досягнення' : 'for scientific achievements'}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-10">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Послуги' : 'Campus Life'}
+        </div>
+        <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">
+          {lang === 'uk' ? 'Студентське життя' : 'Campus Services'}
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {services.map(s => (
+            <div class="border border-border rounded-lg p-5">
+              <h3 class="text-[0.95rem] font-semibold mb-2">{s.title}</h3>
+              <p class="text-[0.85rem] text-text-secondary leading-relaxed mb-2">{s.desc}</p>
+              <p class="font-mono text-[0.72rem] text-text-muted">{s.contact}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

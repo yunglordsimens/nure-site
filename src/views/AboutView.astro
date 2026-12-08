@@ -1,0 +1,283 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { faculties as facultyData } from '../lib/faculties';
+import { getRankingsByGroup } from '../lib/rankings';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const facultyList = Object.entries(facultyData);
+const uaRankings = getRankingsByGroup('ukraine');
+const globalRankings = getRankingsByGroup('global');
+
+const milestones = lang === 'uk'
+  ? [
+      { year: '1930', event: 'Заснування Харківського інституту інженерів будівництва' },
+      { year: '1962', event: 'Реорганізація в Харківський інститут радіоелектроніки (ХІРЕ)' },
+      { year: '1993', event: 'Статус національного технічного університету' },
+      { year: '2001', event: 'Перейменування в ХНУРЕ (Харківський національний університет радіоелектроніки)' },
+      { year: '2020', event: 'Перші позиції в QS World University Rankings' },
+      { year: '2024', event: 'Науковий журнал ITSSI прийнято до Scopus' },
+      { year: '2026', event: 'QS Europe 2026: серед найкращих університетів Європи' },
+    ]
+  : [
+      { year: '1930', event: 'Founded as the Kharkiv Institute of Civil Engineering' },
+      { year: '1962', event: 'Reorganized into the Kharkiv Institute of Radio Electronics (KIRE)' },
+      { year: '1993', event: 'Awarded national technical university status' },
+      { year: '2001', event: 'Renamed Kharkiv National University of Radio Electronics (NURE)' },
+      { year: '2020', event: 'Entered QS World University Rankings' },
+      { year: '2024', event: 'ITSSI scientific journal indexed in Scopus' },
+      { year: '2026', event: 'QS Europe 2026: ranked among top European universities' },
+    ];
+
+const pageTitle = lang === 'uk' ? 'Про університет · ХНУРЕ' : 'About NURE · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Харківський національний університет радіоелектроніки: 90+ років інженерної освіти, 7000+ студентів, міжнародні рейтинги.'
+  : 'Kharkiv National University of Radio Electronics: 90+ years of engineering education, 7,000+ students, and global rankings.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Про університет' : 'About NURE' }]} />
+
+      <div class="grid lg:grid-cols-[1fr_400px] gap-10 lg:gap-16 pb-12 border-b border-border">
+        <div>
+          <div class="font-mono text-[0.72rem] text-nure-blue tracking-wide mb-2">
+            {lang === 'uk' ? 'Про ХНУРЕ' : 'About NURE'}
+          </div>
+          <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">
+            {lang === 'uk' ? (
+              <>Інженерна школа<br />з <span class="text-nure-blue">1930</span> року</>
+            ) : (
+              <>Engineering school<br />since <span class="text-nure-blue">1930</span></>
+            )}
+          </h1>
+          <p class="text-[0.95rem] text-text-secondary leading-relaxed max-w-[520px] mb-4">
+            {lang === 'uk'
+              ? 'Харківський національний університет радіоелектроніки є одним із провідних технічних ЗВО України. Ми готуємо інженерів у галузі IT, радіоелектроніки, кібербезпеки та автоматизації, яких наймають найбільші tech-компанії світу.'
+              : 'Kharkiv National University of Radio Electronics is one of Ukraine\'s leading specialized technical universities. We train engineers in IT, radio electronics, cybersecurity, and automation hired by major global technology firms.'}
+          </p>
+          <p class="text-[0.88rem] text-text-muted leading-relaxed max-w-[520px]">
+            {lang === 'uk'
+              ? 'Університет входить до міжнародних рейтингів QS та THE, має публікації у Scopus, та розвиває партнерства з EPAM, GlobalLogic, Microsoft, Cisco та іншими лідерами індустрії.'
+              : 'The university appears in QS and THE world rankings, publishes research indexed in Scopus, and partners with EPAM, GlobalLogic, Microsoft, Cisco, and global industry leaders.'}
+          </p>
+        </div>
+
+        <div class="rounded-lg overflow-hidden aspect-[4/3] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative">
+          <img src="/images/hero.webp" alt={lang === 'uk' ? 'Головний корпус ХНУРЕ' : 'NURE main building'} width="1280" height="720" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4">
+            <span class="font-mono text-[0.6rem] text-white/75">
+              {lang === 'uk' ? 'Головний корпус · пр. Науки, 14' : 'Main Building · Nauky Ave, 14'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 py-10 border-b border-border">
+        <div class="text-center">
+          <div class="font-mono text-[2.5rem] font-extrabold text-nure-blue leading-none">90+</div>
+          <div class="text-[0.78rem] text-text-muted mt-1">{lang === 'uk' ? 'років історії' : 'years of history'}</div>
+        </div>
+        <div class="text-center">
+          <div class="font-mono text-[2.5rem] font-extrabold leading-none">7 000+</div>
+          <div class="text-[0.78rem] text-text-muted mt-1">{lang === 'uk' ? 'студентів' : 'students'}</div>
+        </div>
+        <div class="text-center">
+          <div class="font-mono text-[2.5rem] font-extrabold leading-none">7</div>
+          <div class="text-[0.78rem] text-text-muted mt-1">{lang === 'uk' ? 'факультетів та ННІ' : 'faculties & institute'}</div>
+        </div>
+        <div class="text-center">
+          <div class="font-mono text-[2.5rem] font-extrabold leading-none">40+</div>
+          <div class="text-[0.78rem] text-text-muted mt-1">{lang === 'uk' ? 'спеціальностей' : 'academic programs'}</div>
+        </div>
+      </div>
+
+      <section class="py-12 border-b border-border">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Історія' : 'Heritage'}
+        </div>
+        <h2 class="text-[1.5rem] font-bold tracking-tight mb-8">
+          {lang === 'uk' ? 'Ключові етапи' : 'Key Milestones'}
+        </h2>
+        <div class="space-y-0">
+          {milestones.map(m => (
+            <div class="grid grid-cols-[80px_1fr] gap-4 py-3 border-b border-border last:border-b-0">
+              <span class="font-mono text-[0.85rem] font-semibold text-nure-blue">{m.year}</span>
+              <span class="text-[0.88rem] text-text-secondary">{m.event}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="py-12 border-b border-border">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Структура 2026' : '2026 Structure'}
+            </div>
+            <h2 class="text-[1.5rem] font-bold tracking-tight">
+              {lang === 'uk' ? 'Факультети та інститут (7)' : 'Faculties & Institute (7)'}
+            </h2>
+          </div>
+          <div class="flex gap-4 font-mono text-[0.75rem]">
+            <a href={getLocalePath('/faculties', lang)} class="text-nure-blue hover:underline">
+              {lang === 'uk' ? 'Усі підрозділи →' : 'All units →'}
+            </a>
+            <a href={getLocalePath('/ecosystem', lang)} class="text-nure-blue hover:underline">
+              {lang === 'uk' ? 'Сервіси ХНУРЕ →' : 'NURE Services →'}
+            </a>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {facultyList.map(([key, f]) => (
+            <a href={getLocalePath(`/faculties/${key}`, lang)} class="border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative group">
+              <div class="flex items-center gap-2 mb-1.5 pr-6">
+                <span class="font-mono text-[0.68rem] font-semibold text-nure-blue tracking-wider">{f.code}</span>
+                {f.legacyNote && (
+                  <span class="font-mono text-[0.58rem] text-text-muted">{f.legacyNote[lang]}</span>
+                )}
+              </div>
+              <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">{f.fullName[lang]}</h3>
+              <div class="text-[0.78rem] text-text-muted">
+                {lang === 'uk'
+                  ? `${f.departments.length} кафедр · ${f.specialties.length} спеціальностей`
+                  : `${f.departments.length} departments · ${f.specialties.length} specialties`}
+              </div>
+              <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="py-12 border-b border-border">
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Місія' : 'Mission'}
+            </div>
+            <h2 class="text-[1.5rem] font-bold tracking-tight mb-4">
+              {lang === 'uk' ? 'Технології, що працюють' : 'Technology that works'}
+            </h2>
+            <p class="text-[0.92rem] text-text-secondary leading-relaxed mb-3">
+              {lang === 'uk'
+                ? 'ХНУРЕ готує інженерів для реального світу. Наші випускники не просто знають теорію, а будують системи, які працюють у продакшені найбільших компаній України та світу.'
+                : 'NURE prepares engineers for real production environments. Our graduates combine strong mathematical foundations with practical software, electronics, and security systems.'}
+            </p>
+            <p class="text-[0.92rem] text-text-secondary leading-relaxed">
+              {lang === 'uk'
+                ? 'Ми розвиваємо наукові дослідження, публікуємося у Scopus, беремо участь у міжнародних програмах Erasmus+ та підтримуємо стартап-культуру серед студентів.'
+                : 'We advance applied research, publish in Scopus, participate in European Erasmus+ exchanges, and foster student engineering and startup initiatives.'}
+            </p>
+          </div>
+          <div id="partners" class="scroll-mt-24">
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Партнерства' : 'Industry Partners'}
+            </div>
+            <h2 class="text-[1.5rem] font-bold tracking-tight mb-4">
+              {lang === 'uk' ? 'Наші партнери працевлаштовують наших випускників' : 'Partners hiring NURE graduates'}
+            </h2>
+            <div class="grid grid-cols-3 gap-3">
+              {['Microsoft', 'EPAM', 'GlobalLogic', 'Cisco', 'SoftServe', 'Sigma', 'NIX', 'Gameloft', 'DataArt'].map(p => (
+                <div class="flex items-center justify-center h-14 border border-border rounded-md text-[0.78rem] text-text-muted font-medium">
+                  {p}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rankings" class="py-12 scroll-mt-24">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Незалежна перевірка та рейтинги' : 'Independent Verification & Rankings'}
+        </div>
+        <h2 class="text-[1.5rem] font-bold tracking-tight mb-2">
+          {lang === 'uk' ? 'Визнання та рейтинги' : 'Recognition & Rankings'}
+        </h2>
+        <p class="text-[0.9rem] text-text-secondary max-w-[660px] mb-8">
+          {lang === 'uk'
+            ? 'Усі дані про позиції університету, прохідні бали, ліцензії та наукові публікації відкриті для перевірки в українських та міжнародних базах.'
+            : 'All university positions, national admission statistics, state licenses, and research indexes are openly verifiable across Ukrainian and global registries.'}
+        </p>
+
+        <div class="mb-8">
+          <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-[0.14em] mb-3">
+            {lang === 'uk' ? 'Українські незалежні джерела та реєстри' : 'Ukrainian National Sources & Registries'}
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {uaRankings.map(r => (
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener"
+                class="group border border-border rounded-lg p-5 bg-surface-raised hover:border-nure-blue transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono text-[0.62rem] uppercase tracking-wider px-2 py-0.5 rounded-md bg-nure-blue-muted border border-nure-blue-border text-nure-blue">
+                      {r.badge[lang]}
+                    </span>
+                    <span class="font-mono text-[0.64rem] text-text-muted">{r.metric[lang]}</span>
+                  </div>
+                  <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">
+                    {r.title[lang]}
+                  </h3>
+                  <p class="text-[0.8rem] text-text-secondary leading-relaxed">{r.summary[lang]}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-border font-mono text-[0.68rem] text-nure-blue flex items-center justify-between">
+                  <span>{r.domainLabel}</span>
+                  <span>↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-[0.14em] mb-3">
+            {lang === 'uk' ? 'Міжнародні рейтинги' : 'Global Rankings'}
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3.5">
+            {globalRankings.map(r => (
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener"
+                class="group bg-surface-sunken border border-border rounded-lg p-5 hover:border-nure-blue transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono text-[1.25rem] font-bold text-nure-blue">{r.badge[lang]}</span>
+                    <span class="font-mono text-[0.66rem] text-text-muted">{r.metric[lang]}</span>
+                  </div>
+                  <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">
+                    {r.title[lang]}
+                  </h3>
+                  <p class="text-[0.8rem] text-text-secondary leading-relaxed">{r.summary[lang]}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-border font-mono text-[0.68rem] text-nure-blue flex items-center justify-between">
+                  <span>{r.domainLabel}</span>
+                  <span>↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

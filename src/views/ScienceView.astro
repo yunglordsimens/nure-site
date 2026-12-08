@@ -1,0 +1,246 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const researchAreas = lang === 'uk'
+  ? [
+      { code: 'ІТ', title: 'Інформаційні технології', desc: 'Штучний інтелект, машинне навчання, обробка даних, хмарні обчислення' },
+      { code: 'КБ', title: 'Кібербезпека', desc: 'Криптографія, захист інформації, аналіз вразливостей, мережева безпека' },
+      { code: 'РЕ', title: 'Радіоелектроніка', desc: 'Антенні системи, НВЧ-техніка, радіолокація, телекомунікації' },
+      { code: 'АТ', title: 'Автоматизація', desc: 'Робототехніка, IoT, вбудовані системи, промислова автоматизація' },
+      { code: 'БІ', title: 'Біомедична інженерія', desc: 'Медичні прилади, обробка біосигналів, телемедицина' },
+      { code: 'МН', title: 'Математичне моделювання', desc: 'Обчислювальна математика, оптимізація, чисельні методи' },
+    ]
+  : [
+      { code: 'IT', title: 'Information Technology', desc: 'Artificial intelligence, machine learning, big data analytics, and cloud computing' },
+      { code: 'SEC', title: 'Cybersecurity', desc: 'Applied cryptography, vulnerability research, network security, and critical infrastructure protection' },
+      { code: 'RE', title: 'Radio Electronics', desc: 'Antenna arrays, microwave engineering, radar systems, and 5G/6G communications' },
+      { code: 'AUTO', title: 'Automation & Robotics', desc: 'Industrial robotics, IoT platforms, embedded systems, and smart factory control' },
+      { code: 'BME', title: 'Biomedical Engineering', desc: 'Diagnostic medical devices, biosignal processing, and telemedicine' },
+      { code: 'MATH', title: 'Mathematical Modeling', desc: 'Computational mathematics, optimization algorithms, and numerical simulation' },
+    ];
+
+const publications = lang === 'uk'
+  ? [
+      { metric: '850+', label: 'публікацій у Scopus', period: '2020–2025' },
+      { metric: '120+', label: 'публікацій у Web of Science', period: '2020–2025' },
+      { metric: '45', label: 'h-індекс університету', period: 'Scopus' },
+      { metric: '12', label: 'наукових журналів', period: 'ХНУРЕ' },
+    ]
+  : [
+      { metric: '850+', label: 'Scopus publications', period: '2020–2025' },
+      { metric: '120+', label: 'Web of Science papers', period: '2020–2025' },
+      { metric: '45', label: 'University h-index', period: 'Scopus' },
+      { metric: '12', label: 'Scientific journals', period: 'NURE' },
+    ];
+
+const labs = lang === 'uk'
+  ? [
+      { name: 'Лабораторія штучного інтелекту', faculty: 'Факультет КН', slug: 'kn', focus: 'Deep learning, NLP, computer vision' },
+      { name: 'Центр кібербезпеки', faculty: 'Факультет КБ', slug: 'kb', focus: 'Penetration testing, криптоаналіз, SOC' },
+      { name: 'Лабораторія робототехніки, IoT та медіасистем', faculty: 'Факультет АКІТС', slug: 'akits', focus: 'PLC/SCADA, IoT, типографіка та колориметрія' },
+      { name: 'Радіотехнічна лабораторія', faculty: 'Факультет ІРТМ', slug: 'irtm', focus: 'SDR, антенні системи, 5G' },
+      { name: 'Лабораторія біомедичної електроніки', faculty: 'ННІ ЛБІ', slug: 'nnilbi', focus: 'ЕКГ, ЕЕГ, медична візуалізація' },
+      { name: 'Центр високопродуктивних обчислень', faculty: 'Факультет КІІТ', slug: 'kiit', focus: 'HPC, FPGA, CUDA, паралельні алгоритми' },
+      { name: 'Лабораторія математичного моделювання', faculty: 'Факультет ІТМ', slug: 'itm', focus: 'Data Science, оптимізація, економетрика' },
+    ]
+  : [
+      { name: 'Artificial Intelligence Lab', faculty: 'Faculty of CS', slug: 'kn', focus: 'Deep learning, NLP, and computer vision' },
+      { name: 'Cybersecurity Center', faculty: 'Faculty of Cyber', slug: 'kb', focus: 'Penetration testing, cryptanalysis, and SOC operations' },
+      { name: 'Robotics, IoT & Media Systems Lab', faculty: 'Faculty of ACITS', slug: 'akits', focus: 'PLC/SCADA, IoT sensors, typography, and colorimetry' },
+      { name: 'Radio Engineering Lab', faculty: 'Faculty of IRTM', slug: 'irtm', focus: 'Software-defined radio, antenna arrays, and 5G' },
+      { name: 'Biomedical Electronics Lab', faculty: 'LBI Institute', slug: 'nnilbi', focus: 'ECG, EEG, and medical 3D visualization' },
+      { name: 'High-Performance Computing Center', faculty: 'Faculty of CEIT', slug: 'kiit', focus: 'HPC, FPGA, CUDA, and parallel algorithms' },
+      { name: 'Mathematical Modeling Lab', faculty: 'Faculty of ITM', slug: 'itm', focus: 'Data Science, optimization, and econometrics' },
+    ];
+
+const phdSpecs = lang === 'uk'
+  ? [
+      { code: 'F2', legacy: '121', name: 'Інженерія програмного забезпечення' },
+      { code: 'F3', legacy: '122', name: "Комп'ютерні науки" },
+      { code: 'F5', legacy: '125', name: 'Кібербезпека та захист інформації' },
+      { code: 'G5', legacy: '171/172', name: 'Електроніка та телекомунікації' },
+      { code: 'G7', legacy: '151', name: 'Автоматизація та робототехніка' },
+      { code: 'G22', legacy: '163', name: 'Біомедична інженерія' },
+    ]
+  : [
+      { code: 'F2', legacy: '121', name: 'Software Engineering' },
+      { code: 'F3', legacy: '122', name: 'Computer Science' },
+      { code: 'F5', legacy: '125', name: 'Cybersecurity and Information Protection' },
+      { code: 'G5', legacy: '171/172', name: 'Electronics and Telecommunications' },
+      { code: 'G7', legacy: '151', name: 'Automation and Robotics' },
+      { code: 'G22', legacy: '163', name: 'Biomedical Engineering' },
+    ];
+
+const pageTitle = lang === 'uk' ? 'Наука · ХНУРЕ' : 'Science & Research · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Наукова діяльність ХНУРЕ: дослідження, публікації, лабораторії, PhD програми, журнал Scopus.'
+  : 'NURE research activity: Scopus publications, faculty laboratories, PhD programs, and ITSSI journal.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Наука' : 'Science' }]} />
+
+      <div class="pb-10 border-b border-border">
+        <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">
+          {lang === 'uk' ? 'Наука та дослідження' : 'Science & Research'}
+        </h1>
+        <p class="text-[1rem] text-text-secondary leading-relaxed max-w-[560px]">
+          {lang === 'uk'
+            ? 'ХНУРЕ є одним з провідних дослідницьких університетів України у галузі IT, радіоелектроніки та кібербезпеки. Публікації у Scopus, Web of Science, власний науковий журнал категорії А.'
+            : 'NURE is one of Ukraine\'s core research universities in IT, radio electronics, and cybersecurity, publishing in Scopus and Web of Science alongside its own Category A scientific journal.'}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-10 border-b border-border">
+        {publications.map(p => (
+          <div class="bg-surface-sunken rounded-lg p-5">
+            <div class="font-mono text-[1.5rem] font-bold text-nure-blue leading-none">{p.metric}</div>
+            <div class="text-[0.82rem] text-text-secondary mt-1">{p.label}</div>
+            <div class="font-mono text-[0.6rem] text-text-muted mt-0.5">{p.period}</div>
+          </div>
+        ))}
+      </div>
+
+      <section class="py-12 border-b border-border">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Напрями' : 'Focus Areas'}
+        </div>
+        <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">
+          {lang === 'uk' ? 'Наукові напрями' : 'Research Domains'}
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {researchAreas.map(r => (
+            <div class="border border-border rounded-lg p-5">
+              <div class="font-mono text-[0.65rem] text-nure-blue tracking-wider mb-1">{r.code}</div>
+              <h3 class="text-[0.95rem] font-semibold mb-1.5">{r.title}</h3>
+              <p class="text-[0.82rem] text-text-muted leading-relaxed">{r.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="py-12 border-b border-border">
+        <div class="grid lg:grid-cols-[1fr_380px] gap-10 lg:gap-16">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Журнал' : 'Journal'}
+            </div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight mb-4">
+              {lang === 'uk' ? 'ITSSI: журнал у Scopus' : 'ITSSI: Indexed in Scopus'}
+            </h2>
+            <p class="text-[0.92rem] text-text-secondary leading-relaxed mb-3">
+              {lang === 'uk'
+                ? '«Innovative Technologies and Scientific Solutions for Industries» (ITSSI) є науковим журналом ХНУРЕ, індексованим у Scopus та включеним до переліку фахових видань категорії А.'
+                : '"Innovative Technologies and Scientific Solutions for Industries" (ITSSI) is NURE\'s peer-reviewed journal indexed in Scopus and classified as Ukraine Category A.'}
+            </p>
+            <p class="text-[0.88rem] text-text-secondary leading-relaxed mb-4">
+              {lang === 'uk'
+                ? 'Журнал публікує дослідження у галузях інформаційних технологій, телекомунікацій, кібербезпеки, радіоелектроніки та автоматизації. Відкритий доступ, рецензування.'
+                : 'The open-access quarterly publishes double-blind peer-reviewed papers across IT, telecommunications, cybersecurity, radio electronics, and automation.'}
+            </p>
+            <div class="flex gap-3">
+              <a href="https://itssi.nure.ua" target="_blank" rel="noopener" class="font-mono text-[0.78rem] text-nure-blue hover:underline">itssi.nure.ua ↗</a>
+            </div>
+          </div>
+
+          <div class="bg-surface-sunken rounded-lg p-6">
+            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-4">
+              {lang === 'uk' ? 'Метрики журналу' : 'Journal Profile'}
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between py-2 border-b border-border">
+                <span class="text-[0.85rem] text-text-secondary">Scopus</span>
+                <span class="font-mono text-[0.82rem] font-semibold text-nure-blue">Indexed</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-border">
+                <span class="text-[0.85rem] text-text-secondary">{lang === 'uk' ? 'Категорія НАК' : 'National Tier'}</span>
+                <span class="font-mono text-[0.82rem] font-semibold text-nure-blue">{lang === 'uk' ? 'А' : 'Category A'}</span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-border">
+                <span class="text-[0.85rem] text-text-secondary">{lang === 'uk' ? 'Рік заснування' : 'Founded'}</span>
+                <span class="font-mono text-[0.82rem]">2017</span>
+              </div>
+              <div class="flex justify-between py-2">
+                <span class="text-[0.85rem] text-text-secondary">{lang === 'uk' ? 'Періодичність' : 'Frequency'}</span>
+                <span class="font-mono text-[0.82rem]">{lang === 'uk' ? '4 рази на рік' : 'Quarterly (4/year)'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 border-b border-border">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Інфраструктура' : 'Infrastructure'}
+        </div>
+        <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">
+          {lang === 'uk' ? 'Наукові лабораторії' : 'Research Laboratories'}
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {labs.map(l => (
+            <a href={getLocalePath(`/faculties/${l.slug}`, lang)} class="group border border-border rounded-lg p-5 hover:border-nure-blue transition-colors">
+              <h3 class="text-[0.92rem] font-semibold mb-1 group-hover:text-nure-blue transition-colors">{l.name}</h3>
+              <div class="font-mono text-[0.65rem] text-nure-blue mb-1.5">{l.faculty} →</div>
+              <p class="text-[0.78rem] text-text-muted">{l.focus}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Аспірантура' : 'Doctoral Studies'}
+        </div>
+        <h2 class="text-[1.35rem] font-bold tracking-tight mb-4">
+          {lang === 'uk' ? 'PhD програми' : 'PhD Programs'}
+        </h2>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div>
+            <p class="text-[0.92rem] text-text-secondary leading-relaxed mb-3">
+              {lang === 'uk'
+                ? 'ХНУРЕ пропонує аспірантуру (PhD) за шістьма науковими напрямами. Термін навчання складає 4 роки. Фінансування: державний бюджет або контракт.'
+                : 'NURE offers 4-year accredited Doctoral (PhD) training across six flagship engineering specialties, available via state scholarship or tuition track.'}
+            </p>
+            <div class="space-y-2 text-[0.85rem] text-text-secondary">
+              {phdSpecs.map(s => (
+                <p>
+                  <a href={getLocalePath(`/applicants/specialties/${s.code}`, lang)} class="hover:text-nure-blue hover:underline">
+                    <span class="font-mono text-nure-blue">{s.code} ({s.legacy})</span> {s.name}
+                  </a>
+                </p>
+              ))}
+            </div>
+          </div>
+          <div class="bg-surface-sunken rounded-lg p-6">
+            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">
+              {lang === 'uk' ? 'Контакти аспірантури' : 'PhD Office Contacts'}
+            </div>
+            <div class="space-y-2 text-[0.85rem] text-text-secondary">
+              <p>{lang === 'uk' ? 'Відділ аспірантури та докторантури' : 'Department of Postgraduate & Doctoral Studies'}</p>
+              <p>{lang === 'uk' ? 'пр. Науки, 14, корпус А, кімната 410' : 'Nauky Ave, 14, Building A, Room 410'}</p>
+              <p class="font-mono text-nure-blue">phd@nure.ua</p>
+              <p class="font-mono text-nure-blue">+380 57 702 13 91</p>
+              <p class="text-text-muted text-[0.78rem]">{lang === 'uk' ? 'Пн–Пт: 9:00–17:00' : 'Mon–Fri: 9:00–17:00'}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

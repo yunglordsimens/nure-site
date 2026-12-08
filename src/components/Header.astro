@@ -1,14 +1,13 @@
 ---
 import type { Lang } from '../lib/i18n';
-import { t, getLocalePath } from '../lib/i18n';
+import { t, getLocalePath, getSwitchLocalePath } from '../lib/i18n';
 import { faculties } from '../lib/faculties';
 import { buildSearchIndex, searchGroupLabels } from '../lib/search-index';
 
 interface Props { lang?: Lang; }
 
 const { lang = 'uk' } = Astro.props;
-// Stage 3 will map 1:1 to /en/* subpage routes; in Stage 1-2B keep /en/ <-> / safe with 0 404s.
-const langSwitchHref = lang === 'uk' ? '/en/' : '/';
+const langSwitchHref = getSwitchLocalePath(Astro.url.pathname, lang);
 const facultyList = Object.entries(faculties);
 const searchData = buildSearchIndex(lang);
 const groupLabels = searchGroupLabels[lang];
@@ -38,10 +37,10 @@ const groupLabels = searchGroupLabels[lang];
         </button>
       </div>
 
-      <a href="/applicants" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.applicants', lang)}</a>
-      <a href="/students" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.students', lang)}</a>
-      <a href="/science" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.science', lang)}</a>
-      <a href="/news" class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.news', lang)}</a>
+      <a href={getLocalePath('/applicants', lang)} class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.applicants', lang)}</a>
+      <a href={getLocalePath('/students', lang)} class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.students', lang)}</a>
+      <a href={getLocalePath('/science', lang)} class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.science', lang)}</a>
+      <a href={getLocalePath('/news', lang)} class="text-[0.84rem] font-medium text-text-secondary hover:text-nure-blue hover:bg-nure-blue-muted px-3 py-2 rounded-md transition-all">{t('nav.news', lang)}</a>
     </nav>
 
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -57,7 +56,7 @@ const groupLabels = searchGroupLabels[lang];
 
       <a href={langSwitchHref} class="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:h-9 inline-flex items-center justify-center font-mono text-xs px-2.5 sm:px-3 border border-border rounded-md text-text-muted hover:border-nure-blue hover:text-nure-blue transition-all">{t('nav.lang', lang)}</a>
 
-      <a href="/applicants" class="hidden sm:inline-flex items-center gap-1 px-5 py-2.5 bg-nure-blue text-white text-[0.85rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-all">{t('nav.apply', lang)}</a>
+      <a href={getLocalePath('/applicants', lang)} class="hidden sm:inline-flex items-center gap-1 px-5 py-2.5 bg-nure-blue text-white text-[0.85rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-all">{t('nav.apply', lang)}</a>
 
       <button id="mobile-menu-btn" type="button" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-border hover:border-nure-blue text-text-primary transition-colors" aria-label={lang === 'uk' ? 'Меню' : 'Menu'} aria-expanded="false" aria-controls="mobile-menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -76,24 +75,24 @@ const groupLabels = searchGroupLabels[lang];
       <!-- Column 1: University links -->
       <div>
         <div class="font-mono text-[0.62rem] text-text-muted uppercase tracking-[0.15em] mb-3 px-2.5">
-          Університет
+          {t('nav.university', lang)}
         </div>
         <div class="space-y-1">
-          <a href="/about" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-            <div class="text-[0.85rem] font-semibold text-text-primary">Про університет</div>
-            <div class="text-[0.72rem] text-text-muted">Історія, рейтинги, місія</div>
+          <a href={getLocalePath('/about', lang)} class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">{t('footer.about', lang)}</div>
+            <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Історія, рейтинги, місія' : 'History, rankings, mission'}</div>
           </a>
-          <a href="/campus" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-            <div class="text-[0.85rem] font-semibold text-text-primary">Кампус</div>
-            <div class="text-[0.72rem] text-text-muted">Корпуси, карта, метро</div>
+          <a href={getLocalePath('/campus', lang)} class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">{t('footer.campus', lang)}</div>
+            <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Корпуси, карта, метро' : 'Buildings, map, metro'}</div>
           </a>
-          <a href="/events" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-            <div class="text-[0.85rem] font-semibold text-text-primary">Календар подій</div>
-            <div class="text-[0.72rem] text-text-muted">Івенти та конференції</div>
+          <a href={getLocalePath('/events', lang)} class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">{lang === 'uk' ? 'Календар подій' : 'Events Calendar'}</div>
+            <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Івенти та конференції' : 'Events and conferences'}</div>
           </a>
-          <a href="/contacts" class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
-            <div class="text-[0.85rem] font-semibold text-text-primary">Контакти</div>
-            <div class="text-[0.72rem] text-text-muted">Адреса, телефони, відділи</div>
+          <a href={getLocalePath('/contacts', lang)} class="block px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors">
+            <div class="text-[0.85rem] font-semibold text-text-primary">{t('nav.contacts', lang)}</div>
+            <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Адреса, телефони, відділи' : 'Address, phones, offices'}</div>
           </a>
         </div>
       </div>
@@ -102,20 +101,20 @@ const groupLabels = searchGroupLabels[lang];
       <div class="border-l border-border pl-6 min-w-0">
         <div class="flex items-center justify-between px-2.5 mb-3">
           <span class="font-mono text-[0.62rem] text-text-muted uppercase tracking-[0.15em]">
-            Факультети та інститут ({facultyList.length})
+            {lang === 'uk' ? `Факультети та інститут (${facultyList.length})` : `Faculties & Institute (${facultyList.length})`}
           </span>
-          <a href="/faculties" class="font-mono text-[0.64rem] text-nure-blue uppercase tracking-wider hover:underline">
-            Усі підрозділи →
+          <a href={getLocalePath('/faculties', lang)} class="font-mono text-[0.64rem] text-nure-blue uppercase tracking-wider hover:underline">
+            {lang === 'uk' ? 'Усі підрозділи →' : 'All units →'}
           </a>
         </div>
         <div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
           {facultyList.map(([key, f]) => (
-            <a href={`/faculties/${key}`} class="flex items-start gap-2.5 px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors group">
+            <a href={getLocalePath(`/faculties/${key}`, lang)} class="flex items-start gap-2.5 px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors group">
               <span class="font-mono text-[0.65rem] text-nure-blue font-semibold px-1.5 py-0.5 rounded-md bg-nure-blue-muted border border-nure-blue-border shrink-0 mt-0.5">
                 {f.code}
               </span>
               <span class="text-[0.82rem] text-text-secondary group-hover:text-text-primary leading-snug">
-                {f.name.uk}
+                {f.name[lang]}
               </span>
             </a>
           ))}
@@ -126,15 +125,15 @@ const groupLabels = searchGroupLabels[lang];
       <div class="border-l border-border pl-6 min-w-0">
         <div class="flex items-center justify-between gap-2 px-2.5 mb-3">
           <span class="font-mono text-[0.62rem] text-text-muted uppercase tracking-[0.15em] whitespace-nowrap">
-            Сервіси
+            {lang === 'uk' ? 'Сервіси' : 'Services'}
           </span>
-          <a href="/ecosystem" class="font-mono text-[0.64rem] text-nure-blue uppercase tracking-wider hover:underline whitespace-nowrap">
-            Усі сервіси →
+          <a href={getLocalePath('/ecosystem', lang)} class="font-mono text-[0.64rem] text-nure-blue uppercase tracking-wider hover:underline whitespace-nowrap">
+            {lang === 'uk' ? 'Усі сервіси →' : 'All services →'}
           </a>
         </div>
         <div class="space-y-1">
-          <a href="/schedule" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
-            <span>Розклад занять</span>
+          <a href={getLocalePath('/schedule', lang)} class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
+            <span>{lang === 'uk' ? 'Розклад занять' : 'Class Timetable'}</span>
             <span class="font-mono text-[0.68rem] text-nure-blue">→</span>
           </a>
           <a href="https://dl.nure.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
@@ -142,15 +141,15 @@ const groupLabels = searchGroupLabels[lang];
             <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
           </a>
           <a href="https://lib.nure.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
-            <span>Наукова бібліотека</span>
+            <span>{lang === 'uk' ? 'Наукова бібліотека' : 'Scientific Library'}</span>
             <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
           </a>
           <a href="https://openarchive.nure.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
-            <span>Репозиторій ElAr</span>
+            <span>{lang === 'uk' ? 'Репозиторій ElAr' : 'ElAr Repository'}</span>
             <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
           </a>
           <a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener" class="flex items-center justify-between px-2.5 py-2 rounded-md hover:bg-nure-blue-muted transition-colors text-[0.83rem] font-medium text-text-secondary hover:text-text-primary">
-            <span>Вступ ЄДЕБО</span>
+            <span>{lang === 'uk' ? 'Вступ ЄДЕБО' : 'EDBO Admissions'}</span>
             <span class="font-mono text-[0.68rem] text-text-muted">↗</span>
           </a>
         </div>
@@ -181,39 +180,39 @@ const groupLabels = searchGroupLabels[lang];
   </button>
 
   <nav class="flex flex-col gap-1" aria-label={lang === 'uk' ? 'Мобільне меню' : 'Mobile menu'}>
-    <a href="/about" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Про університет</a>
-    <a href="/faculties" class="text-lg font-semibold py-2.5 border-b border-border hover:text-nure-blue transition-colors flex items-center justify-between">
-      <span>Факультети та ННІ ({facultyList.length})</span>
-      <span class="font-mono text-xs text-nure-blue">Усі →</span>
+    <a href={getLocalePath('/about', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('footer.about', lang)}</a>
+    <a href={getLocalePath('/faculties', lang)} class="text-lg font-semibold py-2.5 border-b border-border hover:text-nure-blue transition-colors flex items-center justify-between">
+      <span>{lang === 'uk' ? `Факультети та ННІ (${facultyList.length})` : `Faculties & Institute (${facultyList.length})`}</span>
+      <span class="font-mono text-xs text-nure-blue">{lang === 'uk' ? 'Усі →' : 'All →'}</span>
     </a>
     <div class="py-2 pl-3 space-y-1 border-b border-border">
       {facultyList.map(([key, f]) => (
-        <a href={`/faculties/${key}`} class="flex items-center gap-2 text-[0.86rem] text-text-secondary py-1 hover:text-nure-blue transition-colors">
+        <a href={getLocalePath(`/faculties/${key}`, lang)} class="flex items-center gap-2 text-[0.86rem] text-text-secondary py-1 hover:text-nure-blue transition-colors">
           <span class="font-mono text-[0.64rem] text-nure-blue w-14 shrink-0 font-semibold">{f.code}</span>
-          <span class="truncate">{f.name.uk}</span>
+          <span class="truncate">{f.name[lang]}</span>
         </a>
       ))}
     </div>
-    <a href="/ecosystem" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Сервіси ХНУРЕ</a>
-    <a href="/applicants" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Абітурієнтам</a>
-    <a href="/students" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Студентам</a>
-    <a href="/schedule" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Розклад занять</a>
-    <a href="/campus" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Кампус</a>
-    <a href="/events" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Календар подій</a>
-    <a href="/science" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Наука</a>
-    <a href="/news" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Новини</a>
-    <a href="/contacts" class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">Контакти</a>
+    <a href={getLocalePath('/ecosystem', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{lang === 'uk' ? 'Сервіси ХНУРЕ' : 'NURE Services'}</a>
+    <a href={getLocalePath('/applicants', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('nav.applicants', lang)}</a>
+    <a href={getLocalePath('/students', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('nav.students', lang)}</a>
+    <a href={getLocalePath('/schedule', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{lang === 'uk' ? 'Розклад занять' : 'Class Timetable'}</a>
+    <a href={getLocalePath('/campus', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('footer.campus', lang)}</a>
+    <a href={getLocalePath('/events', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{lang === 'uk' ? 'Календар подій' : 'Events Calendar'}</a>
+    <a href={getLocalePath('/science', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('nav.science', lang)}</a>
+    <a href={getLocalePath('/news', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('nav.news', lang)}</a>
+    <a href={getLocalePath('/contacts', lang)} class="text-xl font-semibold py-3 border-b border-border hover:text-nure-blue transition-colors">{t('nav.contacts', lang)}</a>
   </nav>
 
   <div class="mt-6 flex items-center gap-3">
     <button id="mobile-theme-toggle" type="button" class="flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-md border border-border text-sm text-text-secondary hover:border-nure-blue hover:text-nure-blue transition-colors">
-      <span class="dark:hidden">◐ Темна тема</span>
-      <span class="hidden dark:inline">☀ Світла тема</span>
+      <span class="dark:hidden">{lang === 'uk' ? '◐ Темна тема' : '◐ Dark theme'}</span>
+      <span class="hidden dark:inline">{lang === 'uk' ? '☀ Світла тема' : '☀ Light theme'}</span>
     </button>
     <a href={langSwitchHref} class="min-w-[64px] min-h-[44px] inline-flex items-center justify-center font-mono text-xs px-4 border border-border rounded-md text-text-secondary hover:border-nure-blue hover:text-nure-blue transition-colors">{t('nav.lang', lang)}</a>
   </div>
 
-  <a href="/applicants" class="mt-4 text-center py-3.5 bg-nure-blue text-white font-semibold rounded-md text-base">{t('nav.apply', lang)}</a>
+  <a href={getLocalePath('/applicants', lang)} class="mt-4 text-center py-3.5 bg-nure-blue text-white font-semibold rounded-md text-base">{t('nav.apply', lang)}</a>
 </div>
 
 <div class="h-[72px]"></div>
@@ -416,11 +415,12 @@ const groupLabels = searchGroupLabels[lang];
 
   function renderDefaultSuggestions() {
     if (!searchResults) return;
+    const prefix = currentLang === 'en' ? '/en' : '';
     const picks = [
-      searchEntries.find(e => e.url === '/applicants#specialties'),
-      searchEntries.find(e => e.url === '/applicants/specialties/G20'),
-      searchEntries.find(e => e.url === '/ecosystem'),
-      searchEntries.find(e => e.url === '/schedule'),
+      searchEntries.find(e => e.url === `${prefix}/applicants#matcher`),
+      searchEntries.find(e => e.url === `${prefix}/applicants/specialties/G20`),
+      searchEntries.find(e => e.url === `${prefix}/ecosystem`),
+      searchEntries.find(e => e.url === `${prefix}/schedule`),
       searchEntries.find(e => e.url === 'https://dl.nure.ua/'),
     ].filter((x): x is SearchEntryClient => Boolean(x));
 

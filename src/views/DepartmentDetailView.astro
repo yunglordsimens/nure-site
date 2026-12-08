@@ -1,0 +1,250 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { getDepartmentBySlug } from '../lib/faculties';
+import { getSpecialty } from '../lib/specialties';
+import { getNews, formatDate } from '../lib/api';
+
+interface Props { lang?: Lang; slug: string; }
+const { lang = 'uk', slug } = Astro.props;
+
+const found = getDepartmentBySlug(slug)!;
+const { department, faculty } = found;
+const linkedSpecs = department.specialties
+  .map(code => getSpecialty(code))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+const latestNews = (await getNews(lang)).slice(0, 2);
+
+const degreeLabels: Record<string, string> = lang === 'uk'
+  ? { bachelor: 'Бакалаврат', master: 'Магістратура', phd: 'PhD' }
+  : { bachelor: "Bachelor's", master: "Master's", phd: 'PhD' };
+
+const buildingLabel = lang === 'uk'
+  ? faculty.building
+  : ({ А: 'A', Б: 'B', В: 'V', Д: 'D', І: 'I' }[faculty.building] || faculty.building);
+const siteLabel = lang === 'uk' ? 'ХНУРЕ' : 'NURE';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${department.name[lang]} (${department.code}) · ${siteLabel}`}
+  description={department.description[lang]}
+>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb
+        lang={lang}
+        items={[
+          { label: lang === 'uk' ? 'Факультети та ННІ' : 'Faculties & Institute', href: '/faculties' },
+          { label: faculty.code, href: `/faculties/${faculty.slug}` },
+          { label: lang === 'uk' ? `Кафедра ${department.code}` : `Dept. ${department.code}` },
+        ]}
+      />
+
+      <!-- Header -->
+      <div class="grid lg:grid-cols-[1fr_340px] gap-10 lg:gap-16 pb-12 border-b border-border">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <a href={getLocalePath(`/faculties/${faculty.slug}`, lang)} class="font-mono text-[0.72rem] text-nure-blue tracking-wide hover:underline">
+              {faculty.unitType === 'institute'
+                ? faculty.code
+                : (lang === 'uk' ? `Факультет ${faculty.code}` : `Faculty ${faculty.code}`)}
+            </a>
+            {department.legacySubdomain && (
+              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded-md border border-border bg-surface-sunken text-text-muted">
+                {department.legacySubdomain}
+              </span>
+            )}
+            {department.legacyNote && (
+              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded-md border border-border text-text-muted">
+                {department.legacyNote[lang]}
+              </span>
+            )}
+          </div>
+
+          <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.12] tracking-tight mb-4">
+            {department.name[lang]}
+          </h1>
+          <p class="text-[0.98rem] text-text-secondary leading-relaxed max-w-[640px]">
+            {department.description[lang]}
+          </p>
+        </div>
+
+        <!-- Contacts Sidebar Card -->
+        <div class="bg-surface-sunken rounded-lg p-6 h-fit border border-border">
+          <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-4">
+            {lang === 'uk' ? 'Контакти кафедри' : 'Department Contacts'}
+          </div>
+          <div class="space-y-3 text-[0.85rem]">
+            <div>
+              <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Підрозділ' : 'Parent Unit'}</div>
+              <a href={getLocalePath(`/faculties/${faculty.slug}`, lang)} class="font-medium text-nure-blue hover:underline">
+                {faculty.fullName[lang]} →
+              </a>
+            </div>
+
+            {department.head && (
+              <div>
+                <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Завідувач кафедри' : 'Department Head'}</div>
+                <div class="font-medium text-text-primary">{department.head}</div>
+              </div>
+            )}
+
+            <div>
+              <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Локація' : 'Location'}</div>
+              <div class="text-text-secondary">
+                {lang === 'uk'
+                  ? `пр. Науки, 14 · Корпус ${buildingLabel}`
+                  : `Nauky Ave, 14 · Building ${buildingLabel}`}
+              </div>
+            </div>
+
+            {department.email && (
+              <div>
+                <div class="text-[0.72rem] text-text-muted">Email</div>
+                <a href={`mailto:${department.email}`} class="font-mono text-nure-blue hover:underline">{department.email}</a>
+              </div>
+            )}
+
+            {department.phone && (
+              <div>
+                <div class="text-[0.72rem] text-text-muted">{lang === 'uk' ? 'Телефон' : 'Phone'}</div>
+                <a href={`tel:${department.phone.replace(/\s/g, '')}`} class="font-mono text-nure-blue hover:underline">{department.phone}</a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialties taught by this department -->
+      <section class="py-10 border-b border-border">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Підготовка фахівців' : 'Academic Training'}
+        </div>
+        <h2 class="text-[1.25rem] font-bold tracking-tight mb-6">
+          {linkedSpecs.length > 0
+            ? (lang === 'uk' ? 'Спеціальності кафедри' : 'Department Specialties')
+            : (lang === 'uk' ? 'Роль у навчальному процесі' : 'Role in Curriculum')}
+        </h2>
+
+        {linkedSpecs.length > 0 ? (
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {linkedSpecs.map(s => (
+              <a href={getLocalePath(`/applicants/specialties/${s.code}`, lang)} class="group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="font-mono text-[0.7rem] font-semibold text-nure-blue">
+                    {lang === 'uk' ? `Спеціальність · ${s.code}` : `Specialty · ${s.code}`}
+                  </span>
+                  <span class="font-mono text-[0.62rem] text-text-muted">
+                    {lang === 'uk' ? `раніше ${s.legacyCode}` : `ex-${s.legacyCode}`}
+                  </span>
+                </div>
+                <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">{s.name[lang]}</h3>
+                <div class="text-[0.78rem] text-text-muted">
+                  {s.degrees.map(d => degreeLabels[d]).join(' · ')}
+                </div>
+                <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="border border-border rounded-lg p-5 bg-surface-sunken text-[0.88rem] text-text-secondary max-w-[680px]">
+            {lang === 'uk'
+              ? 'Кафедра забезпечує міжфакультетську підготовку студентів усіх технічних спеціальностей ХНУРЕ та бере участь у міжнародних освітніх програмах факультету.'
+              : 'The department delivers cross-faculty foundational training across all NURE technical majors and supports international degree tracks.'}
+          </div>
+        )}
+      </section>
+
+      <!-- Labs & Digital Ecosystem -->
+      <section class="py-10 border-b border-border grid lg:grid-cols-2 gap-10">
+        <div>
+          <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+            {lang === 'uk' ? 'Лабораторна база' : 'Laboratories'}
+          </div>
+          <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">
+            {lang === 'uk' ? 'Дослідження та практика' : 'Research & Practice'}
+          </h2>
+          {department.labs && department.labs[lang].length > 0 ? (
+            <div class="space-y-2.5">
+              {department.labs[lang].map(lab => (
+                <div class="border border-border rounded-md px-4 py-3 text-[0.88rem] text-text-secondary">
+                  {lab}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="text-[0.88rem] text-text-secondary leading-relaxed">
+              {lang === 'uk'
+                ? `Навчальний процес побудовано на поєднанні комп'ютерних лабораторій корпусу ${buildingLabel}, проєктної роботи студентів та партнерських програм з технологічними компаніями.`
+                : `Teaching combines specialized Building ${buildingLabel} laboratories, hands-on engineering projects, and industry partner workshops.`}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+            {lang === 'uk' ? 'Цифрові сервіси' : 'Digital Services'}
+          </div>
+          <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">
+            {lang === 'uk' ? 'Швидкий доступ для студентів' : 'Quick Access for Students'}
+          </h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <a href={getLocalePath('/schedule', lang)} class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-nure-blue mb-1">{lang === 'uk' ? 'Портал →' : 'Portal →'}</div>
+              <div class="text-[0.9rem] font-semibold">{lang === 'uk' ? 'Розклад занять' : 'Class Timetable'}</div>
+            </a>
+            <a href="https://dl.nure.ua/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-text-muted mb-1">{lang === 'uk' ? 'Сервіс ХНУРЕ ↗' : 'NURE Service ↗'}</div>
+              <div class="text-[0.9rem] font-semibold">{lang === 'uk' ? 'Курси в Moodle' : 'Moodle Courses'}</div>
+            </a>
+            <a href="https://catalogue.nure.ua/knmz/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-text-muted mb-1">{lang === 'uk' ? 'Сервіс ХНУРЕ ↗' : 'NURE Service ↗'}</div>
+              <div class="text-[0.9rem] font-semibold">{lang === 'uk' ? 'Каталог КНМЗ' : 'KNMZ Syllabus Catalog'}</div>
+            </a>
+            <a href="https://openarchive.nure.ua/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-text-muted mb-1">{lang === 'uk' ? 'Сервіс ХНУРЕ ↗' : 'NURE Service ↗'}</div>
+              <div class="text-[0.9rem] font-semibold">{lang === 'uk' ? 'Репозиторій ElAr' : 'ElAr Repository'}</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest news -->
+      <section class="py-10">
+        <div class="flex items-baseline justify-between mb-5">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1">
+              {lang === 'uk' ? 'Актуально' : 'Updates'}
+            </div>
+            <h2 class="text-[1.25rem] font-bold tracking-tight">
+              {lang === 'uk' ? 'Новини університету' : 'University News'}
+            </h2>
+          </div>
+          <a href={getLocalePath('/news', lang)} class="font-mono text-[0.75rem] text-nure-blue hover:underline">
+            {lang === 'uk' ? 'Усі новини →' : 'All news →'}
+          </a>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          {latestNews.map(item => (
+            <a href={getLocalePath(`/news/${item.slug}`, lang)} class="group border border-border rounded-lg p-5 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.65rem] text-text-muted mb-1.5">{formatDate(item.date, lang)}</div>
+              <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">{item.title}</h3>
+              <p class="text-[0.82rem] text-text-secondary line-clamp-2">{item.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

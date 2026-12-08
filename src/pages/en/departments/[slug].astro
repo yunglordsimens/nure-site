@@ -1,0 +1,14 @@
+---
+import DepartmentDetailView from '../../../views/DepartmentDetailView.astro';
+import { getAllDepartments, getDepartmentBySlug } from '../../../lib/faculties';
+
+export function getStaticPaths() {
+  return getAllDepartments().map(({ department }) => ({
+    params: { slug: department.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+if (!slug || !getDepartmentBySlug(slug)) return Astro.redirect('/en/404');
+---
+<DepartmentDetailView lang="en" slug={slug} />

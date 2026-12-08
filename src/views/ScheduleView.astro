@@ -1,0 +1,270 @@
+---
+import type { Lang } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { mockGroups, mockSchedulesByGroup, groupByDay, getTypeLabel, localizeLesson, getDayName } from '../lib/schedule';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const defaultGroupId = 10306631;
+
+// Pre-localize all schedules per active language for crisp client switching with 0 mixed text
+const localizedSchedules = Object.fromEntries(
+  Object.entries(mockSchedulesByGroup).map(([gId, list]) => [
+    gId,
+    list.map(l => localizeLesson(l, lang)),
+  ])
+);
+
+const initialLessons = (localizedSchedules[String(defaultGroupId)] || []).filter(l => l.week === 1);
+const schedule = groupByDay(initialLessons, lang);
+
+const dayNamesClient = Object.fromEntries([1, 2, 3, 4, 5, 6].map(d => [d, getDayName(d, lang)]));
+const typeMetaClient = {
+  lecture: getTypeLabel('lecture', lang),
+  practice: getTypeLabel('practice', lang),
+  lab: getTypeLabel('lab', lang),
+};
+
+const clientPayload = {
+  schedulesByGroup: localizedSchedules,
+  lang,
+  dayNames: dayNamesClient,
+  typeMeta: typeMetaClient,
+  classSingular: lang === 'uk' ? 'пара' : 'class',
+  classesPlural: lang === 'uk' ? 'пар' : 'classes',
+  weekLabel: lang === 'uk' ? 'Тиждень' : 'Week',
+  emptyMsgPrefix: lang === 'uk' ? 'На тиждень' : 'No classes scheduled for Week',
+  emptyMsgSuffix: lang === 'uk' ? 'для цієї групи пар не заплановано.' : 'for this group.',
+};
+
+const pageTitle = lang === 'uk' ? 'Розклад занять · ХНУРЕ' : 'Class Timetable · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Розклад занять ХНУРЕ. Оберіть групу для перегляду.'
+  : 'NURE interactive class timetable synced with CIST. Select a student group and week.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb
+        lang={lang}
+        items={[
+          { label: lang === 'uk' ? 'Студентам' : 'Students', href: '/students' },
+          { label: lang === 'uk' ? 'Розклад' : 'Timetable' },
+        ]}
+      />
+
+      <div class="pb-8 border-b border-border">
+        <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight mb-3">
+          {lang === 'uk' ? 'Розклад занять' : 'Class Timetable'}
+        </h1>
+        <p class="text-[0.95rem] text-text-secondary max-w-[480px]">
+          {lang === 'uk'
+            ? 'Оберіть групу та тиждень для перегляду пар. Дані синхронізуються з системою CIST.'
+            : 'Select a student group and teaching week to inspect scheduled classes synchronized with CIST.'}
+        </p>
+      </div>
+
+      <div class="py-6 flex flex-wrap gap-3 items-center border-b border-border">
+        <label for="group-select" class="font-mono text-[0.7rem] text-text-muted uppercase tracking-wide">
+          {lang === 'uk' ? 'Група:' : 'Group:'}
+        </label>
+        <select id="group-select" class="bg-surface-raised border border-border rounded-lg px-4 py-2.5 text-[0.88rem] font-mono focus:border-nure-blue focus:outline-none transition-colors min-w-[200px]">
+          {mockGroups.map(g => (
+            <option value={g.id} selected={g.id === defaultGroupId}>
+              {lang === 'uk' ? `${g.name} (${g.faculty})` : `${g.nameEn || g.name} (${g.facultyEn || g.faculty})`}
+            </option>
+          ))}
+        </select>
+        <span id="schedule-meta" class="font-mono text-[0.72rem] text-text-muted">
+          {lang === 'uk'
+            ? `${initialLessons.length} ${initialLessons.length === 1 ? 'пара' : 'пар'} · Тиждень 1`
+            : `${initialLessons.length} ${initialLessons.length === 1 ? 'class' : 'classes'} · Week 1`}
+        </span>
+        <div class="flex gap-1.5 ml-auto" role="group" aria-label={lang === 'uk' ? 'Тиждень' : 'Teaching week'}>
+          <button type="button" class="week-btn active font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border transition-all" data-week="1" aria-pressed="true">
+            {lang === 'uk' ? 'Тиждень 1' : 'Week 1'}
+          </button>
+          <button type="button" class="week-btn font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border transition-all" data-week="2" aria-pressed="false">
+            {lang === 'uk' ? 'Тиждень 2' : 'Week 2'}
+          </button>
+        </div>
+      </div>
+
+      <div class="py-6 space-y-6" id="schedule-grid">
+        {schedule.map(day => (
+          <div class="border border-border rounded-lg overflow-hidden">
+            <div class="bg-surface-sunken px-5 py-3 border-b border-border">
+              <h2 class="text-[0.92rem] font-bold">{day.dayName}</h2>
+            </div>
+            <div class="divide-y divide-border">
+              {day.lessons.map(lesson => {
+                const tMeta = getTypeLabel(lesson.type, lang);
+                return (
+                  <div class="grid grid-cols-[72px_1fr] sm:grid-cols-[80px_1fr_auto] gap-3 sm:gap-4 px-5 py-3 items-center">
+                    <div class="font-mono text-[0.78rem] text-text-muted">
+                      {lesson.startTime}<br /><span class="text-[0.65rem]">{lesson.endTime}</span>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[0.88rem] font-medium">{lesson.subject}</div>
+                      <div class="text-[0.75rem] text-text-muted mt-0.5">{lesson.teacher}</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
+                      <span class={`font-mono text-[0.6rem] px-2 py-0.5 rounded-md ${tMeta.color}`}>{tMeta.label}</span>
+                      <span class="font-mono text-[0.68rem] text-text-muted">{lesson.building}-{lesson.room}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="py-8 border-t border-border text-center">
+        <p class="text-[0.82rem] text-text-muted mb-3">
+          {lang === 'uk' ? 'Повний розклад доступний у системі CIST' : 'Full real-time timetable is available in CIST'}
+        </p>
+        <a href="https://cist.nure.ua" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-nure-blue text-white text-[0.85rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-all">
+          {lang === 'uk' ? 'Відкрити CIST ↗' : 'Open CIST ↗'}
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<script type="application/json" id="schedule-data" set:html={JSON.stringify(clientPayload)}></script>
+
+<style>
+  .week-btn { color: var(--color-text-muted); }
+  .week-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .week-btn.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+</style>
+
+<script>
+  interface Lesson {
+    id: number;
+    subject: string;
+    type: 'lecture' | 'practice' | 'lab';
+    teacher: string;
+    room: string;
+    building: string;
+    startTime: string;
+    endTime: string;
+    day: number;
+    week: 1 | 2;
+  }
+
+  interface SchedulePayload {
+    schedulesByGroup: Record<string, Lesson[]>;
+    lang: string;
+    dayNames: Record<string, string>;
+    typeMeta: Record<string, { label: string; color: string }>;
+    classSingular: string;
+    classesPlural: string;
+    weekLabel: string;
+    emptyMsgPrefix: string;
+    emptyMsgSuffix: string;
+  }
+
+  const rawData = document.getElementById('schedule-data')?.textContent || '{}';
+  const payload = JSON.parse(rawData) as SchedulePayload;
+  const schedulesByGroup = payload.schedulesByGroup || {};
+  const dayNames = payload.dayNames || {};
+  const typeMeta = payload.typeMeta || {};
+
+  const select = document.getElementById('group-select') as HTMLSelectElement | null;
+  const grid = document.getElementById('schedule-grid');
+  const meta = document.getElementById('schedule-meta');
+  const weekButtons = document.querySelectorAll('.week-btn');
+
+  let activeWeek: 1 | 2 = 1;
+
+  function renderSchedule() {
+    if (!select || !grid) return;
+    const groupId = select.value;
+    const lessons = (schedulesByGroup[groupId] || []).filter(l => l.week === activeWeek);
+
+    if (meta) {
+      const unitLabel = lessons.length === 1 ? payload.classSingular : payload.classesPlural;
+      meta.textContent = `${lessons.length} ${unitLabel} · ${payload.weekLabel} ${activeWeek}`;
+    }
+
+    const byDay = new Map<number, Lesson[]>();
+    for (const l of lessons) {
+      if (!byDay.has(l.day)) byDay.set(l.day, []);
+      byDay.get(l.day)!.push(l);
+    }
+
+    const sortedDays = Array.from(byDay.entries()).sort(([a], [b]) => a - b);
+
+    if (sortedDays.length === 0) {
+      grid.innerHTML = `<div class="border border-border rounded-lg p-8 text-center text-[0.88rem] text-text-muted">${payload.emptyMsgPrefix} ${activeWeek} ${payload.emptyMsgSuffix}</div>`;
+      return;
+    }
+
+    grid.innerHTML = sortedDays.map(([dayNum, list]) => {
+      const items = [...list].sort((a, b) => a.startTime.localeCompare(b.startTime));
+      const rowsHtml = items.map(lesson => {
+        const tm = typeMeta[lesson.type] || typeMeta.lecture;
+        return `
+          <div class="grid grid-cols-[72px_1fr] sm:grid-cols-[80px_1fr_auto] gap-3 sm:gap-4 px-5 py-3 items-center">
+            <div class="font-mono text-[0.78rem] text-text-muted">
+              ${lesson.startTime}<br/><span class="text-[0.65rem]">${lesson.endTime}</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[0.88rem] font-medium">${lesson.subject}</div>
+              <div class="text-[0.75rem] text-text-muted mt-0.5">${lesson.teacher}</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
+              <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded-md ${tm.color}">${tm.label}</span>
+              <span class="font-mono text-[0.68rem] text-text-muted">${lesson.building}-${lesson.room}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="border border-border rounded-lg overflow-hidden">
+          <div class="bg-surface-sunken px-5 py-3 border-b border-border">
+            <h2 class="text-[0.92rem] font-bold">${dayNames[String(dayNum)] || ''}</h2>
+          </div>
+          <div class="divide-y divide-border">${rowsHtml}</div>
+        </div>`;
+    }).join('');
+  }
+
+  try {
+    const saved = localStorage.getItem('nure_schedule_group');
+    if (saved && select && schedulesByGroup[saved]) {
+      select.value = saved;
+      renderSchedule();
+    }
+  } catch {}
+
+  select?.addEventListener('change', () => {
+    try { localStorage.setItem('nure_schedule_group', select.value); } catch {}
+    renderSchedule();
+  });
+
+  weekButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeWeek = (Number((btn as HTMLElement).dataset.week) === 2 ? 2 : 1);
+      weekButtons.forEach(b => {
+        const isCurrent = b === btn;
+        b.classList.toggle('active', isCurrent);
+        b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+      renderSchedule();
+    });
+  });
+</script>

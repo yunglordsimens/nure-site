@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
 import { matcherSteps, specialtyDiffs, interestToTrack } from '../lib/matcher';
 import { specialties, specialtyTracks } from '../lib/specialties';
 
@@ -19,9 +20,10 @@ const specsSummary = Object.values(specialties).map(s => ({
 }));
 
 const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.label[lang]]));
+const specBase = getLocalePath('/applicants/specialties/', lang);
 ---
 
-<section id="matcher" class="py-10 border-b border-border" aria-label={lang === 'uk' ? 'Інтерактивний підбір спеціальності' : 'Interactive specialty matcher'}>
+<section id="matcher" class="py-10 border-b border-border scroll-mt-24" aria-label={lang === 'uk' ? 'Інтерактивний підбір спеціальності' : 'Interactive specialty matcher'}>
   <div class="border border-border rounded-lg bg-surface-raised p-6 sm:p-8">
     <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
       <div>
@@ -105,10 +107,10 @@ const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.labe
           {lang === 'uk' ? 'Перевірити прохідні бали й порівняти по Україні:' : 'Verify cutoffs & compare across Ukraine:'}
         </span>
         <a href="https://vstup.osvita.ua/uni/92/" target="_blank" rel="noopener" class="font-mono text-[0.75rem] text-nure-blue hover:underline">
-          Вступ.ОСВІТА.UA ↗
+          {lang === 'uk' ? 'Вступ.ОСВІТА.UA ↗' : 'Vstup.OSVITA.UA ↗'}
         </a>
         <a href="https://registry.edbo.gov.ua/university/92/" target="_blank" rel="noopener" class="font-mono text-[0.75rem] text-nure-blue hover:underline">
-          Реєстр ЄДЕБО ↗
+          {lang === 'uk' ? 'Реєстр ЄДЕБО ↗' : 'EDBO Registry ↗'}
         </a>
         <a href="https://dou.ua/lenta/tags/%D0%92%D0%9D%D0%97/" target="_blank" rel="noopener" class="font-mono text-[0.75rem] text-nure-blue hover:underline">
           DOU.ua ↗
@@ -157,11 +159,11 @@ const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.labe
             ? 'Якщо ж цікавить дизайн або економіка на стику з технологіями:'
             : 'If you are curious about design or economics at the intersection with tech:'}
         </span>
-        <a href="/applicants/specialties/G20" class="font-mono text-[0.75rem] px-2.5 py-1 rounded-md border border-border bg-surface-raised text-nure-blue hover:border-nure-blue transition-colors">
-          G20 · Видавництво та поліграфія →
+        <a href={getLocalePath('/applicants/specialties/G20', lang)} class="font-mono text-[0.75rem] px-2.5 py-1 rounded-md border border-border bg-surface-raised text-nure-blue hover:border-nure-blue transition-colors">
+          {lang === 'uk' ? 'G20 · Видавництво та поліграфія →' : 'G20 · Publishing & Printing →'}
         </a>
-        <a href="/applicants/specialties/C1" class="font-mono text-[0.75rem] px-2.5 py-1 rounded-md border border-border bg-surface-raised text-nure-blue hover:border-nure-blue transition-colors">
-          C1 · Економіка та міжнародні відносини →
+        <a href={getLocalePath('/applicants/specialties/C1', lang)} class="font-mono text-[0.75rem] px-2.5 py-1 rounded-md border border-border bg-surface-raised text-nure-blue hover:border-nure-blue transition-colors">
+          {lang === 'uk' ? 'C1 · Економіка та міжнародні відносини →' : 'C1 · Economics & Int. Relations →'}
         </a>
       </div>
     </div>
@@ -171,7 +173,7 @@ const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.labe
 <script
   id="nure-matcher-data"
   type="application/json"
-  set:html={JSON.stringify({ specsSummary, trackLabels, interestToTrack, lang })}
+  set:html={JSON.stringify({ specsSummary, trackLabels, interestToTrack, lang, specBase })}
 ></script>
 
 <script>
@@ -192,6 +194,7 @@ const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.labe
   let trackLabels: Record<string, string> = {};
   let interestToTrack: Record<string, string> = {};
   let mLang = 'uk';
+  let specBase = '/applicants/specialties/';
 
   try {
     const parsed = JSON.parse(dataEl?.textContent || '{}');
@@ -199,6 +202,7 @@ const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.labe
     trackLabels = parsed.trackLabels || {};
     interestToTrack = parsed.interestToTrack || {};
     if (parsed.lang) mLang = parsed.lang;
+    if (parsed.specBase) specBase = parsed.specBase;
   } catch {}
 
   const steps = document.querySelectorAll('.matcher-step') as NodeListOf<HTMLElement>;
@@ -303,7 +307,7 @@ const trackLabels = Object.fromEntries(specialtyTracks.map(tr => [tr.id, tr.labe
       resultCards.innerHTML = top
         .map(
           (s, idx) => `
-        <a href="/applicants/specialties/${esc(s.code)}" class="group border ${idx === 0 ? 'border-nure-blue bg-nure-blue-muted/40' : 'border-border bg-surface'} rounded-lg p-4 hover:border-nure-blue transition-colors flex flex-col justify-between">
+        <a href="${esc(specBase)}${esc(s.code)}" class="group border ${idx === 0 ? 'border-nure-blue bg-nure-blue-muted/40' : 'border-border bg-surface'} rounded-lg p-4 hover:border-nure-blue transition-colors flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="font-mono text-[0.7rem] font-semibold text-nure-blue">${esc(s.code)} (${esc(legacyLabel)} ${esc(s.legacyCode)})</span>

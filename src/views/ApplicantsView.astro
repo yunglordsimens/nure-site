@@ -1,0 +1,716 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SpecialtyMatcher from '../components/SpecialtyMatcher.astro';
+import { programs } from '../lib/api';
+import { faculties } from '../lib/faculties';
+import { specialtyTracks } from '../lib/specialties';
+import { getRankingsByGroup } from '../lib/rankings';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const uaComparisonSources = getRankingsByGroup('ukraine');
+const facultyList = Object.values(faculties);
+
+const degreeLabels: Record<string, string> = lang === 'uk'
+  ? { bachelor: 'Бакалаврат', master: 'Магістратура', phd: 'PhD' }
+  : { bachelor: "Bachelor's", master: "Master's", phd: 'PhD' };
+
+const trackLabelMap: Record<string, string> = Object.fromEntries(
+  specialtyTracks.map(tr => [tr.id, tr.label[lang]])
+);
+
+const steps = lang === 'uk'
+  ? [
+      {
+        num: '01',
+        title: 'Обери спеціальність',
+        desc: 'Ознайомся з актуальним переліком спеціальностей 2026 (з кодами F/G та відповідністю старим 3-значним кодам) і конкурсними предметами НМТ.',
+        action: { label: 'Переглянути спеціальності ↓', href: '#specialties' },
+      },
+      {
+        num: '02',
+        title: 'Перевір вимоги',
+        desc: 'Дізнайся мінімальний бал НМТ, перелік документів та терміни подання. Для магістратури перевір вимоги до диплома бакалавра та ЄВІ/ЄФВВ.',
+        action: { label: 'Вимоги та бали ↓', href: '#requirements' },
+      },
+      {
+        num: '03',
+        title: 'Подай заяву онлайн',
+        desc: 'Реєстрація в системі ЄДЕБО та подання електронної заяви. Можна подати до 5 заяв на різні спеціальності ХНУРЕ.',
+        action: { label: 'Система ЄДЕБО ↗', href: 'https://vstup.edbo.gov.ua/' },
+      },
+      {
+        num: '04',
+        title: 'Подай документи',
+        desc: 'Підтвердь вибір місця навчання онлайн або звернись до приймальної комісії. Перелік: паспорт, документ про освіту, сертифікати НМТ, фото 3×4.',
+        action: { label: 'Адреса комісії ↓', href: '#contacts' },
+      },
+      {
+        num: '05',
+        title: 'Очікуй зарахування',
+        desc: 'Рейтингові списки публікуються на ЄДЕБО та на сайті ХНУРЕ. Після зарахування користуйся розкладом, Moodle та сервісами єдиного порталу.',
+        action: { label: 'Сервіси ХНУРЕ →', href: getLocalePath('/ecosystem', lang) },
+      },
+    ]
+  : [
+      {
+        num: '01',
+        title: 'Choose your specialty',
+        desc: 'Explore the 2026 ISCED catalog (F/G codes alongside legacy 3-digit equivalents) and admission requirements.',
+        action: { label: 'Browse specialties ↓', href: '#specialties' },
+      },
+      {
+        num: '02',
+        title: 'Review requirements',
+        desc: 'Check minimum entry scores, required documents, and deadlines for Bachelor, Master, or International admission.',
+        action: { label: 'Documents & deadlines ↓', href: '#requirements' },
+      },
+      {
+        num: '03',
+        title: 'Submit online application',
+        desc: 'Register in the national EDBO portal (or contact the International Office for study invitations) and submit up to 5 priority applications.',
+        action: { label: 'EDBO Portal ↗', href: 'https://vstup.edbo.gov.ua/' },
+      },
+      {
+        num: '04',
+        title: 'Confirm & submit documents',
+        desc: 'Verify your enrollment online or with the Admissions Office using your ID, prior education transcripts, and certificates.',
+        action: { label: 'Office contacts ↓', href: '#contacts' },
+      },
+      {
+        num: '05',
+        title: 'Start learning at NURE',
+        desc: 'Ranking lists are published in EDBO and on the university portal. Once enrolled, access timetables, Moodle, and student tools in one hub.',
+        action: { label: 'NURE Services →', href: getLocalePath('/ecosystem', lang) },
+      },
+    ];
+
+const requirements = lang === 'uk'
+  ? {
+      bachelor: {
+        id: 'bachelor',
+        title: 'Бакалаврат',
+        items: [
+          'Документ про повну загальну середню освіту',
+          'Сертифікати НМТ (українська мова + математика + профільні предмети)',
+          'Мінімальний конкурсний бал за правилами прийому 2026 року',
+          'Паспорт або ID-картка громадянина України',
+          'Фотокартки 3×4 (6 шт.)',
+          "Військово-обліковий документ (для військовозобов'язаних)",
+        ],
+      },
+      master: {
+        id: 'master',
+        title: 'Магістратура',
+        items: [
+          'Диплом бакалавра або магістра/спеціаліста з додатком',
+          'Результати ЄВІ та фахового вступного іспиту (ЄФВВ / іспит в ХНУРЕ)',
+          'Паспорт або ID-картка громадянина України',
+          'Фотокартки 3×4 (6 шт.)',
+        ],
+      },
+      foreign: {
+        id: 'foreign',
+        title: 'Іноземні студенти',
+        items: [
+          'Копія паспорта з нотаріально засвідченим перекладом',
+          'Документ про попередню освіту (легалізований та визнаний в Україні)',
+          "Медичний сертифікат про стан здоров'я",
+          'Поліс медичного страхування',
+          'Офіційне запрошення на навчання від ХНУРЕ',
+        ],
+      },
+    }
+  : {
+      bachelor: {
+        id: 'bachelor',
+        title: "Bachelor's",
+        items: [
+          'Secondary education certificate and transcript',
+          'National Multi-Subject Test (NMT) scores for Ukrainian citizens',
+          'Minimum competitive admission threshold under 2026 rules',
+          'National ID card or passport',
+          'Six 3×4 cm ID photos',
+          'Military registration document where applicable under Ukrainian law',
+        ],
+      },
+      master: {
+        id: 'master',
+        title: "Master's",
+        items: [
+          "Bachelor's (or Specialist/Master's) diploma and academic supplement",
+          'Unified Entrance Exam (EVI) and specialty exam results',
+          'National ID card or passport',
+          'Six 3×4 cm ID photos',
+        ],
+      },
+      foreign: {
+        id: 'foreign',
+        title: 'International Students',
+        items: [
+          'Passport copy with notarized Ukrainian/English translation',
+          'Previous education certificate and transcript (legalized / apostilled)',
+          'Medical fitness certificate',
+          'Valid medical insurance policy',
+          'Official study invitation issued by NURE International Office',
+        ],
+      },
+    };
+
+const dates = lang === 'uk'
+  ? [
+      { period: '1 липня', event: 'Реєстрація електронних кабінетів в ЄДЕБО' },
+      { period: '19 липня', event: 'Початок подання заяв вступників' },
+      { period: '31 липня', event: 'Завершення подання заяв (бакалаврат)' },
+      { period: '5 серпня', event: 'Оприлюднення рейтингових списків' },
+      { period: '10 серпня', event: 'Виконання вимог до зарахування' },
+      { period: '1 вересня', event: 'Початок навчального року' },
+    ]
+  : [
+      { period: 'July 1', event: 'Electronic applicant account registration in EDBO' },
+      { period: 'July 19', event: 'Application window opens' },
+      { period: 'July 31', event: "Application deadline (Bachelor's)" },
+      { period: 'August 5', event: 'Competitive ranking lists published' },
+      { period: 'August 10', event: 'Enrollment confirmation deadline' },
+      { period: 'September 1', event: 'Academic year starts' },
+    ];
+
+const pageTitle = lang === 'uk' ? 'Абітурієнтам · ХНУРЕ' : 'Applicants · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Вступна кампанія ХНУРЕ 2026. Актуальні спеціальності F/G та відповідність старим кодам, вимоги та етапи вступу.'
+  : 'NURE Admissions 2026. Updated 2025/2026 ISCED F/G specialties, interactive specialty matcher, requirements, and open national registries.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Абітурієнтам' : 'Applicants' }]} />
+
+      <!-- Hero with CTAs -->
+      <div class="pb-10 border-b border-border">
+        <div class="font-mono text-[0.72rem] text-nure-blue tracking-wide mb-2">
+          {lang === 'uk' ? 'Вступна кампанія 2026' : 'Admissions Campaign 2026'}
+        </div>
+        <h1 class="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight mb-4">
+          {lang === 'uk' ? (
+            <>Твій шлях до <span class="text-nure-blue">ХНУРЕ</span></>
+          ) : (
+            <>Your path to <span class="text-nure-blue">NURE</span></>
+          )}
+        </h1>
+        <p class="text-[1.05rem] text-text-secondary leading-relaxed max-w-[580px] mb-6">
+          {lang === 'uk'
+            ? 'Покроковий маршрут вступника: актуальні спеціальності 2025/2026 за напрямами інтересів, вимоги та прямий перехід до ЄДЕБО.'
+            : 'Step-by-step admissions guide: 2025/2026 ISCED specialties by interest track, document checklists, and direct access to EDBO.'}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-nure-blue text-white text-[0.88rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-all">
+            {lang === 'uk' ? 'Подати заяву (ЄДЕБО) ↗' : 'Apply online (EDBO) ↗'}
+          </a>
+          <a href="#specialties" class="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-[0.88rem] font-semibold rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
+            {lang === 'uk' ? 'Переглянути спеціальності ↓' : 'Browse specialties ↓'}
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 STEPS -->
+      <section class="py-12 border-b border-border">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+          {lang === 'uk' ? 'Процес вступу' : 'Admission Flow'}
+        </div>
+        <h2 class="text-[1.5rem] font-bold tracking-tight mb-8">
+          {lang === 'uk' ? '5 кроків до зарахування' : '5 Steps to Enrollment'}
+        </h2>
+
+        <div class="relative">
+          <div class="absolute left-[80px] md:left-[100px] top-0 bottom-0 w-px bg-border" aria-hidden="true"></div>
+
+          <div class="space-y-0">
+            {steps.map(step => (
+              <div class="relative grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr_200px] py-8 border-b border-border last:border-b-0">
+                <div class="flex items-center h-full">
+                  <div class="font-mono text-[2rem] md:text-[2.5rem] font-extrabold text-nure-blue/15 leading-none w-full text-right pr-6 md:pr-8">
+                    {step.num}
+                  </div>
+                </div>
+
+                <div class="absolute left-[80px] md:left-[100px] top-1/2 -translate-x-1/2 -translate-y-1/2">
+                  <div class="w-3 h-3 rounded-full bg-nure-blue border-2 border-surface shadow-sm"></div>
+                </div>
+
+                <div class="pl-6 md:pl-8">
+                  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                    <div>
+                      <h3 class="text-[1.1rem] font-bold leading-tight">{step.title}</h3>
+                      <p class="text-[0.88rem] text-text-secondary leading-relaxed mt-1 max-w-[480px]">{step.desc}</p>
+                    </div>
+                    {step.action && (
+                      <div class="hidden md:block shrink-0">
+                        <a
+                          href={step.action.href}
+                          class="inline-flex font-mono text-[0.72rem] text-nure-blue hover:underline whitespace-nowrap"
+                          {...(step.action.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                        >
+                          {step.action.label}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+
+                  {step.action && (
+                    <a
+                      href={step.action.href}
+                      class="inline-block mt-3 md:hidden font-mono text-[0.72rem] text-nure-blue hover:underline"
+                      {...(step.action.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                    >
+                      {step.action.label}
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- REQUIREMENTS Tabs -->
+      <section class="py-12 border-b border-border">
+        <div class="grid lg:grid-cols-[1fr_340px] gap-10 lg:gap-16">
+          <div id="requirements" class="scroll-mt-24">
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Документи' : 'Documents'}
+            </div>
+            <h2 class="text-[1.5rem] font-bold tracking-tight mb-5">
+              {lang === 'uk' ? 'Вимоги до вступу' : 'Admission Requirements'}
+            </h2>
+
+            <div class="flex flex-wrap gap-1 mb-5 border-b border-border" role="tablist" aria-label={lang === 'uk' ? 'Вимоги за категоріями' : 'Requirements by track'}>
+              {Object.values(requirements).map((req, i) => (
+                <button
+                  type="button"
+                  class={`req-tab font-mono text-[0.75rem] px-4 py-2.5 border-b-2 transition-all ${i === 0 ? 'border-nure-blue text-nure-blue font-semibold' : 'border-transparent text-text-muted hover:text-text-primary'}`}
+                  data-tab={req.id}
+                  role="tab"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-controls={`panel-${req.id}`}
+                >
+                  {req.title}
+                </button>
+              ))}
+            </div>
+
+            {Object.values(requirements).map((req, i) => (
+              <div
+                class={`req-panel ${i === 0 ? '' : 'hidden'}`}
+                id={`panel-${req.id}`}
+                data-panel={req.id}
+                role="tabpanel"
+              >
+                <div class="space-y-2 pl-1">
+                  {req.items.map((item, j) => (
+                    <div class="flex items-start gap-3 text-[0.88rem] text-text-secondary py-1">
+                      <span class="font-mono text-[0.65rem] text-text-muted mt-0.5 w-5 shrink-0 text-right">{String(j + 1).padStart(2, '0')}</span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <div class="bg-surface-sunken rounded-lg p-6 sticky top-24 border border-border">
+              <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-[0.15em] mb-4">
+                {lang === 'uk' ? 'Ключові дати 2026' : 'Key Dates 2026'}
+              </div>
+              <div class="space-y-0">
+                {dates.map(d => (
+                  <div class="flex gap-3 py-2.5 border-b border-border last:border-b-0">
+                    <span class="font-mono text-[0.75rem] font-semibold text-nure-blue w-20 shrink-0">{d.period}</span>
+                    <span class="text-[0.82rem] text-text-secondary">{d.event}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-5 p-3 bg-nure-blue/[0.04] border border-nure-blue/10 rounded-md">
+                <div class="font-mono text-[0.65rem] text-nure-blue uppercase tracking-wide mb-1">
+                  {lang === 'uk' ? 'Гаряча лінія' : 'Admissions Hotline'}
+                </div>
+                <a href="tel:+380577021013" class="font-mono text-[0.85rem] font-semibold text-text-primary">+380 57 702 10 13</a>
+                <div class="text-[0.72rem] text-text-muted mt-0.5">
+                  {lang === 'uk' ? 'Приймальна комісія, пн–пт 9:00–17:00' : 'Admissions Office, Mon–Fri 9:00–17:00'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPECIALTY MATCHER -->
+      <SpecialtyMatcher lang={lang} />
+
+      <!-- SPECIALTIES with Track + Faculty + Degree Filter -->
+      <section id="specialties" class="py-12 scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Академічні програми 2025/2026' : 'Academic Programs 2025/2026'}
+            </div>
+            <div class="flex flex-wrap items-baseline gap-4">
+              <h2 class="text-[1.5rem] font-bold tracking-tight">
+                {lang === 'uk' ? 'Спеціальності' : 'Specialties'}
+              </h2>
+              <span
+                class="font-mono text-[0.72rem] text-text-muted"
+                id="spec-count"
+                data-unit-label={lang === 'uk' ? 'програм' : 'programs'}
+              >
+                {programs.length} {lang === 'uk' ? 'програм' : 'programs'}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex items-center justify-between gap-3 px-3.5 py-2 rounded-md border border-border bg-surface-raised text-[0.82rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors"
+          >
+            <span>{lang === 'uk' ? 'Швидкий пошук спеціальності, коду (F3 / 122) чи кафедри...' : 'Quick search specialty, code (F3 / 122), or department...'}</span>
+            <kbd class="font-mono text-[0.62rem] px-1.5 py-0.5 rounded-md border border-border">Cmd K</kbd>
+          </button>
+        </div>
+
+        <!-- Filter group 1: Interest Track -->
+        <div class="mb-4">
+          <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-wide mb-1.5">
+            {lang === 'uk' ? 'Напрям інтересів' : 'Interest Track'}
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="track-filters" role="group" aria-label={lang === 'uk' ? 'Фільтр за напрямом' : 'Filter by track'}>
+            <button type="button" class="filter-btn track-btn active font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-track="all" aria-pressed="true">
+              {lang === 'uk' ? 'Усі напрями' : 'All tracks'}
+            </button>
+            {specialtyTracks.map(tr => (
+              <button type="button" class="filter-btn track-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-track={tr.id} aria-pressed="false">
+                {tr.label[lang]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Filter group 2: Degree -->
+        <div class="mb-4">
+          <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-wide mb-1.5">
+            {lang === 'uk' ? 'Ступінь' : 'Degree'}
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="degree-filters" role="group" aria-label={lang === 'uk' ? 'Фільтр за ступенем' : 'Filter by degree'}>
+            <button type="button" class="filter-btn degree-btn active font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-degree="all" aria-pressed="true">
+              {lang === 'uk' ? 'Усі' : 'All'}
+            </button>
+            <button type="button" class="filter-btn degree-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-degree="bachelor" aria-pressed="false">
+              {degreeLabels.bachelor}
+            </button>
+            <button type="button" class="filter-btn degree-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-degree="master" aria-pressed="false">
+              {degreeLabels.master}
+            </button>
+            <button type="button" class="filter-btn degree-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-degree="phd" aria-pressed="false">
+              PhD
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter group 3: Faculty / Institute -->
+        <div class="mb-6">
+          <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-wide mb-1.5">
+            {lang === 'uk' ? 'Факультет / Інститут' : 'Faculty / Institute'}
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="faculty-filters" role="group" aria-label={lang === 'uk' ? 'Фільтр за підрозділом' : 'Filter by faculty'}>
+            <button type="button" class="filter-btn faculty-btn active font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all" data-faculty="all" aria-pressed="true">
+              {lang === 'uk' ? 'Усі підрозділи' : 'All units'}
+            </button>
+            {facultyList.map(fac => (
+              <button
+                type="button"
+                class="filter-btn faculty-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all"
+                data-faculty={fac.slug}
+                aria-pressed="false"
+              >
+                {fac.code} · {fac.name[lang]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="spec-grid">
+          {programs.map(prog => (
+            <a
+              href={getLocalePath(`/applicants/specialties/${prog.code}`, lang)}
+              class="spec-card group border border-border rounded-lg p-5 bg-surface-raised hover:border-nure-blue hover:-translate-y-0.5 transition-all relative flex flex-col justify-between"
+              data-degrees={prog.degrees.join(',')}
+              data-faculty={prog.facultySlug}
+              data-track={prog.track}
+            >
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2 pr-6">
+                  <span class="font-mono text-[0.7rem] font-semibold text-nure-blue tracking-wider">
+                    {lang === 'uk' ? `Спеціальність · ${prog.code}` : `Specialty · ${prog.code}`}
+                  </span>
+                  <span class="font-mono text-[0.6rem] text-text-muted">
+                    ({lang === 'uk' ? `раніше ${prog.legacyCode}` : `ex-${prog.legacyCode}`})
+                  </span>
+                </div>
+                <h3 class="text-[0.98rem] font-semibold leading-snug mb-2 group-hover:text-nure-blue transition-colors">{prog.name[lang]}</h3>
+                <div class="text-[0.76rem] text-text-muted mb-3">
+                  {trackLabelMap[prog.track]}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-border flex items-center justify-between gap-2 text-[0.72rem] text-text-muted">
+                <span>{prog.degrees.map(d => degreeLabels[d]).join(' · ')}</span>
+                <span class="font-mono text-[0.64rem] px-2 py-0.5 rounded-md bg-surface-sunken border border-border">{prog.faculty}</span>
+              </div>
+              <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">↗</span>
+            </a>
+          ))}
+        </div>
+
+        <div id="spec-empty" class="hidden py-10 mt-4 text-center border border-border rounded-lg bg-surface-sunken">
+          <div class="text-[0.95rem] font-medium mb-1">
+            {lang === 'uk' ? 'За цією комбінацією фільтрів програм немає' : 'No programs match this filter combination'}
+          </div>
+          <div class="text-[0.82rem] text-text-muted mb-4">
+            {lang === 'uk' ? 'Спробуйте скинути один із фільтрів або відкрити глобальний пошук.' : 'Try resetting one of the filters or open global search.'}
+          </div>
+          <button id="spec-reset-btn" type="button" class="px-4 py-2 bg-nure-blue text-white text-[0.82rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-colors">
+            {lang === 'uk' ? 'Скинути фільтри' : 'Reset filters'}
+          </button>
+        </div>
+      </section>
+
+      <!-- UKRAINIAN VERIFICATION & COMPARISON SOURCES -->
+      <section class="py-10 border-t border-border scroll-mt-24" id="compare">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Незалежні дані' : 'Independent Registries'}
+            </div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight">
+              {lang === 'uk' ? 'Перевірити бали й порівняти ХНУРЕ' : 'Verify Cutoffs & Compare NURE'}
+            </h2>
+            <p class="text-[0.88rem] text-text-secondary mt-1 max-w-[640px]">
+              {lang === 'uk'
+                ? 'Відкриті державні та освітні ресурси України, де можна звірити прохідні бали НМТ, вартість контракту, ліцензії та позиції серед ЗВО.'
+                : 'Open Ukrainian state and education databases where you can verify NMT entry scores, tuition, licenses, and peer university benchmarks.'}
+            </p>
+          </div>
+          <a href={getLocalePath('/about#rankings', lang)} class="font-mono text-[0.74rem] text-nure-blue hover:underline">
+            {lang === 'uk' ? 'Міжнародні рейтинги QS та THE →' : 'QS & THE World Rankings →'}
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {uaComparisonSources.map(src => (
+            <a
+              href={src.url}
+              target="_blank"
+              rel="noopener"
+              class="group border border-border rounded-lg p-5 bg-surface-raised hover:border-nure-blue transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-[0.62rem] uppercase tracking-wider px-2 py-0.5 rounded-md bg-nure-blue-muted border border-nure-blue-border text-nure-blue">
+                    {src.badge[lang]}
+                  </span>
+                  <span class="font-mono text-[0.65rem] text-text-muted">{src.metric[lang]}</span>
+                </div>
+                <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">
+                  {src.title[lang]}
+                </h3>
+                <p class="text-[0.8rem] text-text-secondary leading-relaxed">{src.summary[lang]}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-border font-mono text-[0.68rem] text-nure-blue flex items-center justify-between">
+                <span>{src.domainLabel}</span>
+                <span>↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- CONTACTS -->
+      <section id="contacts" class="py-10 border-t border-border scroll-mt-24">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Приймальна комісія' : 'Admissions Office'}
+            </div>
+            <h2 class="text-[1.25rem] font-bold tracking-tight mb-3">
+              {lang === 'uk' ? 'Контакти' : 'Contacts'}
+            </h2>
+            <div class="space-y-2 text-[0.9rem] text-text-secondary">
+              <p>{lang === 'uk' ? 'пр. Науки, 14, корпус Д, кімната 105' : 'Nauky Ave, 14, Building D, Room 105'}</p>
+              <p>{lang === 'uk' ? 'Харків, 61166, Україна' : 'Kharkiv, 61166, Ukraine'}</p>
+              <p class="font-mono"><a href="tel:+380577021013" class="text-nure-blue">+380 57 702 10 13</a></p>
+              <p class="font-mono"><a href="mailto:admission@nure.ua" class="text-nure-blue">admission@nure.ua</a></p>
+              <p class="text-text-muted text-[0.82rem]">{lang === 'uk' ? 'Пн–Пт: 9:00–17:00' : 'Mon–Fri: 9:00–17:00'}</p>
+            </div>
+          </div>
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Для іноземних студентів' : 'For International Applicants'}
+            </div>
+            <h2 class="text-[1.25rem] font-bold tracking-tight mb-3">International Office</h2>
+            <div class="space-y-2 text-[0.9rem] text-text-secondary">
+              <p>{lang === 'uk' ? 'пр. Науки, 14, корпус А, кімната 321' : 'Nauky Ave, 14, Building A, Room 321'}</p>
+              <p class="font-mono"><a href="mailto:international@nure.ua" class="text-nure-blue">international@nure.ua</a></p>
+              <p class="text-text-muted text-[0.82rem]">English-speaking staff available</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .filter-btn { color: var(--color-text-muted); background: var(--color-surface-raised); }
+  .filter-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .filter-btn.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+
+  .req-tab { cursor: pointer; }
+
+  .spec-card { transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease; }
+</style>
+
+<script>
+  const trackButtons = document.querySelectorAll('.track-btn');
+  const degreeButtons = document.querySelectorAll('.degree-btn');
+  const facultyButtons = document.querySelectorAll('.faculty-btn');
+  const cards = document.querySelectorAll('.spec-card') as NodeListOf<HTMLElement>;
+  const counter = document.getElementById('spec-count');
+  const emptyState = document.getElementById('spec-empty');
+  const resetBtn = document.getElementById('spec-reset-btn');
+  const countUnitLabel = counter?.getAttribute('data-unit-label') || 'програм';
+
+  let activeTrack = 'all';
+  let activeDegree = 'all';
+  let activeFaculty = 'all';
+
+  function applyFilters() {
+    let visible = 0;
+    cards.forEach(card => {
+      const track = card.dataset.track || '';
+      const degrees = card.dataset.degrees || '';
+      const faculty = card.dataset.faculty || '';
+
+      const trackMatch = activeTrack === 'all' || track === activeTrack;
+      const degreeMatch = activeDegree === 'all' || degrees.includes(activeDegree);
+      const facultyMatch = activeFaculty === 'all' || faculty === activeFaculty;
+      const match = trackMatch && degreeMatch && facultyMatch;
+
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    if (counter) counter.textContent = `${visible} ${countUnitLabel}`;
+    emptyState?.classList.toggle('hidden', visible > 0);
+  }
+
+  function setupFilterGroup(
+    buttons: NodeListOf<Element>,
+    attrName: string,
+    onSelect: (val: string) => void
+  ) {
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = (btn as HTMLElement).getAttribute(attrName) || 'all';
+        onSelect(val);
+        buttons.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    });
+  }
+
+  setupFilterGroup(trackButtons, 'data-track', val => { activeTrack = val; });
+  setupFilterGroup(degreeButtons, 'data-degree', val => { activeDegree = val; });
+  setupFilterGroup(facultyButtons, 'data-faculty', val => { activeFaculty = val; });
+
+  window.addEventListener('nure:filter-track', ((e: CustomEvent<{ track?: string }>) => {
+    const requested = e.detail?.track || 'all';
+    const matchingBtn = Array.from(trackButtons).find(b => (b as HTMLElement).dataset.track === requested);
+    if (matchingBtn) {
+      activeTrack = requested;
+      trackButtons.forEach(b => {
+        const active = b === matchingBtn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      applyFilters();
+    }
+    document.getElementById('specialties')?.scrollIntoView({ behavior: 'smooth' });
+  }) as EventListener);
+
+  resetBtn?.addEventListener('click', () => {
+    activeTrack = 'all';
+    activeDegree = 'all';
+    activeFaculty = 'all';
+    [trackButtons, degreeButtons, facultyButtons].forEach(group => {
+      group.forEach((b, idx) => {
+        const active = idx === 0;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    });
+    applyFilters();
+  });
+
+  const tabs = document.querySelectorAll('.req-tab');
+  const panels = document.querySelectorAll('.req-panel');
+
+  function activateReqTab(target: string | null) {
+    if (!target) return;
+    tabs.forEach(t => {
+      const isTarget = (t as HTMLElement).dataset.tab === target;
+      t.classList.toggle('border-nure-blue', isTarget);
+      t.classList.toggle('text-nure-blue', isTarget);
+      t.classList.toggle('font-semibold', isTarget);
+      t.classList.toggle('border-transparent', !isTarget);
+      t.classList.toggle('text-text-muted', !isTarget);
+      t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+    });
+    panels.forEach(p => {
+      p.classList.toggle('hidden', (p as HTMLElement).dataset.panel !== target);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activateReqTab((tab as HTMLElement).dataset.tab || null);
+    });
+  });
+
+  function syncReqTabFromHash() {
+    if (window.location.hash === '#foreign') {
+      activateReqTab('foreign');
+      document.getElementById('requirements')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+  syncReqTabFromHash();
+  window.addEventListener('hashchange', syncReqTabFromHash);
+</script>

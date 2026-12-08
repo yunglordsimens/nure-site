@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const pageTitle = lang === 'uk' ? '404 · Сторінку не знайдено · ХНУРЕ' : '404 · Page Not Found · NURE';
+---
+
+<BaseLayout lang={lang} title={pageTitle} noindex={true}>
+  <Header lang={lang} />
+
+  <main class="px-6 lg:px-8" id="main-content">
+    <div class="max-w-[1320px] mx-auto py-24 text-center">
+      <div class="font-mono text-[6rem] font-extrabold text-nure-blue/10 leading-none mb-4">404</div>
+      <h1 class="text-[1.75rem] font-extrabold tracking-tight mb-3">
+        {lang === 'uk' ? 'Сторінку не знайдено' : 'Page not found'}
+      </h1>
+      <p class="text-[0.95rem] text-text-secondary mb-8 max-w-[400px] mx-auto">
+        {lang === 'uk'
+          ? 'Ця сторінка не існує або була переміщена. Скористайтеся навігацією або пошуком.'
+          : 'This page does not exist or has moved. Use navigation or Cmd K global search.'}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href={getLocalePath('/', lang)} class="px-5 py-2.5 bg-nure-blue text-white text-[0.88rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-all">
+          {lang === 'uk' ? 'На головну' : 'Back to Home'}
+        </a>
+        <a href={getLocalePath('/ecosystem', lang)} class="px-5 py-2.5 border border-border text-[0.88rem] font-medium rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
+          {lang === 'uk' ? 'Сервіси ХНУРЕ' : 'NURE Services'}
+        </a>
+        <a href={getLocalePath('/contacts', lang)} class="px-5 py-2.5 border border-border text-[0.88rem] font-medium rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
+          {lang === 'uk' ? 'Контакти' : 'Contacts'}
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

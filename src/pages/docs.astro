@@ -6,139 +6,364 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 const lang = 'uk' as const;
 
-const sections = [
+const inventoryCards = [
+  { metric: '7', label: 'Підрозділів', note: '6 факультетів + ННІ ЛБІ' },
+  { metric: '26', label: 'Кафедр', note: 'Єдині профілі замість субдоменів' },
+  { metric: '14', label: 'Спеціальностей', note: 'Коди ISCED F/G/C/E + ex-коди' },
+  { metric: 'UA / EN', label: 'Двомовність', note: '1:1 перемикач та hreflang' },
+];
+
+const ecosystemLayers = [
   {
-    title: 'Як додати новину',
-    steps: [
-      'Увійдіть до WordPress адмін-панелі: nure.ua/wp-admin',
-      'Записи → Додати новий запис',
-      'Заповніть заголовок та текст новини',
-      'Додайте зображення (мін. 1200×630px для OG)',
-      'Оберіть категорію: Rankings / Science / Events / University',
-      'Натисніть «Опублікувати»: сайт оновиться автоматично через webhook',
+    layer: 'Layer 01',
+    name: 'Public Portal (Astro 5 SSG)',
+    role: 'Єдина точка входу nure.ua + /en/* без фрагментації підсайтів.',
+    targets: ['Головна UA/EN', '7 підрозділів і 26 кафедр', '14 спеціальностей ISCED', 'Підбір за 20 сек (#matcher)'],
+  },
+  {
+    layer: 'Layer 02',
+    name: 'Live Data & CMS Adapters',
+    role: 'Перемикання mock <-> live одним прапорцем PUBLIC_USE_MOCK без зміни UI.',
+    targets: ['WordPress REST API (новини)', 'POST /api/webhook (auto-rebuild)', 'CIST API (/schedule)', 'OpenStreetMap embed (/campus)'],
+  },
+  {
+    layer: 'Layer 03',
+    name: 'University & State Registries',
+    role: 'Прямі посилання на зовнішні робочі платформи та відкриті державні бази.',
+    targets: ['dl.nure.ua · cist.nure.ua', 'lib.nure.ua · openarchive.nure.ua', 'vstup.edbo.gov.ua · cabinet.edbo.gov.ua', 'registry.edbo.gov.ua/university/92/'],
+  },
+];
+
+const designTokens = [
+  { name: '--color-nure-blue', light: '#0037A6', dark: '#4B8BF5', note: 'Бренд-акцент, CTA, активні стани' },
+  { name: '--color-surface', light: '#F8F9FB', dark: '#0B1018', note: 'Фон сторінок і базова сітка' },
+  { name: '--color-surface-raised', light: '#FFFFFF', dark: '#121923', note: 'Картки, селектори, навігаційна панель' },
+  { name: '--color-surface-sunken', light: '#EFF2F6', dark: '#18212F', note: 'Службові панелі, таблиці, фільтри' },
+];
+
+const walkthroughItems = [
+  {
+    num: '01',
+    title: 'Головна + Full-Width Mega-Panel + Пошук Cmd K',
+    desc: 'Топовий hero без накладок, телеметрія кампусу, 3-колонкове мега-меню на всю ширину екрана і миттєвий групований пошук за кодами (186 -> G20), кафедрами (МСТ) та сервісами.',
+    links: [
+      { label: 'Головна UA', href: '/' },
+      { label: 'Головна EN', href: '/en/' },
     ],
   },
   {
-    title: 'Як оновити інформацію про спеціальність',
-    steps: [
-      'Дані спеціальностей зберігаються у файлі src/lib/specialties.ts',
-      'Для оновлення потрібен розробник або pull request у GitHub',
-      'Кожна спеціальність має: код, назву, опис, кар\'єри, навички, предмети, контакти',
-      'Після змін сайт автоматично перебудується',
+    num: '02',
+    title: 'Чесний підбір спеціальності + відкриті бази України',
+    desc: '3-кроковий тест (у стилі TU Delft): підказує напрями ХНУРЕ або чесно скеровує до класичних ЗВО, якщо інтерес нетехнічний. Поруч перевірені лінки на Вступ.ОСВІТА.UA, ЄДЕБО та DOU.',
+    links: [
+      { label: 'Підбір (#matcher)', href: '/applicants#matcher' },
+      { label: 'Порівняння (#compare)', href: '/applicants#compare' },
+      { label: 'EN Matcher', href: '/en/applicants#matcher' },
     ],
   },
   {
-    title: 'Як додати подію в календар',
-    steps: [
-      'Поточні події зберігаються у src/lib/events.ts',
-      'Для live-інтеграції: підключити WordPress Events Calendar або Google Calendar API',
-      'Формат події: назва, дата, тип, опис, локація',
-      'Типи: academic, admission, science, culture, sport',
+    num: '03',
+    title: 'Структура 2026: Факультет АКІТС -> Кафедра МСТ -> Спеціальність G20',
+    desc: 'Актуальна карта 7 підрозділів та 26 кафедр замість застарілих 20+ окремих сайтів, з подвійним маркуванням ISCED (G20 · раніше 186).',
+    links: [
+      { label: 'АКІТС', href: '/faculties/akits' },
+      { label: 'Кафедра МСТ', href: '/departments/mst' },
+      { label: 'G20 (ex-186)', href: '/applicants/specialties/G20' },
     ],
   },
   {
-    title: 'Вимоги до зображень',
-    steps: [
-      'Формати: WebP (пріоритет), JPEG, PNG',
-      'Hero-зображення: 1920×800px, WebP, < 200KB',
-      'Новини: 1200×630px (оптимально для OG-тегів)',
-      'Логотипи партнерів: SVG, 200×80px viewport',
-      'Фото факультетів: 800×600px, WebP',
-      'Усі зображення зберігаються у /public/images/',
+    num: '04',
+    title: 'Схематичний довідник «Сервіси ХНУРЕ»',
+    desc: 'Трирівнева клікабельна карта (Портал -> Платформи ХНУРЕ -> Держпортали ЄДЕБО), фільтр за доменом та повний каталог усіх 26 кафедр.',
+    links: [
+      { label: 'Сервіси (UA)', href: '/ecosystem' },
+      { label: 'Services (EN)', href: '/en/ecosystem' },
+      { label: 'Усі факультети', href: '/faculties' },
     ],
   },
   {
-    title: 'Технічна архітектура',
-    steps: [
-      'Framework: Astro 5 (Static Site Generator)',
-      'Стилі: Tailwind CSS 4 з CSS custom properties',
-      'Дані: TypeScript data layers + WordPress REST API',
-      'Розклад: CIST API (cist.nure.ua)',
-      'Деплой: Vercel (або Netlify) з auto-rebuild через webhook',
-      'Мови: Українська (основна) + English',
+    num: '05',
+    title: 'Студентські інструменти: розклад CIST, кампус, події',
+    desc: 'Перемикач груп і тижнів у розкладі (включно з АКІТС/ТЕМВм-25-1), інтерактивна карта 5 корпусів OpenStreetMap та фільтрований календар подій.',
+    links: [
+      { label: 'Розклад', href: '/schedule' },
+      { label: 'Кампус', href: '/campus' },
+      { label: 'Події', href: '/events' },
+    ],
+  },
+  {
+    num: '06',
+    title: 'Світові та національні рейтинги',
+    desc: 'Прямі верифіковані посилання на QS TopUniversities, Times Higher Education, Scopus ITSSI, Реєстр ЄДЕБО (код 92), Освіта.ua та DOU.',
+    links: [
+      { label: 'Рейтинги UA', href: '/about#rankings' },
+      { label: 'Rankings EN', href: '/en/about#rankings' },
+      { label: 'Наука / PhD', href: '/science' },
+    ],
+  },
+  {
+    num: '07',
+    title: 'Повна двомовність UA <-> EN (1:1 перемикач)',
+    desc: 'Кожна публічна сторінка має англійський відповідник /en/* з 1:1 перемиканням без втрати маршруту та симетричними hreflang тегами.',
+    links: [
+      { label: 'EN Specialty G20', href: '/en/applicants/specialties/G20' },
+      { label: 'EN Dept. MST', href: '/en/departments/mst' },
+      { label: 'EN Schedule', href: '/en/schedule' },
     ],
   },
 ];
+
+const contentOps = [
+  {
+    title: 'Додавання новин (Headless WordPress)',
+    steps: [
+      'Публікуйте запис у WordPress (nure.ua/wp-admin) з категорією Rankings / Science / Events / University та зображенням від 1200x630 px.',
+      'Webhook POST /api/webhook тригерить автоматичну перебудову статичних UA + EN сторінок.',
+      'Локальний макет новин зберігається у src/lib/articles.ts та віддається при PUBLIC_USE_MOCK=true.',
+    ],
+  },
+  {
+    title: 'Оновлення спеціальностей, кафедр і подій',
+    steps: [
+      '14 спеціальностей та відповідність 3-значним кодам редагуються у src/lib/specialties.ts.',
+      '7 підрозділів та 26 кафедр централізовані у src/lib/faculties.ts (одночасно живлять меню, сторінки й пошук Cmd K).',
+      'Події календаря та розклад зберігаються у src/lib/events.ts та src/lib/schedule.ts з двомовними полями.',
+    ],
+  },
+  {
+    title: 'Бюджет медіа та швидкість',
+    steps: [
+      'Пріоритет формату: WebP (< 200 KB для hero, SVG для логотипів партнерів).',
+      'Нульові зовнішні JS-фреймворки: нативна інтерактивність важить < 12 KB, FCP < 1s.',
+    ],
+  },
+];
+
+const redirectSamples = [
+  { oldPath: '/applicants/specialties/186', target: 'G20 · Видавництво та поліграфія', href: '/applicants/specialties/186' },
+  { oldPath: '/applicants/specialties/121', target: 'F2 · Інженерія програмного забезпечення', href: '/applicants/specialties/121' },
+  { oldPath: '/faculties/am', target: '/faculties/akits (АКІТС)', href: '/faculties/am' },
+  { oldPath: '/services', target: '/ecosystem (Сервіси ХНУРЕ)', href: '/services' },
+];
 ---
 
-<BaseLayout lang={lang} title="Документація · ХНУРЕ" description="Інструкція для контент-менеджерів сайту ХНУРЕ." noindex={true}>
+<BaseLayout
+  lang={lang}
+  title="Документація системи · ХНУРЕ"
+  description="Внутрішня системна документація порталу ХНУРЕ 2026: архітектура, дизайн-токени, операційний гід та інтерактивний чекліст перевірки."
+  noindex={true}
+>
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <Breadcrumb items={[{ label: 'Документація' }]} />
+      <Breadcrumb lang={lang} items={[{ label: 'Документація системи' }]} />
 
-      <div class="pb-8 border-b border-border">
-        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Для контент-менеджерів</div>
-        <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight mb-3">Документація</h1>
-        <p class="text-[0.95rem] text-text-secondary max-w-[520px]">Інструкції з управління контентом сайту. Для технічних питань звертайтеся до розробника.</p>
+      <!-- Header & Quick Anchor Bar -->
+      <div class="pb-8 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-[0.68rem] tracking-wider uppercase text-nure-blue bg-nure-blue-muted border border-nure-blue-border px-2.5 py-1 rounded-md mb-3">
+            INTERNAL SYSTEM DOCS · NOINDEX
+          </div>
+          <h1 class="text-[clamp(1.85rem,3.5vw,2.65rem)] font-extrabold leading-[1.1] tracking-tight mb-3">
+            Документація системи ХНУРЕ
+          </h1>
+          <p class="text-[0.95rem] text-text-secondary max-w-[660px] leading-relaxed">
+            Архітектурний паспорт єдиного порталу ХНУРЕ: мапа трьох шарів екосистеми, дизайн-токени, регламент оновлення контенту та швидкий маршрут перевірки ключових функцій.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 shrink-0">
+          <a href="#architecture" class="font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border bg-surface-raised hover:border-nure-blue hover:text-nure-blue transition-colors">01 Архітектура</a>
+          <a href="#design-system" class="font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border bg-surface-raised hover:border-nure-blue hover:text-nure-blue transition-colors">02 Токени</a>
+          <a href="#walkthrough" class="font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border bg-surface-raised hover:border-nure-blue hover:text-nure-blue transition-colors">03 Що перевірити</a>
+          <a href="#operations" class="font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border bg-surface-raised hover:border-nure-blue hover:text-nure-blue transition-colors">04 CMS / Env</a>
+          <a href="/audit" class="font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-nure-blue-border bg-nure-blue-muted text-nure-blue hover:underline">Журнал аудиту →</a>
+        </div>
       </div>
 
-      <div class="py-8 space-y-8">
-        {sections.map((section, si) => (
-          <div class="border border-border rounded-lg overflow-hidden">
-            <div class="bg-surface-sunken px-6 py-4 border-b border-border flex items-center gap-3">
-              <span class="font-mono text-[0.72rem] text-nure-blue font-bold">{String(si + 1).padStart(2, '0')}</span>
-              <h2 class="text-[1rem] font-bold">{section.title}</h2>
+      <!-- Inventory Summary -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 py-8 border-b border-border">
+        {inventoryCards.map(item => (
+          <div class="border border-border rounded-lg p-5 bg-surface-raised">
+            <div class="font-mono text-[1.6rem] font-extrabold text-nure-blue leading-none">{item.metric}</div>
+            <div class="text-[0.92rem] font-semibold mt-2">{item.label}</div>
+            <div class="text-[0.78rem] text-text-muted mt-1">{item.note}</div>
+          </div>
+        ))}
+      </section>
+
+      <!-- Section 01: Architecture -->
+      <section id="architecture" class="py-10 border-b border-border scroll-mt-24">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">01 · Архітектура</div>
+        <h2 class="text-[1.45rem] font-bold tracking-tight mb-2">Трирівнева архітектура порталу</h2>
+        <p class="text-[0.88rem] text-text-secondary max-w-[680px] mb-6">
+          Студентський портал відокремлено від службової документації: публічні маршрути містять лише навчальний і вступний контент, а технічні специфікації винесено сюди під тегом noindex.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          {ecosystemLayers.map(layer => (
+            <div class="border border-border rounded-lg p-5 bg-surface-raised flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-[0.66rem] text-nure-blue uppercase tracking-wider mb-1">{layer.layer}</div>
+                <h3 class="text-[1rem] font-bold mb-2">{layer.name}</h3>
+                <p class="text-[0.82rem] text-text-secondary leading-relaxed mb-4">{layer.role}</p>
+              </div>
+              <div class="space-y-1.5 pt-3 border-t border-border">
+                {layer.targets.map(target => (
+                  <div class="font-mono text-[0.72rem] text-text-muted">{target}</div>
+                ))}
+              </div>
             </div>
-            <div class="px-6 py-4">
-              <ol class="space-y-2.5">
-                {section.steps.map((step, i) => (
-                  <li class="flex gap-3 text-[0.88rem] text-text-secondary">
-                    <span class="font-mono text-[0.65rem] text-text-muted shrink-0 mt-1">{i + 1}.</span>
-                    <span>{step}</span>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section 02: Design System & Rules -->
+      <section id="design-system" class="py-10 border-b border-border scroll-mt-24">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">02 · Дизайн-система</div>
+        <h2 class="text-[1.45rem] font-bold tracking-tight mb-6">Токени, шрифти та дисципліна радіусів</h2>
+
+        <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            {designTokens.map(tok => (
+              <div class="border border-border rounded-lg p-4 bg-surface-raised">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-5 h-5 rounded-md border border-border shrink-0" style={`background:${tok.light}`}></span>
+                  <span class="w-5 h-5 rounded-md border border-border shrink-0" style={`background:${tok.dark}`}></span>
+                  <code class="font-mono text-[0.74rem] font-semibold text-text-primary">{tok.name}</code>
+                </div>
+                <div class="font-mono text-[0.68rem] text-nure-blue mb-1">Light {tok.light} · Dark {tok.dark}</div>
+                <div class="text-[0.78rem] text-text-muted">{tok.note}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="border border-border rounded-lg p-5 bg-surface-sunken space-y-3 text-[0.84rem] text-text-secondary">
+            <div><strong class="text-text-primary font-semibold">Типографіка:</strong> Inter Tight (заголовки й текст) + IBM Plex Mono (коди ISCED, телеметрія, фільтри).</div>
+            <div><strong class="text-text-primary font-semibold">2 радіуси:</strong> <code class="font-mono text-[0.76rem]">rounded-md</code> (6px) для контролів/кнопок/беджів, <code class="font-mono text-[0.76rem]">rounded-lg</code> (8px) для карток і модалей, <code class="font-mono text-[0.76rem]">rounded-full</code> лише для точок-індикаторів.</div>
+            <div><strong class="text-text-primary font-semibold">Копірайтинг:</strong> 0 довгих тире у всьому коді й текстах, лаконічні описи без рекламного шуму.</div>
+            <div><strong class="text-text-primary font-semibold">Теми й адаптив:</strong> синхронізація Light/Dark через CSS color-scheme; перевірені брейкпоінти 390 px та 1440 px.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 03: Clickable Walkthrough Checklist -->
+      <section id="walkthrough" class="py-10 border-b border-border scroll-mt-24">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">03 · Інтерактивний огляд</div>
+        <h2 class="text-[1.45rem] font-bold tracking-tight mb-2">Що прощёлкати в системі</h2>
+        <p class="text-[0.88rem] text-text-secondary max-w-[660px] mb-6">
+          Маршрут швидкої приймальної перевірки для ректорату, IT-відділу та дизайн-рев'ю: натискайте на будь-яку плашку нижче.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          {walkthroughItems.map(item => (
+            <div class="border border-border rounded-lg p-5 bg-surface-raised flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-[0.68rem] text-nure-blue font-semibold mb-1.5">Сценарій {item.num}</div>
+                <h3 class="text-[1rem] font-bold leading-snug mb-2">{item.title}</h3>
+                <p class="text-[0.83rem] text-text-secondary leading-relaxed mb-4">{item.desc}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-3 border-t border-border">
+                {item.links.map(l => (
+                  <a
+                    href={l.href}
+                    class="font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border bg-surface-sunken text-nure-blue hover:border-nure-blue transition-colors"
+                  >
+                    {l.label} →
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section 04: Content Operations & Mock/Live -->
+      <section id="operations" class="py-10 border-b border-border scroll-mt-24">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">04 · Керування контентом</div>
+        <h2 class="text-[1.45rem] font-bold tracking-tight mb-6">Операційний регламент і .env</h2>
+
+        <div class="grid lg:grid-cols-3 gap-4 mb-6">
+          {contentOps.map(op => (
+            <div class="border border-border rounded-lg p-5 bg-surface-raised">
+              <h3 class="text-[0.98rem] font-bold mb-3">{op.title}</h3>
+              <ol class="space-y-2.5 text-[0.83rem] text-text-secondary">
+                {op.steps.map((s, i) => (
+                  <li class="flex gap-2.5">
+                    <span class="font-mono text-[0.68rem] text-nure-blue mt-0.5 shrink-0">{i + 1}.</span>
+                    <span>{s}</span>
                   </li>
                 ))}
               </ol>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      <section class="py-8 border-t border-border">
-        <h2 class="text-[1.1rem] font-bold mb-4">Середовища</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-[0.85rem]">
-            <thead>
-              <tr class="border-b border-border text-left">
-                <th class="py-2 pr-4 font-mono text-[0.7rem] text-text-muted">Середовище</th>
-                <th class="py-2 pr-4 font-mono text-[0.7rem] text-text-muted">URL</th>
-                <th class="py-2 font-mono text-[0.7rem] text-text-muted">Опис</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border">
-              <tr>
-                <td class="py-2.5 pr-4 font-semibold">Production</td>
-                <td class="py-2.5 pr-4 font-mono text-nure-blue">nure.ua</td>
-                <td class="py-2.5 text-text-secondary">Основний сайт</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-4 font-semibold">Preview</td>
-                <td class="py-2.5 pr-4 font-mono text-nure-blue">preview.nure.ua</td>
-                <td class="py-2.5 text-text-secondary">Попередній перегляд (Vercel preview)</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-4 font-semibold">WordPress</td>
-                <td class="py-2.5 pr-4 font-mono text-nure-blue">nure.ua/wp-admin</td>
-                <td class="py-2.5 text-text-secondary">CMS для новин та контенту</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-4 font-semibold">Webhook</td>
-                <td class="py-2.5 pr-4 font-mono text-nure-blue">nure.ua/api/webhook</td>
-                <td class="py-2.5 text-text-secondary">Auto-rebuild endpoint (GET = status)</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="bg-surface-sunken border border-border rounded-lg p-5 font-mono text-[0.78rem] overflow-x-auto">
+          <div class="text-text-muted mb-2"># Перемикання mock / live API у .env</div>
+          <div><span class="text-nure-blue">PUBLIC_USE_MOCK</span>=true <span class="text-text-muted"># локальний типізований датасет 2026</span></div>
+          <div><span class="text-nure-blue">PUBLIC_USE_MOCK</span>=false <span class="text-text-muted"># live WordPress REST API + CIST API</span></div>
+          <div class="mt-2"><span class="text-nure-blue">WP_API_URL</span>=https://nure.ua/wp-json/wp/v2</div>
+          <div><span class="text-nure-blue">CIST_API_URL</span>=https://cist.nure.ua/ias/app/tt</div>
+          <div><span class="text-nure-blue">VERCEL_DEPLOY_HOOK</span>=&lt;secret-hook-url&gt;</div>
         </div>
       </section>
 
-      <section class="py-8 border-t border-border">
-        <h2 class="text-[1.1rem] font-bold mb-4">Переключення mock / live</h2>
-        <div class="bg-surface-sunken rounded-lg p-5 font-mono text-[0.78rem]">
-          <div class="text-text-muted mb-1"># .env</div>
-          <div><span class="text-nure-blue">PUBLIC_USE_MOCK</span>=<span class="text-green-600 dark:text-green-400">true</span>  <span class="text-text-muted"># mock-дані (за замовчуванням)</span></div>
-          <div><span class="text-nure-blue">PUBLIC_USE_MOCK</span>=<span class="text-orange-600 dark:text-orange-400">false</span> <span class="text-text-muted"># live WordPress API</span></div>
+      <!-- Section 05: Environments & Redirect Verification -->
+      <section id="environments" class="py-10 scroll-mt-24">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">05 · Середовища та сумісність</div>
+        <h2 class="text-[1.45rem] font-bold tracking-tight mb-6">Середовища та перевірка редиректів</h2>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="border border-border rounded-lg overflow-hidden">
+            <table class="w-full text-[0.84rem]">
+              <thead>
+                <tr class="bg-surface-sunken border-b border-border text-left">
+                  <th class="py-2.5 px-4 font-mono text-[0.68rem] text-text-muted uppercase">Контур</th>
+                  <th class="py-2.5 px-4 font-mono text-[0.68rem] text-text-muted uppercase">Точка входу</th>
+                  <th class="py-2.5 px-4 font-mono text-[0.68rem] text-text-muted uppercase">Роль</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Production</td>
+                  <td class="py-2.5 px-4 font-mono text-nure-blue">nure.ua + /en/</td>
+                  <td class="py-2.5 px-4 text-text-secondary">Публічний двомовний портал</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">WordPress CMS</td>
+                  <td class="py-2.5 px-4 font-mono text-nure-blue">nure.ua/wp-admin</td>
+                  <td class="py-2.5 px-4 text-text-secondary">Публікація новин</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">Webhook</td>
+                  <td class="py-2.5 px-4 font-mono text-nure-blue">/api/webhook</td>
+                  <td class="py-2.5 px-4 text-text-secondary">Auto-rebuild (GET = health)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">CIST Schedule</td>
+                  <td class="py-2.5 px-4 font-mono text-nure-blue">cist.nure.ua</td>
+                  <td class="py-2.5 px-4 text-text-secondary">Живий розклад груп</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="border border-border rounded-lg p-5 bg-surface-raised">
+            <div class="font-mono text-[0.68rem] text-text-muted uppercase tracking-wider mb-3">
+              Приклади збережених редиректів (26 URL)
+            </div>
+            <div class="space-y-2">
+              {redirectSamples.map(r => (
+                <a href={r.href} class="flex items-center justify-between gap-3 py-2 px-3 rounded-md border border-border hover:border-nure-blue transition-colors">
+                  <code class="font-mono text-[0.74rem] text-text-primary">{r.oldPath}</code>
+                  <span class="font-mono text-[0.72rem] text-nure-blue">{r.target} →</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

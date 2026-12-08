@@ -16,10 +16,11 @@ const {
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://nure-site.vercel.app';
 const rawPath = Astro.url.pathname;
-const cleanUkPath = rawPath === '/en' || rawPath === '/en/' ? '/' : rawPath.replace(/^\/en(?=\/)/, '') || '/';
+const cleanUkPath = rawPath === '/en' || rawPath === '/en/' ? '/' : rawPath.replace(/^\/en(?=\/|$)/, '') || '/';
+const cleanEnPath = cleanUkPath === '/' ? '/en/' : `/en${cleanUkPath}`;
 const canonicalUrl = `${siteBase}${rawPath}`;
 const ogImageUrl = `${siteBase}/images/hero.webp`;
-const hasEnCounterpart = cleanUkPath === '/';
+const hasEnCounterpart = !noindex && !cleanUkPath.endsWith('/404');
 ---
 
 <!DOCTYPE html>
@@ -64,8 +65,13 @@ const hasEnCounterpart = cleanUkPath === '/';
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
 
   <link rel="canonical" href={canonicalUrl} />
-  <link rel="alternate" hreflang="uk" href={`${siteBase}${cleanUkPath}`} />
-  {hasEnCounterpart && <link rel="alternate" hreflang="en" href={`${siteBase}/en/`} />}
+  {!noindex && (
+    <>
+      <link rel="alternate" hreflang="uk" href={`${siteBase}${cleanUkPath}`} />
+      {hasEnCounterpart && <link rel="alternate" hreflang="en" href={`${siteBase}${cleanEnPath}`} />}
+      <link rel="alternate" hreflang="x-default" href={`${siteBase}${cleanUkPath}`} />
+    </>
+  )}
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -73,7 +79,13 @@ const hasEnCounterpart = cleanUkPath === '/';
     "name": lang === 'uk' ? "Харківський національний університет радіоелектроніки" : "Kharkiv National University of Radio Electronics",
     "alternateName": lang === 'uk' ? "ХНУРЕ" : "NURE",
     "url": siteBase,
-    "address": { "@type": "PostalAddress", "streetAddress": "пр. Науки, 14", "addressLocality": "Харків", "postalCode": "61166", "addressCountry": "UA" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": lang === 'uk' ? "пр. Науки, 14" : "Nauky Ave, 14",
+      "addressLocality": lang === 'uk' ? "Харків" : "Kharkiv",
+      "postalCode": "61166",
+      "addressCountry": "UA"
+    },
     "telephone": "+380577021013",
     "email": "info@nure.ua"
   })} />

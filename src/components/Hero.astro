@@ -30,7 +30,7 @@ const { lang = 'uk' } = Astro.props;
         <a href={getLocalePath('/applicants', lang)} class="inline-flex items-center justify-center gap-2 px-7 py-3 bg-nure-blue text-white text-[0.9rem] font-semibold rounded-md hover:bg-nure-blue-hover hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,55,166,0.2)] transition-all">
           {lang === 'uk' ? 'Спеціальності' : 'Programs'} →
         </a>
-        <a href="/campus" class="inline-flex items-center justify-center gap-2 px-7 py-3 border border-border-strong text-text-primary text-[0.9rem] font-medium rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
+        <a href={getLocalePath('/campus', lang)} class="inline-flex items-center justify-center gap-2 px-7 py-3 border border-border-strong text-text-primary text-[0.9rem] font-medium rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
           {lang === 'uk' ? 'Віртуальний тур' : 'Virtual Tour'}
         </a>
       </div>

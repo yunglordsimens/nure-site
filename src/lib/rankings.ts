@@ -1,7 +1,7 @@
 export interface RankingSource {
   id: string;
   group: 'ukraine' | 'global';
-  badge: string;
+  badge: { uk: string; en: string };
   title: { uk: string; en: string };
   summary: { uk: string; en: string };
   metric: { uk: string; en: string };
@@ -13,7 +13,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'vstup-osvita',
     group: 'ukraine',
-    badge: 'UA Вступ',
+    badge: { uk: 'UA Вступ', en: 'UA Admissions' },
     title: { uk: 'Вступ.ОСВІТА.UA', en: 'Vstup.OSVITA.UA' },
     summary: {
       uk: 'Прохідні бали НМТ, вартість контракту, статистика заяв і порівняння програм по Україні.',
@@ -26,7 +26,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'registry-edbo',
     group: 'ukraine',
-    badge: 'МОН / ЄДЕБО',
+    badge: { uk: 'МОН / ЄДЕБО', en: 'MES / EDBO' },
     title: { uk: 'Реєстр ЄДЕБО', en: 'EDBO State Registry' },
     summary: {
       uk: 'Офіційний державний реєстр ліцензій, акредитованих спеціальностей та електронних договорів МОН.',
@@ -39,7 +39,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'osvita-rating',
     group: 'ukraine',
-    badge: 'UA Рейтинг',
+    badge: { uk: 'UA Рейтинг', en: 'UA Ranking' },
     title: { uk: 'Консолідований рейтинг Освіта.ua', en: 'Osvita.ua Consolidated Ranking' },
     summary: {
       uk: 'Порівняння всіх українських університетів за даними «Топ-200 Україна», Scopus і балу НМТ.',
@@ -52,7 +52,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'dou-rating',
     group: 'ukraine',
-    badge: 'IT-ринок',
+    badge: { uk: 'IT-ринок', en: 'IT Market' },
     title: { uk: 'Рейтинг ІТ-вишів DOU.ua', en: 'DOU.ua IT University Ranking' },
     summary: {
       uk: 'Незалежні опитування студентів і випускників в ІТ-індустрії: зарплати, англійська, відгуки.',
@@ -65,7 +65,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'qs-europe',
     group: 'global',
-    badge: 'QS',
+    badge: { uk: 'QS', en: 'QS' },
     title: { uk: 'QS World University Rankings', en: 'QS World University Rankings' },
     summary: {
       uk: 'Офіційний профіль ХНУРЕ у глобальному та європейському рейтингу Quacquarelli Symonds.',
@@ -78,7 +78,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'the-rankings',
     group: 'global',
-    badge: 'THE',
+    badge: { uk: 'THE', en: 'THE' },
     title: { uk: 'Times Higher Education (THE)', en: 'Times Higher Education (THE)' },
     summary: {
       uk: 'Позиції у предметних рейтингах Computer Science, Engineering та Natural Sciences.',
@@ -91,7 +91,7 @@ export const rankingSources: RankingSource[] = [
   {
     id: 'scopus-itssi',
     group: 'global',
-    badge: 'Scopus',
+    badge: { uk: 'Scopus', en: 'Scopus' },
     title: { uk: 'Scopus · Журнал ITSSI', en: 'Scopus · ITSSI Journal' },
     summary: {
       uk: 'Рецензований науковий журнал університету у міжнародній базі Scopus та категорії А.',

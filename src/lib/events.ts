@@ -5,7 +5,7 @@ export interface CalendarEvent {
   endDate?: string;
   type: 'academic' | 'admission' | 'science' | 'culture' | 'sport';
   description?: { uk: string; en: string };
-  location?: string;
+  location?: { uk: string; en: string };
   url?: string;
 }
 
@@ -36,12 +36,12 @@ export const mockEvents: CalendarEvent[] = [
   },
   {
     id: 2,
-    title: { uk: 'Захист кваліфікаційних робіт магістрів', en: 'Master\'s Thesis Defenses' },
+    title: { uk: 'Захист кваліфікаційних робіт магістрів', en: "Master's Thesis Defenses" },
     date: '2026-12-21',
     endDate: '2026-12-24',
     type: 'academic',
     description: { uk: 'Засідання екзаменаційних комісій факультетів ХНУРЕ.', en: 'Examination board sessions across NURE faculties.' },
-    location: 'Корпус А та онлайн',
+    location: { uk: 'Корпус А та онлайн', en: 'Building A & Online' },
   },
   {
     id: 3,
@@ -56,7 +56,7 @@ export const mockEvents: CalendarEvent[] = [
     date: '2027-03-14',
     type: 'admission',
     description: { uk: 'Зустріч абітурієнтів та батьків з деканами факультетів, консультації щодо НМТ і спеціальностей.', en: 'Meet faculty deans and admission advisors for prospective students and parents.' },
-    location: 'Актова зала, корпус А',
+    location: { uk: 'Актова зала, корпус А', en: 'Assembly Hall, Building A' },
   },
   {
     id: 5,
@@ -65,7 +65,7 @@ export const mockEvents: CalendarEvent[] = [
     endDate: '2027-03-28',
     type: 'science',
     description: { uk: '48-годинний хакатон з AI/ML за участі партнерів EPAM і Sigma Software.', en: '48-hour AI/ML hackathon with EPAM and Sigma Software mentors.' },
-    location: 'Корпус Д, коворкінг',
+    location: { uk: 'Корпус Д, коворкінг', en: 'Building D, Coworking' },
   },
   {
     id: 6,
@@ -73,14 +73,14 @@ export const mockEvents: CalendarEvent[] = [
     date: '2027-04-16',
     endDate: '2027-04-18',
     type: 'science',
-    location: 'Корпус А, конференц-зала',
+    location: { uk: 'Корпус А, конференц-зала', en: 'Building A, Conference Hall' },
   },
   {
     id: 7,
     title: { uk: 'Весняний спортивний фестиваль', en: 'Spring Sports Festival' },
     date: '2027-05-15',
     type: 'sport',
-    location: 'Стадіон ХНУРЕ',
+    location: { uk: 'Стадіон ХНУРЕ', en: 'NURE Stadium' },
   },
   {
     id: 8,
@@ -94,14 +94,14 @@ export const mockEvents: CalendarEvent[] = [
     title: { uk: 'Концерт до Дня студента', en: 'Student Day Concert' },
     date: '2026-11-17',
     type: 'culture',
-    location: 'Актова зала',
+    location: { uk: 'Актова зала', en: 'Assembly Hall' },
   },
   {
     id: 10,
     title: { uk: 'Посвята першокурсників ХНУРЕ', en: 'NURE Freshmen Initiation' },
     date: '2026-09-01',
     type: 'culture',
-    location: 'Головний корпус',
+    location: { uk: 'Головний корпус', en: 'Main Building' },
   },
 ];
 

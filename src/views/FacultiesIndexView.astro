@@ -1,0 +1,109 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { faculties } from '../lib/faculties';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+const facultyList = Object.entries(faculties);
+
+const pageTitle = lang === 'uk' ? 'Факультети та інститут · ХНУРЕ' : 'Faculties & Institute · NURE';
+const pageDesc = lang === 'uk'
+  ? '6 факультетів та 1 навчально-науковий інститут ХНУРЕ у 2026 році: АКІТС, КІІТ, КН, ІТМ, КБ, ІРТМ та ННІ ЛБІ.'
+  : '6 faculties and 1 Educational & Research Institute at NURE in 2026 across 26 unified departments.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Факультети та ННІ' : 'Faculties & Institute' }]} />
+
+      <div class="pb-10 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <div class="font-mono text-[0.72rem] text-nure-blue tracking-wide mb-2">
+            {lang === 'uk' ? 'Академічна структура 2026' : 'Academic Structure 2026'}
+          </div>
+          <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">
+            {lang === 'uk' ? 'Факультети та інститут' : 'Faculties & Institute'}
+          </h1>
+          <p class="text-[1rem] text-text-secondary leading-relaxed max-w-[620px]">
+            {lang === 'uk'
+              ? '6 факультетів, Навчально-науковий інститут ЛБІ та 26 кафедр із прямим доступом до програм і контактів.'
+              : '6 faculties, the LBI Educational & Research Institute, and 26 departments with direct links to degree tracks and contacts.'}
+          </p>
+        </div>
+
+        <a href={getLocalePath('/ecosystem', lang)} class="inline-flex items-center gap-2 px-4 py-2.5 border border-border rounded-md text-[0.84rem] font-medium hover:border-nure-blue hover:text-nure-blue transition-colors shrink-0">
+          {lang === 'uk' ? 'Сервіси ХНУРЕ →' : 'NURE Services →'}
+        </a>
+      </div>
+
+      <div class="py-10 space-y-4">
+        {facultyList.map(([key, f]) => (
+          <div class="border border-border rounded-lg p-6 bg-surface-raised hover:border-nure-blue/60 transition-colors">
+            <div class="grid md:grid-cols-[120px_1fr_220px] gap-4 md:gap-6 items-start">
+              <div>
+                <span class="inline-block font-mono text-[0.6rem] uppercase tracking-wider px-2 py-0.5 rounded-md bg-nure-blue-muted text-nure-blue border border-nure-blue-border mb-1.5">
+                  {f.unitType === 'institute'
+                    ? (lang === 'uk' ? 'Інститут' : 'Institute')
+                    : (lang === 'uk' ? 'Факультет' : 'Faculty')}
+                </span>
+                <div class="font-mono text-[1.6rem] font-extrabold text-nure-blue leading-none">
+                  <a href={getLocalePath(`/faculties/${key}`, lang)} class="hover:underline">{f.code}</a>
+                </div>
+                {f.legacyNote && (
+                  <div class="font-mono text-[0.62rem] text-text-muted mt-1.5 leading-snug">{f.legacyNote[lang]}</div>
+                )}
+              </div>
+
+              <div>
+                <h2 class="text-[1.12rem] font-bold tracking-tight mb-1.5">
+                  <a href={getLocalePath(`/faculties/${key}`, lang)} class="hover:text-nure-blue transition-colors">{f.fullName[lang]}</a>
+                </h2>
+                <p class="text-[0.86rem] text-text-secondary leading-relaxed mb-4">{f.description[lang]}</p>
+
+                <div class="flex flex-wrap gap-1.5">
+                  {f.departments.map(dept => (
+                    <a
+                      href={getLocalePath(`/departments/${dept.slug}`, lang)}
+                      class="font-mono text-[0.68rem] px-2.5 py-1 rounded-md border border-border bg-surface-sunken text-text-secondary hover:border-nure-blue hover:text-nure-blue transition-colors"
+                    >
+                      {lang === 'uk' ? `Кафедра ${dept.code}` : `Dept. ${dept.code}`}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-[0.78rem] text-text-muted border-t md:border-t-0 md:border-l border-border pt-3 md:pt-0 md:pl-5">
+                <div class="text-text-primary font-medium">{f.leaderRole[lang]}: {f.dean}</div>
+                <div class="font-mono">
+                  {lang === 'uk'
+                    ? `${f.departments.length} кафедр · ${f.specialties.length} спец.`
+                    : `${f.departments.length} depts · ${f.specialties.length} specs`}
+                </div>
+                <div>
+                  {lang === 'uk'
+                    ? `Корпус ${f.building}, кім. ${f.room}`
+                    : `Bldg ${({ А: 'A', Б: 'B', В: 'V', Д: 'D', І: 'I' }[f.building] || f.building)}, rm. ${f.room}`}
+                </div>
+                <a href={getLocalePath(`/faculties/${key}`, lang)} class="inline-block pt-1 font-mono text-[0.72rem] text-nure-blue hover:underline">
+                  {lang === 'uk' ? 'Сторінка підрозділу →' : 'View unit →'}
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

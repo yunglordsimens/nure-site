@@ -1,0 +1,244 @@
+---
+import type { Lang } from '../lib/i18n';
+import { getLocalePath } from '../lib/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { faculties } from '../lib/faculties';
+
+interface Props { lang?: Lang; }
+const { lang = 'uk' } = Astro.props;
+
+const departments = lang === 'uk'
+  ? [
+      {
+        title: 'Приймальна комісія',
+        address: 'пр. Науки, 14, корпус Д, кімната 105',
+        phone: '+380 57 702 10 13',
+        email: 'admission@nure.ua',
+        hours: 'Пн–Пт: 9:00–17:00 (під час вступної кампанії: Пн–Сб)',
+      },
+      {
+        title: 'Ректорат',
+        address: 'пр. Науки, 14, корпус А, кімната 204',
+        phone: '+380 57 702 10 13',
+        email: 'rector@nure.ua',
+        hours: 'Пн–Пт: 9:00–17:30',
+      },
+      {
+        title: 'Міжнародний відділ',
+        address: 'пр. Науки, 14, корпус А, кімната 321',
+        phone: '+380 57 702 14 54',
+        email: 'international@nure.ua',
+        hours: 'Пн–Пт: 9:00–17:00 · English-speaking staff',
+      },
+      {
+        title: 'Навчальний відділ',
+        address: 'пр. Науки, 14, корпус А, кімната 118',
+        phone: '+380 57 702 10 78',
+        email: 'education@nure.ua',
+        hours: 'Пн–Пт: 9:00–17:00',
+      },
+      {
+        title: 'Прес-служба',
+        address: 'пр. Науки, 14, корпус А',
+        phone: '+380 57 702 10 13',
+        email: 'press@nure.ua',
+        hours: 'Пн–Пт: 9:00–17:00',
+      },
+      {
+        title: 'Бібліотека',
+        address: 'пр. Науки, 14, корпус Б',
+        phone: '+380 57 702 15 98',
+        email: 'library@nure.ua',
+        hours: 'Пн–Пт: 8:00–18:00, Сб: 9:00–14:00',
+      },
+    ]
+  : [
+      {
+        title: 'Admissions Office',
+        address: 'Nauky Ave, 14, Building D, Room 105',
+        phone: '+380 57 702 10 13',
+        email: 'admission@nure.ua',
+        hours: 'Mon–Fri: 9:00–17:00 (Mon–Sat during admission window)',
+      },
+      {
+        title: 'Rectorate',
+        address: 'Nauky Ave, 14, Building A, Room 204',
+        phone: '+380 57 702 10 13',
+        email: 'rector@nure.ua',
+        hours: 'Mon–Fri: 9:00–17:30',
+      },
+      {
+        title: 'International Office',
+        address: 'Nauky Ave, 14, Building A, Room 321',
+        phone: '+380 57 702 14 54',
+        email: 'international@nure.ua',
+        hours: 'Mon–Fri: 9:00–17:00 · English-speaking staff',
+      },
+      {
+        title: 'Academic Affairs Office',
+        address: 'Nauky Ave, 14, Building A, Room 118',
+        phone: '+380 57 702 10 78',
+        email: 'education@nure.ua',
+        hours: 'Mon–Fri: 9:00–17:00',
+      },
+      {
+        title: 'Press Service',
+        address: 'Nauky Ave, 14, Building A',
+        phone: '+380 57 702 10 13',
+        email: 'press@nure.ua',
+        hours: 'Mon–Fri: 9:00–17:00',
+      },
+      {
+        title: 'Scientific Library',
+        address: 'Nauky Ave, 14, Building B',
+        phone: '+380 57 702 15 98',
+        email: 'library@nure.ua',
+        hours: 'Mon–Fri: 8:00–18:00, Sat: 9:00–14:00',
+      },
+    ];
+
+const social = [
+  { name: 'Facebook', url: 'https://facebook.com/naborNURE' },
+  { name: 'Telegram', url: 'https://t.me/nure_official' },
+  { name: 'YouTube', url: 'https://youtube.com/@NURETV' },
+  { name: 'TikTok', url: 'https://tiktok.com/@nure_ua' },
+];
+
+const facultyList = Object.entries(faculties);
+const pageTitle = lang === 'uk' ? 'Контакти · ХНУРЕ' : 'Contacts · NURE';
+const pageDesc = lang === 'uk'
+  ? 'Контактна інформація ХНУРЕ: адреса, телефони, email, графік роботи підрозділів.'
+  : 'NURE contact directory: campus address, phone numbers, email addresses, deaneries, and office hours.';
+---
+
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc}>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb lang={lang} items={[{ label: lang === 'uk' ? 'Контакти' : 'Contacts' }]} />
+
+      <div class="pb-10 border-b border-border">
+        <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">
+          {lang === 'uk' ? 'Контакти' : 'Contacts'}
+        </h1>
+        <div class="grid md:grid-cols-[1fr_auto] gap-6">
+          <p class="text-[1rem] text-text-secondary leading-relaxed max-w-[480px]">
+            {lang === 'uk' ? 'Харківський національний університет радіоелектроніки' : 'Kharkiv National University of Radio Electronics'}<br />
+            {lang === 'uk' ? 'пр. Науки, 14, Харків, 61166, Україна' : 'Nauky Ave, 14, Kharkiv, 61166, Ukraine'}
+          </p>
+          <div class="flex flex-col gap-1">
+            <a href="tel:+380577021013" class="font-mono text-[1.1rem] text-nure-blue font-semibold">+380 57 702 10 13</a>
+            <a href="mailto:info@nure.ua" class="font-mono text-[0.85rem] text-nure-blue">info@nure.ua</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[1fr_380px] gap-10 lg:gap-16 py-12">
+
+        <div class="space-y-12">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Підрозділи' : 'Central Offices'}
+            </div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">
+              {lang === 'uk' ? 'Контакти відділів' : 'University Offices'}
+            </h2>
+            <div class="space-y-0">
+              {departments.map(d => (
+                <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4 border-b border-border">
+                  <h3 class="text-[0.9rem] font-semibold">{d.title}</h3>
+                  <div>
+                    <p class="text-[0.85rem] text-text-secondary mb-1">{d.address}</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1">
+                      <a href={`tel:${d.phone.replace(/\s/g, '')}`} class="font-mono text-[0.78rem] text-nure-blue">{d.phone}</a>
+                      <a href={`mailto:${d.email}`} class="font-mono text-[0.78rem] text-nure-blue">{d.email}</a>
+                    </div>
+                    <p class="text-[0.75rem] text-text-muted mt-0.5">{d.hours}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">
+              {lang === 'uk' ? 'Деканати' : 'Dean Offices'}
+            </div>
+            <h2 class="text-[1.25rem] font-bold tracking-tight mb-5">
+              {lang === 'uk' ? 'Факультети та ННІ ЛБІ' : 'Faculties & LBI Institute'}
+            </h2>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {facultyList.map(([key, f]) => (
+                <a href={getLocalePath(`/faculties/${key}`, lang)} class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors group">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-mono text-[0.72rem] font-semibold text-nure-blue">{f.code}</span>
+                    <span class="font-mono text-[0.68rem] text-text-muted group-hover:text-nure-blue">→</span>
+                  </div>
+                  <div class="text-[0.88rem] font-semibold mb-1">{f.fullName[lang]}</div>
+                  <div class="font-mono text-[0.74rem] text-text-muted">{f.email}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="rounded-lg overflow-hidden aspect-square bg-surface-sunken border border-border flex items-center justify-center">
+            <div class="text-center px-4">
+              <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-wider mb-2">
+                {lang === 'uk' ? 'Карта' : 'Campus Location'}
+              </div>
+              <div class="text-[0.82rem] text-text-secondary">
+                {lang === 'uk' ? 'пр. Науки, 14' : 'Nauky Ave, 14'}
+              </div>
+              <div class="text-[0.78rem] text-text-muted">
+                {lang === 'uk' ? 'Харків, Україна' : 'Kharkiv, Ukraine'}
+              </div>
+              <div class="mt-4 flex flex-col gap-2">
+                <a href={getLocalePath('/campus', lang)} class="inline-block font-mono text-[0.72rem] text-nure-blue hover:underline">
+                  {lang === 'uk' ? 'Інтерактивна карта кампусу →' : 'Interactive campus map →'}
+                </a>
+                <a href="https://maps.google.com/?q=NURE+Kharkiv" target="_blank" rel="noopener" class="inline-block font-mono text-[0.72rem] text-text-muted hover:text-nure-blue hover:underline">
+                  {lang === 'uk' ? 'Відкрити у Google Maps ↗' : 'Open in Google Maps ↗'}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-sunken rounded-lg p-5">
+            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">
+              {lang === 'uk' ? 'Соціальні мережі' : 'Social Channels'}
+            </div>
+            <div class="space-y-2">
+              {social.map(s => (
+                <a href={s.url} target="_blank" rel="noopener" class="flex items-center justify-between py-1.5 text-[0.85rem] hover:text-nure-blue transition-colors">
+                  <span>{s.name}</span>
+                  <span class="text-text-muted text-[0.72rem]">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-surface-sunken rounded-lg p-5">
+            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">
+              {lang === 'uk' ? 'Як дістатися' : 'Public Transit'}
+            </div>
+            <div class="space-y-2 text-[0.82rem] text-text-secondary">
+              <p><strong class="text-text-primary">{lang === 'uk' ? 'Метро:' : 'Metro:'}</strong> {lang === 'uk' ? 'ст. «Наукова» (600м)' : 'Naukova Station (600 m walk)'}</p>
+              <p><strong class="text-text-primary">{lang === 'uk' ? 'Тролейбус:' : 'Trolleybus:'}</strong> {lang === 'uk' ? '№2, 3 (зуп. «ХНУРЕ»)' : 'Routes 2, 3 (NURE stop)'}</p>
+              <p><strong class="text-text-primary">{lang === 'uk' ? 'Автобус:' : 'Bus:'}</strong> {lang === 'uk' ? '№115, 147' : 'Routes 115, 147'}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

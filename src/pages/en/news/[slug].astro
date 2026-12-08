@@ -1,0 +1,13 @@
+---
+import NewsDetailView from '../../../views/NewsDetailView.astro';
+import { getAllNewsSlugs, getNewsPost } from '../../../lib/api';
+
+export async function getStaticPaths() {
+  const slugs = await getAllNewsSlugs();
+  return slugs.map(slug => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug || !(await getNewsPost(slug, 'en'))) return Astro.redirect('/en/404');
+---
+<NewsDetailView lang="en" slug={slug} />
