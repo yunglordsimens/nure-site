@@ -5,12 +5,14 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { mockGroups, mockSchedulesByGroup, groupByDay, getTypeLabel, localizeLesson, getDayName, getLiveCistDirectory } from '../lib/schedule';
+import { getBuildSyncDate } from '../lib/nure-live';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
 
 const defaultGroupId = 10306631;
 const cistDir = await getLiveCistDirectory();
+const syncDate = getBuildSyncDate(lang);
 const topFaculties = cistDir.faculties.slice(0, 7);
 const cistCompactList = cistDir.isLive ? cistDir.groups.map(g => [g.id, g.name, g.faculty] as const) : [];
 const previewGroupMap = Object.fromEntries(mockGroups.map(g => [g.name.toLowerCase(), g.id]));
@@ -142,7 +144,9 @@ const pageDesc = lang === 'uk'
                 </span>
                 <span class="inline-flex items-center gap-1.5 font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full bg-success/15 text-success border border-success/25">
                   <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
-                  Live · CIST · {cistDir.groups.length.toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-US')} {lang === 'uk' ? 'груп' : 'groups'}
+                  {lang === 'uk'
+                    ? `CIST · ${cistDir.groups.length.toLocaleString('uk-UA')} груп · станом на ${syncDate}`
+                    : `CIST · ${cistDir.groups.length.toLocaleString('en-US')} groups · synced ${syncDate}`}
                 </span>
               </div>
               <h2 class="text-[1.25rem] font-bold tracking-tight">

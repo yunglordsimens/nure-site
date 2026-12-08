@@ -13,6 +13,22 @@ const CIST_GROUPS_URL =
 
 const VERIFIED_CA = [...tls.rootCertificates, sectigoR36Pem];
 
+export function getBuildSyncDate(lang: 'uk' | 'en' = 'uk'): string {
+  const now = new Date();
+  if (lang === 'en') {
+    return now.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  }
+  return now.toLocaleDateString('uk-UA', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
+}
+
 export interface LiveNewsResult {
   items: NewsItem[];
   isLive: boolean;

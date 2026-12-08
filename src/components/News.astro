@@ -2,11 +2,13 @@
 import type { Lang } from '../lib/i18n';
 import { t, getLocalePath } from '../lib/i18n';
 import { getNewsWithMeta, formatDate } from '../lib/api';
+import { getBuildSyncDate } from '../lib/nure-live';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
 
 const { items: news, isLive } = await getNewsWithMeta(lang);
+const syncDate = getBuildSyncDate(lang);
 const featured = news.find(n => n.featured) || news[0];
 const rest = featured ? news.filter(n => n.id !== featured.id).slice(0, 2) : news.slice(0, 2);
 
@@ -33,7 +35,7 @@ const tagLabels: Record<string, Record<string, string>> = {
           {isLive && (
             <span class="inline-flex items-center gap-1.5 font-mono text-[0.6rem] px-2 py-0.5 rounded-full bg-success/15 text-success">
               <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
-              Live · nure.ua
+              {lang === 'uk' ? `nure.ua · оновлено ${syncDate}` : `nure.ua · synced ${syncDate}`}
             </span>
           )}
         </div>

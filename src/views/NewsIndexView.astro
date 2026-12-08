@@ -6,9 +6,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { getNewsWithMeta, formatDate } from '../lib/api';
+import { getBuildSyncDate } from '../lib/nure-live';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
+const syncDate = getBuildSyncDate(lang);
 
 const tagLabels: Record<string, string> = lang === 'uk'
   ? { rankings: 'Рейтинги', science: 'Наука', events: 'Події', university: 'Університет' }
@@ -36,13 +38,20 @@ const pageDesc = lang === 'uk' ? 'Останні новини ХНУРЕ.' : 'La
           {isLive && (
             <span class="inline-flex items-center gap-1.5 font-mono text-[0.65rem] px-2.5 py-1 rounded-full bg-success/15 text-success border border-success/25">
               <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
-              Live · nure.ua WordPress
+              {lang === 'uk' ? `nure.ua WordPress · станом на ${syncDate}` : `nure.ua WordPress · synced ${syncDate}`}
             </span>
           )}
         </div>
         <p class="text-[1rem] text-text-secondary max-w-[480px]">
           {lang === 'uk' ? 'Рейтинги, наукові досягнення, події та життя університету.' : 'Rankings, research milestones, conferences, and university life.'}
         </p>
+        {isLive && (
+          <p class="text-[0.8rem] text-text-muted mt-2 max-w-[680px]">
+            {lang === 'uk'
+              ? `Стрічка підтягнута з офіційного WordPress API nure.ua станом на ${syncDate}. На продакшені університету оновлення запускається автоматично через webhook при публікації.`
+              : `Feed synced from the official nure.ua WordPress API as of ${syncDate}. On university production hosting, updates trigger automatically via publish webhook.`}
+          </p>
+        )}
       </div>
 
       <!-- Interactive Category Filters -->
