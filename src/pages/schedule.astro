@@ -2,10 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { mockGroups, mockLessons, groupByDay, getTypeLabel } from '../lib/schedule';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { mockGroups, mockSchedulesByGroup, groupByDay, getTypeLabel } from '../lib/schedule';
 
 const lang = 'uk' as const;
-const schedule = groupByDay(mockLessons, lang);
+const defaultGroupId = 10306631;
+const initialLessons = (mockSchedulesByGroup[defaultGroupId] || []).filter(l => l.week === 1);
+const schedule = groupByDay(initialLessons, lang);
 ---
 
 <BaseLayout lang={lang} title="Розклад занять — ХНУРЕ" description="Розклад занять ХНУРЕ. Оберіть групу для перегляду.">
@@ -14,29 +17,24 @@ const schedule = groupByDay(mockLessons, lang);
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <a href="/students" class="hover:text-nure-blue transition-colors">Студентам</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Розклад</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Студентам', href: '/students' }, { label: 'Розклад' }]} />
 
       <div class="pb-8 border-b border-border">
         <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight mb-3">Розклад занять</h1>
-        <p class="text-[0.95rem] text-text-secondary max-w-[480px]">Оберіть групу для перегляду розкладу. Дані оновлюються з системи CIST.</p>
+        <p class="text-[0.95rem] text-text-secondary max-w-[480px]">Оберіть групу та тиждень для перегляду пар. Дані синхронізуються з системою CIST.</p>
       </div>
 
       <div class="py-6 flex flex-wrap gap-3 items-center border-b border-border">
         <label for="group-select" class="font-mono text-[0.7rem] text-text-muted uppercase tracking-wide">Група:</label>
         <select id="group-select" class="bg-surface-raised border border-border rounded-lg px-4 py-2.5 text-[0.88rem] font-mono focus:border-nure-blue focus:outline-none transition-colors min-w-[180px]">
           {mockGroups.map(g => (
-            <option value={g.id} selected={g.name === 'ПЗПІ-23-1'}>{g.name} ({g.faculty})</option>
+            <option value={g.id} selected={g.id === defaultGroupId}>{g.name} ({g.faculty})</option>
           ))}
         </select>
-        <div class="flex gap-1.5 ml-auto">
-          <button class="week-btn active font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border transition-all" data-week="1">Тиждень 1</button>
-          <button class="week-btn font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border transition-all" data-week="2">Тиждень 2</button>
+        <span id="schedule-meta" class="font-mono text-[0.72rem] text-text-muted">{initialLessons.length} пар · Тиждень 1</span>
+        <div class="flex gap-1.5 ml-auto" role="group" aria-label="Тиждень">
+          <button type="button" class="week-btn active font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border transition-all" data-week="1" aria-pressed="true">Тиждень 1</button>
+          <button type="button" class="week-btn font-mono text-[0.7rem] px-3 py-1.5 rounded-md border border-border transition-all" data-week="2" aria-pressed="false">Тиждень 2</button>
         </div>
       </div>
 
@@ -50,15 +48,15 @@ const schedule = groupByDay(mockLessons, lang);
               {day.lessons.map(lesson => {
                 const t = getTypeLabel(lesson.type, lang);
                 return (
-                  <div class="grid grid-cols-[80px_1fr_auto] gap-4 px-5 py-3 items-center">
+                  <div class="grid grid-cols-[72px_1fr] sm:grid-cols-[80px_1fr_auto] gap-3 sm:gap-4 px-5 py-3 items-center">
                     <div class="font-mono text-[0.78rem] text-text-muted">
                       {lesson.startTime}<br/><span class="text-[0.65rem]">{lesson.endTime}</span>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                       <div class="text-[0.88rem] font-medium">{lesson.subject}</div>
                       <div class="text-[0.75rem] text-text-muted mt-0.5">{lesson.teacher}</div>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
                       <span class={`font-mono text-[0.6rem] px-2 py-0.5 rounded ${t.color}`}>{t.uk}</span>
                       <span class="font-mono text-[0.68rem] text-text-muted">{lesson.building}-{lesson.room}</span>
                     </div>
@@ -81,6 +79,8 @@ const schedule = groupByDay(mockLessons, lang);
   <Footer lang={lang} />
 </BaseLayout>
 
+<script type="application/json" id="schedule-data" set:html={JSON.stringify(mockSchedulesByGroup)}></script>
+
 <style>
   .week-btn { color: var(--color-text-muted); }
   .week-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
@@ -88,10 +88,112 @@ const schedule = groupByDay(mockLessons, lang);
 </style>
 
 <script>
-  document.querySelectorAll('.week-btn').forEach(btn => {
+  interface Lesson {
+    id: number;
+    subject: string;
+    type: 'lecture' | 'practice' | 'lab';
+    teacher: string;
+    room: string;
+    building: string;
+    startTime: string;
+    endTime: string;
+    day: number;
+    week: 1 | 2;
+  }
+
+  const dayNames: Record<number, string> = {
+    1: 'Понеділок', 2: 'Вівторок', 3: 'Середа', 4: 'Четвер', 5: "П'ятниця", 6: 'Субота',
+  };
+  const typeMeta: Record<string, { label: string; color: string }> = {
+    lecture: { label: 'Лекція', color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400' },
+    practice: { label: 'Практика', color: 'bg-green-500/10 text-green-600 dark:text-green-400' },
+    lab: { label: 'Лабораторна', color: 'bg-orange-500/10 text-orange-600 dark:text-orange-400' },
+  };
+
+  const rawData = document.getElementById('schedule-data')?.textContent || '{}';
+  const schedulesByGroup: Record<string, Lesson[]> = JSON.parse(rawData);
+
+  const select = document.getElementById('group-select') as HTMLSelectElement | null;
+  const grid = document.getElementById('schedule-grid');
+  const meta = document.getElementById('schedule-meta');
+  const weekButtons = document.querySelectorAll('.week-btn');
+
+  let activeWeek: 1 | 2 = 1;
+
+  function renderSchedule() {
+    if (!select || !grid) return;
+    const groupId = select.value;
+    const lessons = (schedulesByGroup[groupId] || []).filter(l => l.week === activeWeek);
+
+    if (meta) {
+      meta.textContent = `${lessons.length} пар · Тиждень ${activeWeek}`;
+    }
+
+    const byDay = new Map<number, Lesson[]>();
+    for (const l of lessons) {
+      if (!byDay.has(l.day)) byDay.set(l.day, []);
+      byDay.get(l.day)!.push(l);
+    }
+
+    const sortedDays = Array.from(byDay.entries()).sort(([a], [b]) => a - b);
+
+    if (sortedDays.length === 0) {
+      grid.innerHTML = `<div class="border border-border rounded-lg p-8 text-center text-[0.88rem] text-text-muted">На тиждень ${activeWeek} для цієї групи пар не заплановано.</div>`;
+      return;
+    }
+
+    grid.innerHTML = sortedDays.map(([dayNum, list]) => {
+      const items = [...list].sort((a, b) => a.startTime.localeCompare(b.startTime));
+      const rowsHtml = items.map(lesson => {
+        const tm = typeMeta[lesson.type] || typeMeta.lecture;
+        return `
+          <div class="grid grid-cols-[72px_1fr] sm:grid-cols-[80px_1fr_auto] gap-3 sm:gap-4 px-5 py-3 items-center">
+            <div class="font-mono text-[0.78rem] text-text-muted">
+              ${lesson.startTime}<br/><span class="text-[0.65rem]">${lesson.endTime}</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[0.88rem] font-medium">${lesson.subject}</div>
+              <div class="text-[0.75rem] text-text-muted mt-0.5">${lesson.teacher}</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
+              <span class="font-mono text-[0.6rem] px-2 py-0.5 rounded ${tm.color}">${tm.label}</span>
+              <span class="font-mono text-[0.68rem] text-text-muted">${lesson.building}-${lesson.room}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="border border-border rounded-lg overflow-hidden">
+          <div class="bg-surface-sunken px-5 py-3 border-b border-border">
+            <h2 class="text-[0.92rem] font-bold">${dayNames[dayNum] || ''}</h2>
+          </div>
+          <div class="divide-y divide-border">${rowsHtml}</div>
+        </div>`;
+    }).join('');
+  }
+
+  try {
+    const saved = localStorage.getItem('nure_schedule_group');
+    if (saved && select && schedulesByGroup[saved]) {
+      select.value = saved;
+      renderSchedule();
+    }
+  } catch {}
+
+  select?.addEventListener('change', () => {
+    try { localStorage.setItem('nure_schedule_group', select.value); } catch {}
+    renderSchedule();
+  });
+
+  weekButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      activeWeek = (Number((btn as HTMLElement).dataset.week) === 2 ? 2 : 1);
+      weekButtons.forEach(b => {
+        const isCurrent = b === btn;
+        b.classList.toggle('active', isCurrent);
+        b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+      renderSchedule();
     });
   });
 </script>

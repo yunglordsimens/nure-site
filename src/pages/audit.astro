@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const lang = 'uk' as const;
 
@@ -20,15 +23,14 @@ const completed = [
   { name: 'Темна тема', detail: 'Системна + ручна, збереження в localStorage' },
   { name: 'Наука', detail: 'Дослідження, публікації, лабораторії, журнал Scopus, PhD' },
   { name: 'Schema.org розмітка', detail: 'EducationalOrganization для SEO' },
-  { name: 'WordPress API клієнт', detail: 'Mock-дані, готовий до підключення' },
-  { name: 'Шаблон факультету', detail: '6 факультетів з кафедрами, деканом, контактами' },
+  { name: 'WordPress API клієнт', detail: 'Mock↔live одним .env прапорцем, кешування та fallback' },
+  { name: 'Факультети', detail: 'Шаблон 6 факультетів з кафедрами, деканом, контактами' },
   { name: 'Mega-menu навігація', detail: 'Dropdown з факультетами та швидким доступом' },
   { name: 'Глобальний пошук', detail: 'Client-side, Cmd+K / /, 20+ індексованих сторінок' },
   { name: 'Фільтрація спеціальностей', detail: 'AND-фільтр: ступінь × факультет, aria-pressed, fade-анімація' },
   { name: 'SEO', detail: 'sitemap.xml, robots.txt, hreflang, structured data' },
   { name: 'Accessibility', detail: 'Skip-nav, focus-visible, ARIA labels, semantic HTML' },
   { name: '404 сторінка', detail: 'Кастомна сторінка помилки' },
-  { name: 'WordPress API клієнт', detail: 'Mock↔live одним .env прапорцем' },
   { name: 'Webhook auto-rebuild', detail: 'POST /api/webhook з верифікацією' },
   { name: 'Web Vitals моніторинг', detail: 'LCP, FID, CLS, FCP, TTFB + performance budget' },
   { name: 'Карта кампусу', detail: '5 корпусів, транспорт, Google Maps link' },
@@ -166,10 +168,12 @@ const phases = [
 ];
 ---
 
-<BaseLayout lang={lang} title="Аудит та прогрес — Редизайн ХНУРЕ">
+<BaseLayout lang={lang} title="Аудит та прогрес — Редизайн ХНУРЕ" noindex={true}>
+  <Header lang={lang} />
   <div class="min-h-screen bg-surface dark:bg-surface-dark text-text-primary dark:text-text-inverse">
 
-    <div class="max-w-[960px] mx-auto px-6 py-12">
+    <div class="max-w-[960px] mx-auto px-6 pb-12">
+      <Breadcrumb items={[{ label: 'Аудит та прогрес' }]} />
 
       <div class="mb-12">
         <div class="font-mono text-[0.65rem] text-nure-blue tracking-[0.15em] uppercase mb-2">Редизайн nure.ua</div>
@@ -275,4 +279,5 @@ const phases = [
 
     </div>
   </div>
+  <Footer lang={lang} />
 </BaseLayout>

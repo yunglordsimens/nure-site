@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { programs } from '../../lib/api';
 
 const lang = 'uk' as const;
@@ -98,11 +99,7 @@ const dates = [
     <div class="max-w-[1320px] mx-auto">
 
       <!-- Breadcrumb -->
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Абітурієнтам</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Абітурієнтам' }]} />
 
       <!-- ═══ HERO with CTAs ═══ -->
       <div class="pb-10 border-b border-border">
@@ -144,7 +141,7 @@ const dates = [
 
           <!-- Точка на лінії (ідеально по центру рядка) -->
           <div class="absolute left-[80px] md:left-[100px] top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div class="w-3 h-3 rounded-full bg-nure-blue border-2 border-white shadow-sm"></div>
+            <div class="w-3 h-3 rounded-full bg-nure-blue border-2 border-surface shadow-sm"></div>
           </div>
 
           <!-- Контент (ідеально вирівняний по центру з точкою) -->
@@ -422,25 +419,34 @@ const dates = [
   const tabs = document.querySelectorAll('.req-tab');
   const panels = document.querySelectorAll('.req-panel');
 
+  function activateReqTab(target: string | null) {
+    if (!target) return;
+    tabs.forEach(t => {
+      const isTarget = (t as HTMLElement).dataset.tab === target;
+      t.classList.toggle('border-nure-blue', isTarget);
+      t.classList.toggle('text-nure-blue', isTarget);
+      t.classList.toggle('font-semibold', isTarget);
+      t.classList.toggle('border-transparent', !isTarget);
+      t.classList.toggle('text-text-muted', !isTarget);
+      t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+    });
+    panels.forEach(p => {
+      p.classList.toggle('hidden', (p as HTMLElement).dataset.panel !== target);
+    });
+  }
+
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      const target = (tab as HTMLElement).dataset.tab;
-      tabs.forEach(t => {
-        t.classList.remove('border-nure-blue', 'text-nure-blue', 'font-semibold');
-        t.classList.add('border-transparent', 'text-text-muted');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('border-nure-blue', 'text-nure-blue', 'font-semibold');
-      tab.classList.remove('border-transparent', 'text-text-muted');
-      tab.setAttribute('aria-selected', 'true');
-
-      panels.forEach(p => {
-        if ((p as HTMLElement).dataset.panel === target) {
-          p.classList.remove('hidden');
-        } else {
-          p.classList.add('hidden');
-        }
-      });
+      activateReqTab((tab as HTMLElement).dataset.tab || null);
     });
   });
+
+  function syncReqTabFromHash() {
+    if (window.location.hash === '#foreign') {
+      activateReqTab('foreign');
+      document.getElementById('requirements')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+  syncReqTabFromHash();
+  window.addEventListener('hashchange', syncReqTabFromHash);
 </script>

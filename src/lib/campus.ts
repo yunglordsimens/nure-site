@@ -35,7 +35,7 @@ export const buildings: Building[] = [
     floors: 6,
     description: {
       uk: 'Навчальний корпус. Деканати факультетів КН та КБ. Комп\'ютерні лабораторії, аудиторії.',
-      en: 'Educational building. Dean offices for CS and CS faculties. Computer labs, lecture halls.',
+      en: 'Educational building. Dean offices for CS and Cybersecurity faculties. Computer labs, lecture halls.',
     },
     facilities: ['Факультет КН', 'Факультет КБ', 'Комп\'ютерні лабораторії', 'Приймальна комісія'],
   },

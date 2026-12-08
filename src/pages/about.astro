@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import { faculties as facultyData } from '../lib/faculties';
 
 const lang = 'uk' as const;
@@ -24,11 +25,7 @@ const milestones = [
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Про університет</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Про університет' }]} />
 
       <div class="grid lg:grid-cols-[1fr_400px] gap-10 lg:gap-16 pb-12 border-b border-border">
         <div>
@@ -45,11 +42,10 @@ const milestones = [
         </div>
 
         <div class="rounded-xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative">
-          <div class="absolute inset-0 flex items-center justify-center">
-            <span class="text-white/[0.05] text-3xl font-extrabold tracking-wider">ХНУРЕ</span>
-          </div>
-          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
-            <span class="font-mono text-[0.6rem] text-white/50">Головний корпус · пр. Науки, 14</span>
+          <img src="/images/hero.webp" alt="Головний корпус ХНУРЕ" width="1280" height="720" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4">
+            <span class="font-mono text-[0.6rem] text-white/75">Головний корпус · пр. Науки, 14</span>
           </div>
         </div>
       </div>
@@ -113,7 +109,7 @@ const milestones = [
               Ми розвиваємо наукові дослідження, публікуємося у Scopus, беремо участь у міжнародних програмах Erasmus+ та підтримуємо стартап-культуру серед студентів.
             </p>
           </div>
-          <div>
+          <div id="partners">
             <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Партнерства</div>
             <h2 class="text-[1.5rem] font-bold tracking-tight mb-4">Наші партнери працевлаштовують наших випускників</h2>
             <div class="grid grid-cols-3 gap-3">
@@ -127,7 +123,7 @@ const milestones = [
         </div>
       </section>
 
-      <section class="py-10">
+      <section id="rankings" class="py-10">
         <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Акредитація</div>
         <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">Визнання та рейтинги</h2>
         <div class="grid sm:grid-cols-3 gap-4">

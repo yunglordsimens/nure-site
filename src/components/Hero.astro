@@ -29,27 +29,27 @@ const { lang = 'uk' } = Astro.props;
         <a href={getLocalePath('/applicants', lang)} class="inline-flex items-center justify-center gap-2 px-7 py-3 bg-nure-blue text-white text-[0.9rem] font-semibold rounded-md hover:bg-nure-blue-hover hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,55,166,0.2)] transition-all">
           {lang === 'uk' ? 'Спеціальності' : 'Programs'} →
         </a>
-        <a href="#" class="inline-flex items-center justify-center gap-2 px-7 py-3 border border-border-strong text-text-primary text-[0.9rem] font-medium rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
+        <a href="/campus" class="inline-flex items-center justify-center gap-2 px-7 py-3 border border-border-strong text-text-primary text-[0.9rem] font-medium rounded-md hover:border-nure-blue hover:text-nure-blue transition-all">
           {lang === 'uk' ? 'Віртуальний тур' : 'Virtual Tour'}
         </a>
       </div>
     </div>
     <div class="relative max-w-[500px] lg:max-w-none">
       <div class="rounded-xl overflow-hidden aspect-[4/3] relative bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30]">
-        <img src="/images/hero.webp" alt={lang === 'uk' ? 'Головний корпус ХНУРЕ' : 'NURE main building'} class="w-full h-full object-cover" loading="eager" onerror="this.style.display='none'" />
+        <img src="/images/hero.webp" alt={lang === 'uk' ? 'Головний корпус ХНУРЕ' : 'NURE main building'} width="1280" height="720" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-4 left-5 right-5 z-10">
-          <span class="font-mono text-[0.6rem] text-white/50 tracking-wide">
+        <div class="absolute bottom-4 left-5 right-5 z-10 text-right">
+          <span class="font-mono text-[0.6rem] text-white/75 tracking-wide">
             {lang === 'uk' ? 'пр. Науки, 14 · Харків · Україна' : 'Nauky Ave, 14 · Kharkiv · Ukraine'}
           </span>
         </div>
       </div>
-      <div class="absolute -bottom-3 -left-3 bg-surface border border-border rounded-md p-3 hidden sm:block">
+      <div class="absolute -bottom-3 -left-3 z-20 bg-surface border border-border rounded-md p-3 hidden sm:block shadow-sm">
         <div class="font-mono text-[0.5rem] text-text-muted uppercase tracking-widest">Рейтинг QS Europe</div>
         <div class="font-mono font-semibold text-base text-text-primary leading-none mt-1">2026</div>
         <div class="text-[0.68rem] text-text-muted mt-0.5">{lang === 'uk' ? 'серед найкращих в Європі' : 'among the best in Europe'}</div>
       </div>
-      <div class="absolute top-3 -right-3 bg-surface border border-border rounded-md p-3 hidden sm:block">
+      <div class="absolute top-3 -right-3 z-20 bg-surface border border-border rounded-md p-3 hidden sm:block shadow-sm">
         <div class="font-mono text-[0.5rem] text-text-muted uppercase tracking-widest">{lang === 'uk' ? 'Випускників у IT' : 'IT graduates'}</div>
         <div class="font-mono font-semibold text-base text-text-primary leading-none mt-1">90%+</div>
         <div class="text-[0.68rem] text-text-muted mt-0.5">{lang === 'uk' ? 'працевлаштування' : 'employment rate'}</div>

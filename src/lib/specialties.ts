@@ -307,6 +307,70 @@ export const specialties: Record<string, SpecialtyDetail> = {
     },
     contacts: { department: { uk: 'Кафедра БМІ', en: 'Department of BME' }, head: { uk: 'Аврунін О.Г.', en: 'Avrunin O.G.' }, email: 'bmi@nure.ua', phone: '+380 57 702 14 39' },
   },
+  '186': {
+    code: '186',
+    name: { uk: 'Видавництво та поліграфія', en: 'Publishing & Printing' },
+    faculty: { uk: "Факультет комп'ютерних наук", en: 'Faculty of Computer Science' },
+    facultyCode: 'КН',
+    degrees: ['bachelor', 'master'],
+    description: {
+      uk: 'Спеціальність поєднує графічний дизайн, додрукарську підготовку, верстку, типографіку та мультимедійні технології видавничої справи. Студенти опановують цифрові платформи публікації, управління кольором та виробництво поліграфічної й вебпродукції.',
+      en: 'The specialty combines graphic design, prepress, layout, typography, and multimedia publishing technologies. Students master modern digital publishing platforms, color management, and print and web production.',
+    },
+    duration: { bachelor: '3 роки 10 місяців', master: '1 рік 4 місяці' },
+    credits: { bachelor: 240, master: 90 },
+    languages: ['uk'],
+    careers: {
+      uk: ['Дизайнер видань', 'Prepress-інженер', 'Медіадизайнер', 'Технічний редактор', 'UX/UI-дизайнер', 'Менеджер поліграфічного виробництва'],
+      en: ['Publication Designer', 'Prepress Engineer', 'Media Designer', 'Technical Editor', 'UX/UI Designer', 'Print Production Manager'],
+    },
+    skills: {
+      uk: ['Типографіка та верстка', 'Додрукарська підготовка (Prepress)', 'Управління кольором (ICC)', 'Цифрові медіа та вебдизайн', 'Adobe Creative Cloud / Figma', 'Технології поліграфії'],
+      en: ['Typography & Layout', 'Prepress Preparation', 'Color Management (ICC)', 'Digital Media & Web Design', 'Adobe Creative Cloud / Figma', 'Printing Technologies'],
+    },
+    subjects: {
+      uk: ["Комп'ютерна верстка та дизайн", 'Шрифтознавство та типографіка', 'Кольорознавство', 'Технологія друкованих та електронних видань', 'Мультимедійні технології', 'Вебдизайн та інтерактивні медіа'],
+      en: ['Desktop Publishing & Design', 'Typography & Type Design', 'Color Science', 'Print & Digital Publishing Technology', 'Multimedia Technologies', 'Web Design & Interactive Media'],
+    },
+    contacts: {
+      department: { uk: 'Кафедра медіа-інженерії та ІТС', en: 'Department of Media Engineering & ITS' },
+      head: { uk: 'Проф. Ткаченко В.П.', en: 'Prof. Tkachenko V.P.' },
+      email: 'mits@nure.ua',
+      phone: '+380 57 702 13 64',
+    },
+  },
+  '141': {
+    code: '141',
+    name: { uk: 'Електроенергетика, електротехніка та електромеханіка', en: 'Electrical Power Engineering, Electrical Engineering & Electromechanics' },
+    faculty: { uk: "Факультет автоматики та комп'ютерних технологій", en: 'Faculty of Automation and Computer Technologies' },
+    facultyCode: 'АМ',
+    degrees: ['bachelor', 'master'],
+    description: {
+      uk: 'Спеціальність готує інженерів з проєктування, експлуатації та автоматизації енергетичних систем, електрообладнання та розумних мереж (Smart Grid). Акцент на енергоефективності, відновлюваній енергетиці та мікропроцесорному керуванні приводами.',
+      en: 'The specialty trains engineers in designing, operating, and automating power systems, electrical equipment, and Smart Grids, with a focus on energy efficiency and renewable energy.',
+    },
+    duration: { bachelor: '3 роки 10 місяців', master: '1 рік 4 місяці' },
+    credits: { bachelor: 240, master: 90 },
+    languages: ['uk'],
+    careers: {
+      uk: ['Інженер-енергетик', 'Проєктувальник електромереж', 'Інженер Smart Grid', 'Спеціаліст з енергоефективності', 'Інженер електроприводу'],
+      en: ['Power Systems Engineer', 'Electrical Grid Designer', 'Smart Grid Engineer', 'Energy Efficiency Specialist', 'Electric Drive Engineer'],
+    },
+    skills: {
+      uk: ['Електропостачання та мережі', 'Smart Grid та автоматика захисту', 'Силова електроніка', 'Електромеханічні системи', 'Відновлювані джерела енергії', 'CAD-проєктування схем'],
+      en: ['Power Supply & Grids', 'Smart Grid & Protection Automation', 'Power Electronics', 'Electromechanical Systems', 'Renewable Energy Sources', 'Electrical CAD Design'],
+    },
+    subjects: {
+      uk: ['Теоретичні основи електротехніки', 'Електричні машини та приводи', 'Системи електропостачання', 'Релейний захист та автоматика', 'Нетрадиційна та відновлювана енергетика', 'Енергетичний менеджмент'],
+      en: ['Electrical Engineering Fundamentals', 'Electrical Machines & Drives', 'Power Supply Systems', 'Relay Protection & Automation', 'Renewable Energy', 'Energy Management'],
+    },
+    contacts: {
+      department: { uk: 'Кафедра АЕІТ', en: 'Department of Automation & Electrical Engineering' },
+      head: { uk: 'Невлюдов І.Ш.', en: 'Nevliudov I.Sh.' },
+      email: 'aeit@nure.ua',
+      phone: '+380 57 702 13 28',
+    },
+  },
 };
 
 // Функції для роботи зі спеціальностями

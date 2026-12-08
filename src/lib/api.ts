@@ -33,7 +33,7 @@ export interface Program {
 export interface Partner {
   name: string;
   url: string;
-  logoUrl: string;
+  logoUrl?: string;
   tier: 'global' | 'regional' | 'international';
 }
 
@@ -180,7 +180,7 @@ export const programs: Program[] = [
   { code: '151', name: { uk: 'Автоматизація та комп\'ютерно-інтегровані технології', en: 'Automation & Computer-Integrated Technologies' }, degrees: ['bachelor', 'master'], faculty: 'АМ' },
   { code: '171', name: { uk: 'Електроніка', en: 'Electronics' }, degrees: ['bachelor', 'master', 'phd'], faculty: 'ЕБ' },
   { code: '163', name: { uk: 'Біомедична інженерія', en: 'Biomedical Engineering' }, degrees: ['bachelor', 'master'], faculty: 'ЕБ' },
-  { code: '186', name: { uk: 'Видавництво та поліграфія', en: 'Publishing & Printing' }, degrees: ['bachelor'], faculty: 'КН' },
+  { code: '186', name: { uk: 'Видавництво та поліграфія', en: 'Publishing & Printing' }, degrees: ['bachelor', 'master'], faculty: 'КН' },
   { code: '141', name: { uk: 'Електроенергетика', en: 'Electrical Power Engineering' }, degrees: ['bachelor', 'master'], faculty: 'АМ' },
 ];
 
@@ -196,9 +196,9 @@ export const partners: Partner[] = [
   { name: 'DataArt', url: 'https://dataart.team/', logoUrl: '/images/partners/dataart.svg', tier: 'regional' },
   { name: 'Andersen', url: 'https://www.andersenlab.com/', logoUrl: '/images/partners/andersen.svg', tier: 'regional' },
   { name: 'Promodo', url: 'https://promodo.ua/', logoUrl: '/images/partners/promodo.svg', tier: 'regional' },
-  { name: 'Erasmus+', url: 'https://ec.europa.eu/programmes/erasmus-plus/', logoUrl: '/images/partners/erasmus.svg', tier: 'international' },
-  { name: 'IT Ukraine Association', url: 'https://itukraine.org.ua/', logoUrl: '/images/partners/itukraine.svg', tier: 'international' },
-  { name: 'IT Cluster Kharkiv', url: 'https://it-kharkiv.com/', logoUrl: '/images/partners/itcluster.svg', tier: 'international' },
+  { name: 'Erasmus+', url: 'https://ec.europa.eu/programmes/erasmus-plus/', tier: 'international' },
+  { name: 'IT Ukraine Association', url: 'https://itukraine.org.ua/', tier: 'international' },
+  { name: 'IT Cluster Kharkiv', url: 'https://it-kharkiv.com/', tier: 'international' },
 ];
 
 // ─── Public API ───

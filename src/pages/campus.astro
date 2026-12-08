@@ -2,16 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const lang = 'uk' as const;
 
 const buildings = [
-  { code: 'А', name: 'Головний корпус', address: 'пр. Науки, 14', faculties: ['КІ', 'ІКМ', 'АМ', 'ЕБ'], floors: 5, features: ['Ректорат', 'Актова зала', 'Приймальна комісія'] },
-  { code: 'Б', name: 'Корпус Б', address: 'пр. Науки, 14-Б', faculties: [], floors: 4, features: ['Бібліотека', 'Читальний зал', 'Видавничий центр'] },
-  { code: 'В', name: 'Корпус В', address: 'пр. Науки, 14-В', faculties: [], floors: 3, features: ['Мовний центр', 'Кафедра фізвиховання', 'Спортзал'] },
-  { code: 'Д', name: 'Корпус Д', address: 'вул. Бакуліна, 14', faculties: ['КН', 'КБ'], floors: 6, features: ['Комп\'ютерні лабораторії', 'Коворкінг', 'Їдальня'] },
-  { code: 'І', name: 'Корпус І', address: 'вул. Маршала Бажанова, 17', faculties: [], floors: 4, features: ['Гуртожиток №1', 'Студентське кафе'] },
+  { code: 'А', name: 'Головний корпус', address: 'пр. Науки, 14', lat: 49.9994, lng: 36.2468, faculties: ['КІ', 'ІКМ', 'АМ', 'ЕБ'], floors: 5, features: ['Ректорат', 'Актова зала', 'Приймальна комісія'] },
+  { code: 'Б', name: 'Корпус Б', address: 'пр. Науки, 14-Б', lat: 49.9991, lng: 36.2458, faculties: [], floors: 4, features: ['Бібліотека', 'Читальний зал', 'Видавничий центр'] },
+  { code: 'В', name: 'Корпус В', address: 'пр. Науки, 14-В', lat: 49.9996, lng: 36.2455, faculties: [], floors: 3, features: ['Мовний центр', 'Кафедра фізвиховання', 'Спортзал'] },
+  { code: 'Д', name: 'Корпус Д', address: 'вул. Бакуліна, 14', lat: 49.9988, lng: 36.2475, faculties: ['КН', 'КБ'], floors: 6, features: ['Комп\'ютерні лабораторії', 'Коворкінг', 'Їдальня'] },
+  { code: 'І', name: 'Корпус І', address: 'вул. Маршала Бажанова, 17', lat: 49.9945, lng: 36.2432, faculties: [], floors: 4, features: ['Гуртожиток №1', 'Студентське кафе'] },
 ];
+
+const initial = buildings[0];
+const initialBbox = `${initial.lng - 0.004},${initial.lat - 0.0025},${initial.lng + 0.004},${initial.lat + 0.0025}`;
+const initialOsmUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${initialBbox}&layer=mapnik&marker=${initial.lat},${initial.lng}`;
+const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initial.lat},${initial.lng}`;
 ---
 
 <BaseLayout lang={lang} title="Кампус — ХНУРЕ" description="Корпуси, гуртожитки та інфраструктура кампусу ХНУРЕ у Харкові.">
@@ -20,32 +26,63 @@ const buildings = [
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <a href="/about" class="hover:text-nure-blue transition-colors">Університет</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Кампус</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Університет', href: '/about' }, { label: 'Кампус' }]} />
 
       <div class="pb-8 border-b border-border">
         <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight mb-3">Кампус</h1>
         <p class="text-[0.95rem] text-text-secondary max-w-[520px]">
-          Кампус ХНУРЕ розташований у науковому центрі Харкова — на проспекті Науки. 5 навчальних корпусів, бібліотека, спортивний комплекс та гуртожитки.
+          Кампус ХНУРЕ розташований у науковому центрі Харкова, на проспекті Науки. 5 навчальних корпусів, бібліотека, спортивний комплекс та гуртожитки.
         </p>
       </div>
 
       <div class="py-8">
-        <div class="bg-surface-sunken rounded-xl p-6 mb-8 border border-border">
-          <div class="aspect-[16/7] bg-surface rounded-lg flex items-center justify-center border border-border overflow-hidden relative">
-            <div class="text-center">
-              <div class="font-mono text-[0.65rem] text-text-muted uppercase tracking-wide mb-2">Інтерактивна карта</div>
-              <p class="text-[0.82rem] text-text-muted max-w-[300px]">Карта буде підключена після інтеграції з Google Maps API або OpenStreetMap</p>
-              <a href="https://maps.app.goo.gl/rKmrCx6w7i7Y6dQQ9" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-3 px-4 py-2 bg-nure-blue text-white text-[0.78rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-all">
-                Відкрити Google Maps ↗
-              </a>
+        <div class="bg-surface-sunken rounded-xl p-4 sm:p-6 mb-8 border border-border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Оберіть корпус на карті">
+              {buildings.map((b, idx) => (
+                <button
+                  type="button"
+                  class={`campus-pin-btn font-mono text-[0.72rem] px-3 py-1.5 rounded-md border border-border transition-all ${idx === 0 ? 'active' : ''}`}
+                  data-code={b.code}
+                  data-name={b.name}
+                  data-address={b.address}
+                  data-lat={b.lat}
+                  data-lng={b.lng}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  Корпус {b.code}
+                </button>
+              ))}
             </div>
+            <a id="campus-gmaps-link" href={initialGmapsUrl} target="_blank" rel="noopener" class="font-mono text-[0.72rem] text-nure-blue hover:underline">
+              Відкрити у Google Maps ↗
+            </a>
           </div>
+
+          <div class="aspect-[16/9] sm:aspect-[16/7] bg-surface rounded-lg border border-border overflow-hidden relative">
+            <iframe
+              id="campus-osm-frame"
+              title="Карта кампусу ХНУРЕ"
+              src={initialOsmUrl}
+              class="w-full h-full border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-[0.72rem] text-text-muted font-mono">
+            <span id="campus-map-caption">{initial.name} · {initial.address} ({initial.lat.toFixed(4)}, {initial.lng.toFixed(4)})</span>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="hover:text-nure-blue transition-colors">© OpenStreetMap contributors</a>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-10">
+          <figure class="border border-border rounded-lg overflow-hidden bg-surface-raised">
+            <img src="/images/campus/lab.webp" alt="Комп'ютерна лабораторія ХНУРЕ" class="w-full aspect-[16/10] object-cover" loading="lazy" />
+            <figcaption class="px-4 py-3 font-mono text-[0.72rem] text-text-muted">Навчальна комп'ютерна лабораторія, корпус Д</figcaption>
+          </figure>
+          <figure class="border border-border rounded-lg overflow-hidden bg-surface-raised">
+            <img src="/images/campus/students.webp" alt="Студенти ХНУРЕ під час занять" class="w-full aspect-[16/10] object-cover" loading="lazy" />
+            <figcaption class="px-4 py-3 font-mono text-[0.72rem] text-text-muted">Студентські проєкти та командна робота</figcaption>
+          </figure>
         </div>
 
         <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Інфраструктура</div>
@@ -98,3 +135,43 @@ const buildings = [
 
   <Footer lang={lang} />
 </BaseLayout>
+
+<style>
+  .campus-pin-btn { color: var(--color-text-muted); background: var(--color-surface-raised); }
+  .campus-pin-btn:hover { border-color: var(--color-nure-blue); color: var(--color-nure-blue); }
+  .campus-pin-btn.active { background: var(--color-nure-blue); color: white; border-color: var(--color-nure-blue); }
+</style>
+
+<script>
+  const pinBtns = document.querySelectorAll('.campus-pin-btn');
+  const frame = document.getElementById('campus-osm-frame') as HTMLIFrameElement | null;
+  const caption = document.getElementById('campus-map-caption');
+  const gmaps = document.getElementById('campus-gmaps-link') as HTMLAnchorElement | null;
+
+  pinBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = btn as HTMLElement;
+      const lat = Number(el.dataset.lat);
+      const lng = Number(el.dataset.lng);
+      const name = el.dataset.name || '';
+      const address = el.dataset.address || '';
+
+      pinBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (frame && !Number.isNaN(lat) && !Number.isNaN(lng)) {
+        const bbox = `${lng - 0.004},${lat - 0.0025},${lng + 0.004},${lat + 0.0025}`;
+        frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
+      }
+      if (caption) {
+        caption.textContent = `${name} · ${address} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+      }
+      if (gmaps) {
+        gmaps.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      }
+    });
+  });
+</script>

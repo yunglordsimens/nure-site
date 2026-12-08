@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const lang = 'uk' as const;
 
 const quickLinks = [
-  { title: 'Розклад занять', desc: 'Актуальний розклад для всіх груп', url: 'https://cist.nure.ua/', external: true },
+  { title: 'Розклад занять', desc: 'Актуальний розклад для всіх груп', url: '/schedule', external: false },
   { title: 'ЄДЕБО', desc: 'Електронний кабінет студента', url: 'https://cabinet.edbo.gov.ua/', external: true },
   { title: 'Moodle', desc: 'Система дистанційного навчання', url: 'https://dl.nure.ua/', external: true },
   { title: 'Бібліотека', desc: 'Каталог, електронні ресурси', url: '#library' },
@@ -28,11 +29,7 @@ const services = [
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Студентам</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Студентам' }]} />
 
       <div class="pb-10 border-b border-border">
         <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">Студентам</h1>

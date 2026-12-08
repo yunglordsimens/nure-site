@@ -5,13 +5,21 @@ import { t } from '../lib/i18n';
 import BackToTop from '../components/BackToTop.astro';
 import WebVitals from '../components/WebVitals.astro';
 
-interface Props { title?: string; description?: string; lang?: Lang; }
+interface Props { title?: string; description?: string; lang?: Lang; noindex?: boolean; }
 
 const {
   title = t('meta.title', Astro.props.lang),
   description = t('meta.description', Astro.props.lang),
   lang = 'uk',
+  noindex = false,
 } = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || 'https://nure-site.vercel.app';
+const rawPath = Astro.url.pathname;
+const cleanUkPath = rawPath === '/en' || rawPath === '/en/' ? '/' : rawPath.replace(/^\/en(?=\/)/, '') || '/';
+const canonicalUrl = `${siteBase}${rawPath}`;
+const ogImageUrl = `${siteBase}/images/hero.webp`;
+const hasEnCounterpart = cleanUkPath === '/';
 ---
 
 <!DOCTYPE html>
@@ -19,12 +27,32 @@ const {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script is:inline>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('color-scheme') || localStorage.getItem('theme');
+      } catch (e) {}
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (stored === 'dark' || stored === 'light') {
+        if (meta) meta.setAttribute('content', stored);
+        document.documentElement.classList.toggle('dark', stored === 'dark');
+      } else {
+        if (meta) meta.setAttribute('content', 'light dark');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', prefersDark);
+      }
+    })();
+  </script>
+
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={`https://nure.ua${Astro.url.pathname}`} />
-  <meta property="og:image" content="https://nure.ua/images/hero.webp" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
   <meta property="og:locale" content={lang === 'uk' ? 'uk_UA' : 'en_US'} />
   <meta name="twitter:card" content="summary_large_image" />
   <title>{title}</title>
@@ -35,21 +63,16 @@ const {
 
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
 
-  <link rel="alternate" hreflang="uk" href={`https://nure.ua${Astro.url.pathname.replace('/en/', '/')}`} />
-  <link rel="alternate" hreflang="en" href={`https://nure.ua/en${Astro.url.pathname.replace('/en/', '/')}`} />
-
-  <script is:inline>
-    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="uk" href={`${siteBase}${cleanUkPath}`} />
+  {hasEnCounterpart && <link rel="alternate" hreflang="en" href={`${siteBase}/en/`} />}
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "name": lang === 'uk' ? "Харківський національний університет радіоелектроніки" : "Kharkiv National University of Radio Electronics",
     "alternateName": lang === 'uk' ? "ХНУРЕ" : "NURE",
-    "url": "https://nure.ua",
+    "url": siteBase,
     "address": { "@type": "PostalAddress", "streetAddress": "пр. Науки, 14", "addressLocality": "Харків", "postalCode": "61166", "addressCountry": "UA" },
     "telephone": "+380577021013",
     "email": "info@nure.ua"
@@ -65,6 +88,24 @@ const {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('fade-visible'); });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    // Sync theme across tabs & OS preference changes
+    function applyResolvedTheme() {
+      let stored: string | null = null;
+      try { stored = localStorage.getItem('color-scheme') || localStorage.getItem('theme'); } catch {}
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (stored === 'dark' || stored === 'light') {
+        meta?.setAttribute('content', stored);
+        document.documentElement.classList.toggle('dark', stored === 'dark');
+      } else {
+        meta?.setAttribute('content', 'light dark');
+        document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'color-scheme' || e.key === 'theme') applyResolvedTheme();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyResolvedTheme);
   </script>
 </body>
 </html>

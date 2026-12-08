@@ -34,7 +34,7 @@ export const faculties: Record<string, Faculty> = {
       uk: 'Факультет комп\'ютерних наук — найбільший факультет ХНУРЕ. Готує фахівців з програмної інженерії, комп\'ютерних наук, інформаційних систем та штучного інтелекту. Випускники працюють в EPAM, GlobalLogic, SoftServe, Microsoft та інших провідних IT-компаніях.',
       en: 'The Faculty of Computer Science is the largest faculty at NURE. It trains specialists in software engineering, computer science, information systems, and artificial intelligence.',
     },
-    specialties: ['121', '122', '126'],
+    specialties: ['121', '122', '126', '186'],
     departments: [
       { code: 'ПІ', name: { uk: 'Кафедра програмної інженерії', en: 'Software Engineering' }, head: 'Дудар З.В.', email: 'pi@nure.ua', phone: '+380 57 702 13 54' },
       { code: 'ІТ', name: { uk: 'Кафедра інформаційних технологій', en: 'Information Technologies' }, head: 'Шматков С.І.', email: 'it@nure.ua' },
@@ -113,7 +113,7 @@ export const faculties: Record<string, Faculty> = {
       uk: 'Факультет автоматики та комп\'ютерних технологій готує фахівців з автоматизації, робототехніки, IoT та вбудованих систем. Дослідження охоплюють промислову автоматизацію, мехатроніку та інтелектуальні системи управління.',
       en: 'The faculty trains specialists in automation, robotics, IoT, and embedded systems.',
     },
-    specialties: ['151'],
+    specialties: ['151', '141'],
     departments: [
       { code: 'АЕІТ', name: { uk: 'Кафедра автоматизації та електроінженерії', en: 'Automation & Electrical Engineering' }, email: 'aeit@nure.ua' },
       { code: 'ПКІТ', name: { uk: 'Кафедра промислової кібернетики та інформаційних технологій', en: 'Industrial Cybernetics' }, email: 'pkit@nure.ua' },

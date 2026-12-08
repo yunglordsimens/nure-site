@@ -56,6 +56,15 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: light dark;
+  }
+
+  html:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  html:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
   }
 
   body {
@@ -83,8 +92,8 @@
     --color-surface-sunken: #111116;
     --color-surface-dark: #060609;
     --color-text-primary: #E4E4E2;
-    --color-text-secondary: #9A9A9A;
-    --color-text-muted: #5A5A5A;
+    --color-text-secondary: #A6AAB5;
+    --color-text-muted: #9499A6;
     --color-text-inverse: #111111;
     --color-border: #222230;
     --color-border-strong: #2E2E3A;
@@ -117,4 +126,15 @@
 @utility fade-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

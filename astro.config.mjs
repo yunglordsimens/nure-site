@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://nure.ua',
+  site: 'https://nure-site.vercel.app',
   // output: 'hybrid',
   i18n: {
     defaultLocale: 'uk',

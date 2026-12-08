@@ -56,7 +56,7 @@ export const articles: Record<string, NewsArticle> = {
     },
     date: '2026-01-28',
     tag: 'rankings',
-    image: '/images/news/qs-ranking.jpg',
+    image: '/images/news/qs-ranking.webp',
     imageCaption: {
       uk: 'Церемонія оголошення результатів QS World University Rankings',
       en: 'QS World University Rankings announcement ceremony',

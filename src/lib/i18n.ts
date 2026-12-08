@@ -179,6 +179,8 @@ export function t(key: keyof typeof ui.uk, lang: Lang = defaultLang): string {
 }
 
 export function getLocalePath(path: string, lang: Lang): string {
+  // Stage 3 will enable `/en/*` subpage prefixes once all English routes exist.
+  // In Stage 1, only `/en/` exists, so subpage links resolve cleanly without 404s.
   if (lang === defaultLang) return path;
-  return `/${lang}${path}`;
+  return path === '/' ? '/en/' : path;
 }

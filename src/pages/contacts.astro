@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const lang = 'uk' as const;
 
@@ -64,11 +65,7 @@ const social = [
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Контакти</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Контакти' }]} />
 
       <div class="pb-10 border-b border-border">
         <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">Контакти</h1>
@@ -79,7 +76,7 @@ const social = [
           </p>
           <div class="flex flex-col gap-1">
             <a href="tel:+380577021013" class="font-mono text-[1.1rem] text-nure-blue font-semibold">+380 57 702 10 13</a>
-            <a href="mailto:office@nure.ua" class="font-mono text-[0.85rem] text-nure-blue">office@nure.ua</a>
+            <a href="mailto:info@nure.ua" class="font-mono text-[0.85rem] text-nure-blue">info@nure.ua</a>
           </div>
         </div>
       </div>

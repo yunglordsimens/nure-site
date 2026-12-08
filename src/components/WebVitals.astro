@@ -21,12 +21,17 @@
       }).observe({ type: 'largest-contentful-paint', buffered: true });
     } catch {}
 
-    // FID — First Input Delay
+    // INP — Interaction to Next Paint (replaces deprecated FID)
     try {
+      let worstInp = 0;
       new PerformanceObserver((list) => {
-        const entry = list.getEntries()[0] as any;
-        vitals.fid = Math.round(entry.processingStart - entry.startTime);
-      }).observe({ type: 'first-input', buffered: true });
+        for (const entry of list.getEntries() as any[]) {
+          if (entry.interactionId && entry.duration > worstInp) {
+            worstInp = Math.round(entry.duration);
+            vitals.inp = worstInp;
+          }
+        }
+      }).observe({ type: 'event', durationThreshold: 40, buffered: true } as PerformanceObserverInit);
     } catch {}
 
     // CLS — Cumulative Layout Shift
@@ -61,7 +66,7 @@
         if (nav) vitals.ttfb = Math.round(nav.responseStart);
 
         // Performance budget checks
-        const budgets = { lcp: 2500, fid: 100, cls: 0.1, fcp: 1800, ttfb: 800 };
+        const budgets = { lcp: 2500, inp: 200, cls: 0.1, fcp: 1800, ttfb: 800 };
         const violations: string[] = [];
 
         for (const [key, limit] of Object.entries(budgets)) {

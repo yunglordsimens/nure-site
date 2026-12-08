@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { getAllFacultyCodes, getFaculty, faculties } from '../../lib/faculties';
 import { getAllSpecialtyCodes, getSpecialty } from '../../lib/specialties';
 
@@ -23,13 +24,7 @@ const specs = faculty.specialties.map(c => getSpecialty(c)).filter(Boolean);
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <a href="/about" class="hover:text-nure-blue transition-colors">Університет</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">{faculty.code}</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Факультети', href: '/faculties' }, { label: faculty.code }]} />
 
       <div class="grid lg:grid-cols-[1fr_320px] gap-10 lg:gap-16 pb-12 border-b border-border">
         <div>

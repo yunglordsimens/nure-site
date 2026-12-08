@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const lang = 'uk' as const;
 
@@ -60,17 +61,13 @@ const sections = [
 ];
 ---
 
-<BaseLayout lang={lang} title="Документація — ХНУРЕ" description="Інструкція для контент-менеджерів сайту ХНУРЕ.">
+<BaseLayout lang={lang} title="Документація — ХНУРЕ" description="Інструкція для контент-менеджерів сайту ХНУРЕ." noindex={true}>
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">Документація</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Документація' }]} />
 
       <div class="pb-8 border-b border-border">
         <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Для контент-менеджерів</div>

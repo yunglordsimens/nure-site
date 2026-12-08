@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { getAllSlugs, getArticle, articles } from '../../lib/articles';
 import { formatDate } from '../../lib/api';
 
@@ -16,19 +17,16 @@ if (!article) return Astro.redirect('/404');
 const lang = 'uk' as const;
 const tagLabels: Record<string, string> = { rankings: 'Рейтинги', science: 'Наука', events: 'Події', university: 'Університет' };
 const related = (article.related || []).map(s => articles[s]).filter(Boolean).slice(0, 2);
+const shareUrl = new URL(`/news/${article.slug}`, Astro.site ?? 'https://nure-site.vercel.app').toString();
+const tgShareHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title.uk)}`;
+const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
 ---
 
 <BaseLayout lang={lang} title={`${article.title.uk} — ХНУРЕ`} description={article.excerpt.uk}>
   <Header lang={lang} />
   <main id="main-content" class="px-6 lg:px-8">
     <article class="max-w-[1320px] mx-auto">
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <a href="/news" class="hover:text-nure-blue transition-colors">Новини</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">{tagLabels[article.tag]}</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Новини', href: '/news' }, { label: tagLabels[article.tag] }]} />
 
       <div class="max-w-[720px] pb-8">
         <div class="flex items-center gap-3 mb-4">
@@ -40,13 +38,11 @@ const related = (article.related || []).map(s => articles[s]).filter(Boolean).sl
       </div>
 
       {article.image && (
-        <div class="mb-10 rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative">
-          <div class="absolute inset-0 flex items-center justify-center">
-            <span class="text-white/[0.06] text-3xl font-extrabold tracking-wider">ХНУРЕ</span>
-          </div>
+        <div class="mb-10 rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
+          <img src={article.image} alt={article.imageCaption?.uk || article.title.uk} class="w-full h-full object-cover object-top" loading="lazy" />
           {article.imageCaption && (
-            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
-              <span class="font-mono text-[0.68rem] text-white/60">{article.imageCaption.uk}</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-4">
+              <span class="font-mono text-[0.68rem] text-white/85">{article.imageCaption.uk}</span>
             </div>
           )}
         </div>
@@ -59,8 +55,9 @@ const related = (article.related || []).map(s => articles[s]).filter(Boolean).sl
           <div class="bg-surface-sunken rounded-lg p-5">
             <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">Поділитися</div>
             <div class="flex gap-2">
-              <a href="#" class="flex-1 text-center py-2 border border-border rounded-md text-[0.78rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors">Telegram</a>
-              <a href="#" class="flex-1 text-center py-2 border border-border rounded-md text-[0.78rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors">Facebook</a>
+              <a href={tgShareHref} target="_blank" rel="noopener" class="flex-1 text-center py-2 border border-border rounded-md text-[0.78rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors">Telegram</a>
+              <a href={fbShareHref} target="_blank" rel="noopener" class="flex-1 text-center py-2 border border-border rounded-md text-[0.78rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors">Facebook</a>
+              <button type="button" id="copy-article-link" data-url={shareUrl} class="px-3 py-2 border border-border rounded-md text-[0.78rem] text-text-muted hover:border-nure-blue hover:text-nure-blue transition-colors">Копіювати</button>
             </div>
           </div>
           {related.length > 0 && (
@@ -83,3 +80,15 @@ const related = (article.related || []).map(s => articles[s]).filter(Boolean).sl
   </main>
   <Footer lang={lang} />
 </BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-article-link');
+  copyBtn?.addEventListener('click', async () => {
+    const url = copyBtn.getAttribute('data-url') || window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = 'Скопійовано';
+      setTimeout(() => { copyBtn.textContent = 'Копіювати'; }, 2000);
+    } catch {}
+  });
+</script>

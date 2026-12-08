@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { articles } from '../../lib/articles';
 import { formatDate } from '../../lib/api';
 
@@ -16,18 +17,19 @@ const rest = allArticles.slice(1);
   <Header lang={lang} />
   <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span><span class="text-text-primary">Новини</span>
-      </nav>
+      <Breadcrumb items={[{ label: 'Новини' }]} />
       <div class="pb-10 border-b border-border">
         <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-3">Новини</h1>
         <p class="text-[1rem] text-text-secondary max-w-[480px]">Рейтинги, наукові досягнення, події та життя університету.</p>
       </div>
       <a href={`/news/${featured.slug}`} class="block group mt-10 mb-8">
         <div class="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
-          <div class="rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative">
-            <div class="absolute inset-0 flex items-center justify-center"><span class="text-white/[0.05] text-3xl font-extrabold">ХНУРЕ</span></div>
+          <div class="rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
+            {featured.image ? (
+              <img src={featured.image} alt={featured.imageCaption?.uk || featured.title.uk} class="w-full h-full object-cover object-top" loading="lazy" />
+            ) : (
+              <div class="absolute inset-0 flex items-center justify-center"><span class="text-white/[0.05] text-3xl font-extrabold">ХНУРЕ</span></div>
+            )}
           </div>
           <div>
             <div class="flex items-center gap-3 mb-3">
