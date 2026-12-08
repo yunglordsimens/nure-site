@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getAllDepartments, getDepartmentBySlug } from '../../lib/faculties';
+import { getSpecialty } from '../../lib/specialties';
+import { getNews, formatDate } from '../../lib/api';
+
+export function getStaticPaths() {
+  return getAllDepartments().map(({ department }) => ({
+    params: { slug: department.slug },
+  }));
+}
+
+const lang = 'uk' as const;
+const { slug } = Astro.params;
+const found = getDepartmentBySlug(slug!);
+if (!found) return Astro.redirect('/404');
+
+const { department, faculty } = found;
+const linkedSpecs = department.specialties
+  .map(code => getSpecialty(code))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+const latestNews = (await getNews(lang)).slice(0, 2);
+
+const degreeLabels: Record<string, string> = {
+  bachelor: 'Бакалаврат',
+  master: 'Магістратура',
+  phd: 'PhD',
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${department.name.uk} (${department.code}) — ХНУРЕ`}
+  description={`${department.name.uk} факультету ${faculty.code} ХНУРЕ. Спеціальності, контакти та ресурси в єдиному порталі.`}
+>
+  <Header lang={lang} />
+
+  <main id="main-content" class="px-6 lg:px-8">
+    <div class="max-w-[1320px] mx-auto">
+
+      <Breadcrumb
+        items={[
+          { label: 'Факультети та ННІ', href: '/faculties' },
+          { label: faculty.code, href: `/faculties/${faculty.slug}` },
+          { label: `Кафедра ${department.code}` },
+        ]}
+      />
+
+      <!-- Header -->
+      <div class="grid lg:grid-cols-[1fr_340px] gap-10 lg:gap-16 pb-12 border-b border-border">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <a href={`/faculties/${faculty.slug}`} class="font-mono text-[0.72rem] text-nure-blue tracking-wide hover:underline">
+              {faculty.unitType === 'institute' ? faculty.code : `Факультет ${faculty.code}`}
+            </a>
+            {department.legacySubdomain && (
+              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded border border-nure-blue-border bg-nure-blue-muted text-nure-blue">
+                Єдиний портал · об'єднано з {department.legacySubdomain}
+              </span>
+            )}
+            {department.legacyNote && (
+              <span class="font-mono text-[0.62rem] px-2.5 py-0.5 rounded border border-border text-text-muted">
+                {department.legacyNote.uk}
+              </span>
+            )}
+          </div>
+
+          <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.12] tracking-tight mb-4">
+            {department.name.uk}
+          </h1>
+          <p class="text-[0.98rem] text-text-secondary leading-relaxed max-w-[640px]">
+            {department.description.uk}
+          </p>
+        </div>
+
+        <!-- Contacts Sidebar Card -->
+        <div class="bg-surface-sunken rounded-lg p-6 h-fit border border-border">
+          <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-4">Контакти кафедри</div>
+          <div class="space-y-3 text-[0.85rem]">
+            <div>
+              <div class="text-[0.72rem] text-text-muted">Підрозділ</div>
+              <a href={`/faculties/${faculty.slug}`} class="font-medium text-nure-blue hover:underline">
+                {faculty.fullName.uk} →
+              </a>
+            </div>
+
+            {department.head && (
+              <div>
+                <div class="text-[0.72rem] text-text-muted">Завідувач кафедри</div>
+                <div class="font-medium text-text-primary">{department.head}</div>
+              </div>
+            )}
+
+            <div>
+              <div class="text-[0.72rem] text-text-muted">Локація</div>
+              <div class="text-text-secondary">пр. Науки, 14 · Корпус {faculty.building}</div>
+            </div>
+
+            {department.email && (
+              <div>
+                <div class="text-[0.72rem] text-text-muted">Email</div>
+                <a href={`mailto:${department.email}`} class="font-mono text-nure-blue hover:underline">{department.email}</a>
+              </div>
+            )}
+
+            {department.phone && (
+              <div>
+                <div class="text-[0.72rem] text-text-muted">Телефон</div>
+                <a href={`tel:${department.phone.replace(/\s/g, '')}`} class="font-mono text-nure-blue hover:underline">{department.phone}</a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialties taught by this department -->
+      <section class="py-10 border-b border-border">
+        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Підготовка фахівців</div>
+        <h2 class="text-[1.25rem] font-bold tracking-tight mb-6">
+          {linkedSpecs.length > 0 ? 'Спеціальності кафедри' : 'Роль у навчальному процесі'}
+        </h2>
+
+        {linkedSpecs.length > 0 ? (
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {linkedSpecs.map(s => (
+              <a href={`/applicants/specialties/${s.code}`} class="group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="font-mono text-[0.7rem] font-semibold text-nure-blue">Спеціальність · {s.code}</span>
+                  <span class="font-mono text-[0.62rem] text-text-muted">раніше {s.legacyCode}</span>
+                </div>
+                <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">{s.name.uk}</h3>
+                <div class="text-[0.78rem] text-text-muted">
+                  {s.degrees.map(d => degreeLabels[d]).join(' · ')}
+                </div>
+                <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="border border-border rounded-lg p-5 bg-surface-sunken text-[0.88rem] text-text-secondary max-w-[680px]">
+            Кафедра забезпечує міжфакультетську підготовку студентів усіх технічних спеціальностей ХНУРЕ та бере участь у міжнародних освітніх програмах факультету.
+          </div>
+        )}
+      </section>
+
+      <!-- Labs & Digital Ecosystem -->
+      <section class="py-10 border-b border-border grid lg:grid-cols-2 gap-10">
+        <div>
+          <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Лабораторна база</div>
+          <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">Дослідження та практика</h2>
+          {department.labs && department.labs.uk.length > 0 ? (
+            <div class="space-y-2.5">
+              {department.labs.uk.map(lab => (
+                <div class="border border-border rounded-md px-4 py-3 text-[0.88rem] text-text-secondary">
+                  {lab}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="text-[0.88rem] text-text-secondary leading-relaxed">
+              Навчальний процес побудовано на поєднанні комп'ютерних лабораторій корпусу {faculty.building}, проєктної роботи студентів та партнерських програм з технологічними компаніями.
+            </p>
+          )}
+        </div>
+
+        <div>
+          <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Інструменти в екосистемі</div>
+          <h2 class="text-[1.25rem] font-bold tracking-tight mb-4">Швидкий доступ для студентів</h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/schedule" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-nure-blue mb-1">У порталі →</div>
+              <div class="text-[0.9rem] font-semibold">Розклад занять</div>
+            </a>
+            <a href="https://dl.nure.ua/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-text-muted mb-1">Сервіс ХНУРЕ ↗</div>
+              <div class="text-[0.9rem] font-semibold">Курси в Moodle</div>
+            </a>
+            <a href="https://catalogue.nure.ua/knmz/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-text-muted mb-1">Сервіс ХНУРЕ ↗</div>
+              <div class="text-[0.9rem] font-semibold">Каталог КНМЗ</div>
+            </a>
+            <a href="https://openarchive.nure.ua/" target="_blank" rel="noopener" class="border border-border rounded-lg p-4 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.62rem] text-text-muted mb-1">Сервіс ХНУРЕ ↗</div>
+              <div class="text-[0.9rem] font-semibold">Репозиторій ElAr</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest news -->
+      <section class="py-10">
+        <div class="flex items-baseline justify-between mb-5">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1">Актуально</div>
+            <h2 class="text-[1.25rem] font-bold tracking-tight">Новини університету</h2>
+          </div>
+          <a href="/news" class="font-mono text-[0.75rem] text-nure-blue hover:underline">Усі новини →</a>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          {latestNews.map(item => (
+            <a href={`/news/${item.slug}`} class="group border border-border rounded-lg p-5 hover:border-nure-blue transition-colors">
+              <div class="font-mono text-[0.65rem] text-text-muted mb-1.5">{formatDate(item.date, lang)}</div>
+              <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">{item.title}</h3>
+              <p class="text-[0.82rem] text-text-secondary line-clamp-2">{item.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

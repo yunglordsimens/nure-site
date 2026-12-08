@@ -7,11 +7,11 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 const lang = 'uk' as const;
 
 const buildings = [
-  { code: 'А', name: 'Головний корпус', address: 'пр. Науки, 14', lat: 49.9994, lng: 36.2468, faculties: ['КІ', 'ІКМ', 'АМ', 'ЕБ'], floors: 5, features: ['Ректорат', 'Актова зала', 'Приймальна комісія'] },
-  { code: 'Б', name: 'Корпус Б', address: 'пр. Науки, 14-Б', lat: 49.9991, lng: 36.2458, faculties: [], floors: 4, features: ['Бібліотека', 'Читальний зал', 'Видавничий центр'] },
-  { code: 'В', name: 'Корпус В', address: 'пр. Науки, 14-В', lat: 49.9996, lng: 36.2455, faculties: [], floors: 3, features: ['Мовний центр', 'Кафедра фізвиховання', 'Спортзал'] },
-  { code: 'Д', name: 'Корпус Д', address: 'вул. Бакуліна, 14', lat: 49.9988, lng: 36.2475, faculties: ['КН', 'КБ'], floors: 6, features: ['Комп\'ютерні лабораторії', 'Коворкінг', 'Їдальня'] },
-  { code: 'І', name: 'Корпус І', address: 'вул. Маршала Бажанова, 17', lat: 49.9945, lng: 36.2432, faculties: [], floors: 4, features: ['Гуртожиток №1', 'Студентське кафе'] },
+  { code: 'А', name: 'Головний корпус', address: 'пр. Науки, 14', lat: 49.9994, lng: 36.2468, faculties: [{ label: 'КН', slug: 'kn' }, { label: 'КІІТ', slug: 'kiit' }, { label: 'ІТМ', slug: 'itm' }, { label: 'КБ', slug: 'kb' }, { label: 'ІРТМ', slug: 'irtm' }, { label: 'ННІ ЛБІ', slug: 'nnilbi' }], floors: 5, features: ['Ректорат', 'Деканати та дирекція', 'Приймальна комісія'] },
+  { code: 'Б', name: 'Корпус Б', address: 'пр. Науки, 14-Б', lat: 49.9991, lng: 36.2458, faculties: [], floors: 4, features: ['Наукова бібліотека', 'Читальний зал', 'Лабораторії зв\'язку'] },
+  { code: 'В', name: 'Корпус В', address: 'пр. Науки, 14-В', lat: 49.9996, lng: 36.2455, faculties: [], floors: 3, features: ['Мовний центр', 'Лабораторії електроніки', 'Аудиторії'] },
+  { code: 'Д', name: 'Корпус Д', address: 'вул. Бакуліна, 14', lat: 49.9988, lng: 36.2475, faculties: [{ label: 'КН', slug: 'kn' }, { label: 'КБ', slug: 'kb' }], floors: 6, features: ['Комп\'ютерні лабораторії', 'Приймальна комісія', 'Коворкінг'] },
+  { code: 'І', name: 'Корпус І', address: 'пр. Науки, 14, корп. І', lat: 49.9998, lng: 36.2464, faculties: [{ label: 'АКІТС', slug: 'akits' }], floors: 4, features: ['Деканат АКІТС (кім. 303)', 'Лабораторії робототехніки та медіасистем'] },
 ];
 
 const initial = buildings[0];
@@ -98,7 +98,7 @@ const initialGmapsUrl = `https://www.google.com/maps/search/?api=1&query=${initi
                 {b.faculties.length > 0 && (
                   <div class="flex flex-wrap gap-1.5 mb-2">
                     {b.faculties.map(f => (
-                      <span class="font-mono text-[0.6rem] px-2 py-0.5 bg-nure-blue/10 text-nure-blue rounded">{f}</span>
+                      <a href={`/faculties/${f.slug}`} class="font-mono text-[0.62rem] px-2 py-0.5 bg-nure-blue/10 text-nure-blue rounded hover:bg-nure-blue hover:text-white transition-colors">{f.label}</a>
                     ))}
                   </div>
                 )}

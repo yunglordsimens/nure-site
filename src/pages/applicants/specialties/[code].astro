@@ -2,60 +2,72 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import { getAllSpecialtyCodes, getSpecialty } from '../../../lib/specialties';
-import { programs } from '../../../lib/api';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { getAllSpecialtyCodes, getSpecialty, getRelatedSpecialties, specialtyTracks } from '../../../lib/specialties';
 
 export function getStaticPaths() {
   return getAllSpecialtyCodes().map(code => ({ params: { code } }));
 }
 
 const { code } = Astro.params;
-const spec = getSpecialty(code);
+const spec = getSpecialty(code!);
 if (!spec) return Astro.redirect('/404');
 
-const lang = 'uk';
+const lang = 'uk' as const;
 
 const degreeLabels: Record<string, string> = {
   bachelor: 'Бакалаврат',
   master: 'Магістратура',
   phd: 'Аспірантура (PhD)',
 };
+
+const trackObj = specialtyTracks.find(tr => tr.id === spec.track);
+const relatedSpecs = getRelatedSpecialties(spec.code, 3);
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${spec.code} ${spec.name.uk} — ХНУРЕ`}
+  title={`${spec.code} (раніше ${spec.legacyCode}) ${spec.name.uk} — ХНУРЕ`}
   description={spec.description.uk}
 >
   <Header lang={lang} />
 
-  <main class="px-6 lg:px-8">
+  <main id="main-content" class="px-6 lg:px-8">
     <div class="max-w-[1320px] mx-auto">
 
-      <!-- Breadcrumb -->
-      <nav class="pt-6 pb-8 font-mono text-[0.7rem] text-text-muted">
-        <a href="/" class="hover:text-nure-blue transition-colors">ХНУРЕ</a>
-        <span class="mx-1.5">/</span>
-        <a href="/applicants" class="hover:text-nure-blue transition-colors">Абітурієнтам</a>
-        <span class="mx-1.5">/</span>
-        <span class="text-text-primary">{spec.code} {spec.name.uk}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: 'Абітурієнтам', href: '/applicants' },
+          { label: `${spec.code} · ${spec.name.uk}` },
+        ]}
+      />
 
       <!-- Header -->
-      <div class="grid lg:grid-cols-[1fr_320px] gap-10 lg:gap-16 pb-12 border-b border-border">
+      <div class="grid lg:grid-cols-[1fr_340px] gap-10 lg:gap-16 pb-12 border-b border-border">
         <div>
-          <div class="font-mono text-[0.72rem] text-nure-blue tracking-wide mb-2">
-            Спеціальність {spec.code} · {spec.faculty.uk}
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="font-mono text-[0.72rem] text-nure-blue font-semibold tracking-wide">
+              Спеціальність {spec.code} (раніше {spec.legacyCode})
+            </span>
+            <span class="text-text-muted text-xs">·</span>
+            <a href={`/faculties/${spec.facultySlug}`} class="font-mono text-[0.72rem] text-nure-blue hover:underline">
+              {spec.faculty.uk} →
+            </a>
           </div>
           <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.12] tracking-tight mb-4">
             {spec.name.uk}
           </h1>
-          <p class="text-[0.95rem] text-text-secondary leading-relaxed max-w-[580px]">
+          <p class="text-[0.95rem] text-text-secondary leading-relaxed max-w-[600px]">
             {spec.description.uk}
           </p>
 
           <!-- Degree badges -->
           <div class="flex flex-wrap gap-2 mt-6">
+            {trackObj && (
+              <span class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-nure-blue-border bg-nure-blue-muted rounded-md text-nure-blue">
+                {trackObj.label.uk}
+              </span>
+            )}
             {spec.degrees.map(d => (
               <span class="font-mono text-[0.65rem] tracking-wide px-3 py-1.5 border border-border rounded-md text-text-secondary">
                 {degreeLabels[d]}
@@ -70,13 +82,13 @@ const degreeLabels: Record<string, string> = {
         </div>
 
         <!-- Quick facts card -->
-        <div class="bg-surface-sunken rounded-lg p-6 h-fit">
+        <div class="bg-surface-sunken rounded-lg p-6 h-fit border border-border">
           <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-4">Ключові факти</div>
 
           <div class="space-y-3">
             <div class="flex justify-between items-baseline">
-              <span class="text-[0.82rem] text-text-muted">Код спеціальності</span>
-              <span class="font-mono text-[0.85rem] font-semibold">{spec.code}</span>
+              <span class="text-[0.82rem] text-text-muted">Код 2025/2026</span>
+              <span class="font-mono text-[0.85rem] font-semibold text-nure-blue">{spec.code} (ex-{spec.legacyCode})</span>
             </div>
             <div class="border-b border-border"></div>
 
@@ -102,8 +114,10 @@ const degreeLabels: Record<string, string> = {
             <div class="border-b border-border"></div>
 
             <div class="flex justify-between items-baseline">
-              <span class="text-[0.82rem] text-text-muted">Факультет</span>
-              <span class="font-mono text-[0.82rem]">{spec.facultyCode}</span>
+              <span class="text-[0.82rem] text-text-muted">Підрозділ</span>
+              <a href={`/faculties/${spec.facultySlug}`} class="font-mono text-[0.82rem] text-nure-blue hover:underline font-semibold">
+                {spec.facultyCode} →
+              </a>
             </div>
           </div>
 
@@ -117,7 +131,7 @@ const degreeLabels: Record<string, string> = {
       </div>
 
       <!-- Content sections -->
-      <div class="grid lg:grid-cols-[1fr_320px] gap-10 lg:gap-16 py-12">
+      <div class="grid lg:grid-cols-[1fr_340px] gap-10 lg:gap-16 py-12">
         <div class="space-y-10">
 
           <!-- Career paths -->
@@ -167,46 +181,51 @@ const degreeLabels: Record<string, string> = {
         <!-- Sidebar -->
         <div class="space-y-6">
           <!-- Contact -->
-          <div class="bg-surface-sunken rounded-lg p-5">
-            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">Контакти кафедри</div>
-            <div class="text-[0.88rem] font-semibold mb-1">{spec.contacts.department.uk}</div>
-            <div class="text-[0.82rem] text-text-muted mb-3">{spec.contacts.head.uk}</div>
-            <div class="space-y-1.5">
+          <div class="bg-surface-sunken rounded-lg p-5 border border-border">
+            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">Випускова кафедра</div>
+            <a href={`/departments/${spec.departmentSlug}`} class="block text-[0.9rem] font-semibold text-nure-blue hover:underline mb-1">
+              {spec.contacts.department.uk} →
+            </a>
+            {spec.contacts.head?.uk && (
+              <div class="text-[0.82rem] text-text-muted mb-3">{spec.contacts.head.uk}</div>
+            )}
+            <div class="space-y-1.5 mt-2">
               <a href={`mailto:${spec.contacts.email}`} class="block text-[0.82rem] text-nure-blue hover:underline font-mono">{spec.contacts.email}</a>
               <a href={`tel:${spec.contacts.phone.replace(/\s/g, '')}`} class="block text-[0.82rem] text-text-muted font-mono">{spec.contacts.phone}</a>
             </div>
           </div>
 
           <!-- Related specialties -->
-          <div class="bg-surface-sunken rounded-lg p-5">
+          <div class="bg-surface-sunken rounded-lg p-5 border border-border">
             <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">Схожі спеціальності</div>
-            <div class="space-y-2">
-              {programs
-                .filter(p => p.code !== spec.code)
-                .slice(0, 3)
-                .map(p => (
-                  <a
-                    href={`/applicants/specialties/${p.code}`}
-                    class="flex items-baseline gap-2 py-1.5 text-[0.82rem] hover:text-nure-blue transition-colors group"
-                  >
-                    <span class="font-mono text-[0.68rem] text-text-muted group-hover:text-nure-blue">{p.code}</span>
-                    <span>{p.name.uk}</span>
-                  </a>
-                ))}
+            <div class="space-y-2.5">
+              {relatedSpecs.map(p => (
+                <a
+                  href={`/applicants/specialties/${p.code}`}
+                  class="flex items-baseline gap-2 py-1 text-[0.82rem] hover:text-nure-blue transition-colors group"
+                >
+                  <span class="font-mono text-[0.68rem] text-nure-blue font-semibold shrink-0">{p.code}</span>
+                  <span class="leading-snug">{p.name.uk}</span>
+                </a>
+              ))}
             </div>
           </div>
 
-          <!-- Downloads & official links -->
-          <div class="bg-surface-sunken rounded-lg p-5">
-            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">Документи</div>
-            <div class="space-y-2">
-              <a href="https://nure.ua/abituriyentam/osvitni-programi" target="_blank" rel="noopener" class="flex items-center gap-2 text-[0.82rem] text-text-secondary hover:text-nure-blue transition-colors">
-                <span class="font-mono text-[0.7rem]">PDF</span>
-                Освітня програма (бакалаврат) ↗
+          <!-- Documents & Ecosystem links -->
+          <div class="bg-surface-sunken rounded-lg p-5 border border-border">
+            <div class="font-mono text-[0.6rem] text-text-muted uppercase tracking-[0.15em] mb-3">Документи та портали</div>
+            <div class="space-y-2.5">
+              <a href="https://catalogue.nure.ua/knmz/" target="_blank" rel="noopener" class="flex items-center gap-2 text-[0.82rem] text-text-secondary hover:text-nure-blue transition-colors">
+                <span class="font-mono text-[0.68rem] text-nure-blue">КНМЗ</span>
+                <span>Каталог освітніх програм ↗</span>
               </a>
               <a href="/applicants#requirements" class="flex items-center gap-2 text-[0.82rem] text-text-secondary hover:text-nure-blue transition-colors">
-                <span class="font-mono text-[0.7rem]">DOC</span>
-                Перелік документів та вимоги →
+                <span class="font-mono text-[0.68rem]">DOC</span>
+                <span>Перелік документів та вимоги →</span>
+              </a>
+              <a href="/ecosystem" class="flex items-center gap-2 text-[0.82rem] text-text-secondary hover:text-nure-blue transition-colors">
+                <span class="font-mono text-[0.68rem]">HUB</span>
+                <span>Єдина екосистема ХНУРЕ →</span>
               </a>
             </div>
           </div>

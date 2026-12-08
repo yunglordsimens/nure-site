@@ -1,12 +1,12 @@
 ---
 import type { Lang } from '../lib/i18n';
 import { t, getLocalePath } from '../lib/i18n';
-import { mockNews, formatDate } from '../lib/api';
+import { getNews, formatDate } from '../lib/api';
 
 interface Props { lang?: Lang; }
 const { lang = 'uk' } = Astro.props;
 
-const news = mockNews[lang];
+const news = await getNews(lang);
 const featured = news.find(n => n.featured) || news[0];
 const rest = news.filter(n => n.id !== featured.id).slice(0, 2);
 

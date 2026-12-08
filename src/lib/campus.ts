@@ -20,8 +20,8 @@ export const buildings: Building[] = [
     lng: 36.2468,
     floors: 5,
     description: {
-      uk: 'Головний адміністративний корпус. Ректорат, деканати факультетів КІ, ІКМ, АМ, ЕБ. Актовий зал, конференц-зали.',
-      en: 'Main administrative building. Rectorate, dean offices for CI, ICM, AM, EB faculties. Assembly hall, conference rooms.',
+      uk: 'Головний адміністративний корпус. Ректорат, деканати факультетів КН, КІІТ, ІТМ, КБ, ІРТМ та дирекція ННІ ЛБІ.',
+      en: 'Main administrative building. Rectorate, dean offices for CS, CEIT, ITM, Cyber, IRTM, and LBI Institute.',
     },
     facilities: ['Ректорат', 'Актовий зал', 'Конференц-зали', 'Бухгалтерія', 'Відділ кадрів'],
   },
@@ -34,10 +34,10 @@ export const buildings: Building[] = [
     lng: 36.2475,
     floors: 6,
     description: {
-      uk: 'Навчальний корпус. Деканати факультетів КН та КБ. Комп\'ютерні лабораторії, аудиторії.',
-      en: 'Educational building. Dean offices for CS and Cybersecurity faculties. Computer labs, lecture halls.',
+      uk: 'Навчально-лабораторний корпус. Комп\'ютерні лабораторії, коворкінг, приймальна комісія.',
+      en: 'Educational building. Computer labs, coworking areas, admissions office.',
     },
-    facilities: ['Факультет КН', 'Факультет КБ', 'Комп\'ютерні лабораторії', 'Приймальна комісія'],
+    facilities: ['Комп\'ютерні лабораторії', 'Приймальна комісія', 'Аудиторії'],
   },
   {
     id: 'b',

@@ -35,7 +35,7 @@ export const ui = {
     'stats.students': 'Студентів',
     'stats.programs': 'Спеціальностей',
     'stats.partners': 'Індустріальних партнерів',
-    'stats.faculties': 'Факультетів',
+    'stats.faculties': 'Факультетів та ННІ',
 
     // Quick Links
     'quick.title': 'Я — ...',
@@ -119,7 +119,7 @@ export const ui = {
     'stats.students': 'Students',
     'stats.programs': 'Specialties & Programs',
     'stats.partners': 'Industry Partners',
-    'stats.faculties': 'Faculties',
+    'stats.faculties': 'Faculties & Institutes',
 
     'quick.title': 'I am a...',
     'quick.applicant': 'Prospective Student',

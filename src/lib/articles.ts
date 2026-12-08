@@ -115,6 +115,33 @@ export const articles: Record<string, NewsArticle> = {
     tag: 'science',
     related: ['nure-qs-europe-2026', 'the-natural-sciences'],
   },
+  'education-career-kremenchuk': {
+    id: 4,
+    slug: 'education-career-kremenchuk',
+    title: {
+      uk: "ХНУРЕ на виставці «Освіта та Кар'єра» у Кременчуці",
+      en: 'NURE at the "Education and Career" Exhibition in Kremenchuk',
+    },
+    excerpt: {
+      uk: 'Представники ХНУРЕ взяли участь у щорічній XXIII Міжрегіональній спеціалізованій виставці та представили оновлені освітні програми 2026 року.',
+      en: 'NURE representatives took part in the XXIII Interregional Specialized Exhibition and presented updated 2026 degree programs.',
+    },
+    content: {
+      uk: `<p>Представники приймальної комісії та факультетів ХНУРЕ взяли участь у щорічній XXIII Міжрегіональній спеціалізованій виставці «Освіта та Кар'єра».</p>
+
+<p>Майбутні абітурієнти ознайомилися з новими освітніми програмами ХНУРЕ за стандартом спеціальностей 2025/2026 років (зокрема F2, F3, F5, G5, G7, G20 та G22), правилами вступу через ЄДЕБО та можливостями міжнародної мобільності Erasmus+.</p>
+
+<p>Особливий інтерес викликали практичні кейси студентських лабораторій у галузі штучного інтелекту, кібербезпеки, робототехніки та цифрових медіасистем.</p>`,
+      en: `<p>Representatives of NURE's admissions office and faculties took part in the annual XXIII Interregional Specialized Exhibition "Education and Career".</p>
+
+<p>Prospective students explored NURE's updated 2025/2026 degree tracks (including F2, F3, F5, G5, G7, G20, and G22), admission steps via EDBO, and Erasmus+ mobility opportunities.</p>
+
+<p>Visitors showed strong interest in student lab showcases in AI, cybersecurity, robotics, and digital media systems.</p>`,
+    },
+    date: '2025-12-18',
+    tag: 'events',
+    related: ['nure-qs-europe-2026', 'the-natural-sciences'],
+  },
 };
 
 export function getArticle(slug: string): NewsArticle | undefined {

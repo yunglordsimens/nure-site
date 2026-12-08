@@ -23,12 +23,13 @@ const publications = [
 ];
 
 const labs = [
-  { name: 'Лабораторія штучного інтелекту', faculty: 'Факультет КН', focus: 'Deep learning, NLP, computer vision' },
-  { name: 'Центр кібербезпеки', faculty: 'Факультет КБ', focus: 'Penetration testing, криптоаналіз' },
-  { name: 'Лабораторія IoT та вбудованих систем', faculty: 'Факультет АМ', focus: 'ARM, FPGA, протоколи IoT' },
-  { name: 'Радіотехнічна лабораторія', faculty: 'Факультет ІКМ', focus: 'SDR, антенні системи, 5G' },
-  { name: 'Лабораторія біомедичної електроніки', faculty: 'Факультет ЕБ', focus: 'ЕКГ, ЕЕГ, медичні прилади' },
-  { name: 'Центр високопродуктивних обчислень', faculty: 'Факультет КІ', focus: 'HPC, CUDA, паралельні алгоритми' },
+  { name: 'Лабораторія штучного інтелекту', faculty: 'Факультет КН', slug: 'kn', focus: 'Deep learning, NLP, computer vision' },
+  { name: 'Центр кібербезпеки', faculty: 'Факультет КБ', slug: 'kb', focus: 'Penetration testing, криптоаналіз, SOC' },
+  { name: 'Лабораторія робототехніки, IoT та медіасистем', faculty: 'Факультет АКІТС', slug: 'akits', focus: 'PLC/SCADA, IoT, типографіка та колориметрія' },
+  { name: 'Радіотехнічна лабораторія', faculty: 'Факультет ІРТМ', slug: 'irtm', focus: 'SDR, антенні системи, 5G' },
+  { name: 'Лабораторія біомедичної електроніки', faculty: 'ННІ ЛБІ', slug: 'nnilbi', focus: 'ЕКГ, ЕЕГ, медична візуалізація' },
+  { name: 'Центр високопродуктивних обчислень', faculty: 'Факультет КІІТ', slug: 'kiit', focus: 'HPC, FPGA, CUDA, паралельні алгоритми' },
+  { name: 'Лабораторія математичного моделювання', faculty: 'Факультет ІТМ', slug: 'itm', focus: 'Data Science, оптимізація, економетрика' },
 ];
 ---
 
@@ -116,11 +117,11 @@ const labs = [
         <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">Наукові лабораторії</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {labs.map(l => (
-            <div class="border border-border rounded-lg p-5">
-              <h3 class="text-[0.92rem] font-semibold mb-1">{l.name}</h3>
-              <div class="font-mono text-[0.65rem] text-nure-blue mb-1.5">{l.faculty}</div>
+            <a href={`/faculties/${l.slug}`} class="group border border-border rounded-lg p-5 hover:border-nure-blue transition-colors">
+              <h3 class="text-[0.92rem] font-semibold mb-1 group-hover:text-nure-blue transition-colors">{l.name}</h3>
+              <div class="font-mono text-[0.65rem] text-nure-blue mb-1.5">{l.faculty} →</div>
               <p class="text-[0.78rem] text-text-muted">{l.focus}</p>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -134,10 +135,12 @@ const labs = [
               ХНУРЕ пропонує аспірантуру (PhD) за кількома спеціальностями. Термін навчання — 4 роки. Фінансування: державний бюджет або контракт.
             </p>
             <div class="space-y-2 text-[0.85rem] text-text-secondary">
-              <p>122 Комп'ютерні науки</p>
-              <p>172 Телекомунікації та радіотехніка</p>
-              <p>151 Автоматизація та комп'ютерно-інтегровані технології</p>
-              <p>171 Електроніка</p>
+              <p><a href="/applicants/specialties/F2" class="hover:text-nure-blue hover:underline"><span class="font-mono text-nure-blue">F2 (121)</span> Інженерія програмного забезпечення</a></p>
+              <p><a href="/applicants/specialties/F3" class="hover:text-nure-blue hover:underline"><span class="font-mono text-nure-blue">F3 (122)</span> Комп'ютерні науки</a></p>
+              <p><a href="/applicants/specialties/F5" class="hover:text-nure-blue hover:underline"><span class="font-mono text-nure-blue">F5 (125)</span> Кібербезпека та захист інформації</a></p>
+              <p><a href="/applicants/specialties/G5" class="hover:text-nure-blue hover:underline"><span class="font-mono text-nure-blue">G5 (171/172)</span> Електроніка та телекомунікації</a></p>
+              <p><a href="/applicants/specialties/G7" class="hover:text-nure-blue hover:underline"><span class="font-mono text-nure-blue">G7 (151)</span> Автоматизація та робототехніка</a></p>
+              <p><a href="/applicants/specialties/G22" class="hover:text-nure-blue hover:underline"><span class="font-mono text-nure-blue">G22 (163)</span> Біомедична інженерія</a></p>
             </div>
           </div>
           <div class="bg-surface-sunken rounded-lg p-6">

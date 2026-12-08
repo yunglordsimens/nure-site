@@ -3,53 +3,57 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { getAllSlugs, getArticle, articles } from '../../lib/articles';
-import { formatDate } from '../../lib/api';
+import { getAllNewsSlugs, getNews, getNewsPost, formatDate } from '../../lib/api';
 
-export function getStaticPaths() {
-  return getAllSlugs().map(slug => ({ params: { slug } }));
+export async function getStaticPaths() {
+  const slugs = await getAllNewsSlugs();
+  return slugs.map(slug => ({ params: { slug } }));
 }
 
+const lang = 'uk' as const;
 const { slug } = Astro.params;
-const article = getArticle(slug!);
+const article = await getNewsPost(slug!, lang);
 if (!article) return Astro.redirect('/404');
 
-const lang = 'uk' as const;
+const allNews = await getNews(lang);
 const tagLabels: Record<string, string> = { rankings: 'Рейтинги', science: 'Наука', events: 'Події', university: 'Університет' };
-const related = (article.related || []).map(s => articles[s]).filter(Boolean).slice(0, 2);
+const related = (article.related || [])
+  .map(s => allNews.find(n => n.slug === s))
+  .filter((n): n is NonNullable<typeof n> => Boolean(n))
+  .slice(0, 2);
 const shareUrl = new URL(`/news/${article.slug}`, Astro.site ?? 'https://nure-site.vercel.app').toString();
-const tgShareHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title.uk)}`;
+const tgShareHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title)}`;
 const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
 ---
 
-<BaseLayout lang={lang} title={`${article.title.uk} — ХНУРЕ`} description={article.excerpt.uk}>
+<BaseLayout lang={lang} title={`${article.title} — ХНУРЕ`} description={article.excerpt}>
   <Header lang={lang} />
   <main id="main-content" class="px-6 lg:px-8">
     <article class="max-w-[1320px] mx-auto">
-      <Breadcrumb items={[{ label: 'Новини', href: '/news' }, { label: tagLabels[article.tag] }]} />
+      <Breadcrumb items={[{ label: 'Новини', href: '/news' }, { label: tagLabels[article.tag] || article.tag }]} />
 
       <div class="max-w-[720px] pb-8">
         <div class="flex items-center gap-3 mb-4">
-          <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-[3px] border border-nure-blue-border text-nure-blue">{tagLabels[article.tag]}</span>
+          <span class="font-mono text-[0.68rem] tracking-wider uppercase px-2.5 py-1 rounded-[3px] border border-nure-blue-border text-nure-blue">{tagLabels[article.tag] || article.tag}</span>
           <span class="font-mono text-[0.72rem] text-text-muted">{formatDate(article.date, lang)}</span>
         </div>
-        <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight mb-4">{article.title.uk}</h1>
-        <p class="text-[1.05rem] text-text-secondary leading-relaxed">{article.excerpt.uk}</p>
+        <h1 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight mb-4">{article.title}</h1>
+        <p class="text-[1.05rem] text-text-secondary leading-relaxed">{article.excerpt}</p>
       </div>
 
       {article.image && (
         <div class="mb-10 rounded-xl overflow-hidden aspect-[2/1] bg-gradient-to-br from-[#111128] via-[#0f2240] to-[#0a1a30] relative border border-border">
-          <img src={article.image} alt={article.imageCaption?.uk || article.title.uk} class="w-full h-full object-cover object-top" loading="lazy" />
+          <img src={article.image} alt={article.imageCaption || article.title} class="w-full h-full object-cover object-top" loading="lazy" />
           {article.imageCaption && (
             <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-4">
-              <span class="font-mono text-[0.68rem] text-white/85">{article.imageCaption.uk}</span>
+              <span class="font-mono text-[0.68rem] text-white/85">{article.imageCaption}</span>
             </div>
           )}
         </div>
       )}
 
       <div class="grid lg:grid-cols-[1fr_280px] gap-10 lg:gap-16 pb-12">
-        <div class="max-w-[680px] [&>p]:text-[0.95rem] [&>p]:text-text-secondary [&>p]:leading-[1.8] [&>p]:mb-5 [&>ul]:my-4 [&>ul]:pl-6 [&>ul>li]:text-[0.92rem] [&>ul>li]:text-text-secondary [&>ul>li]:leading-relaxed [&>ul>li]:mb-2 [&_strong]:text-text-primary [&_strong]:font-semibold" set:html={article.content.uk} />
+        <div class="max-w-[680px] [&>p]:text-[0.95rem] [&>p]:text-text-secondary [&>p]:leading-[1.8] [&>p]:mb-5 [&>ul]:my-4 [&>ul]:pl-6 [&>ul>li]:text-[0.92rem] [&>ul>li]:text-text-secondary [&>ul>li]:leading-relaxed [&>ul>li]:mb-2 [&_strong]:text-text-primary [&_strong]:font-semibold" set:html={article.content || `<p>${article.excerpt}</p>`} />
 
         <aside class="space-y-5">
           <div class="bg-surface-sunken rounded-lg p-5">
@@ -67,7 +71,7 @@ const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICom
                 {related.map(r => (
                   <a href={`/news/${r.slug}`} class="block group">
                     <div class="font-mono text-[0.6rem] text-text-muted mb-0.5">{formatDate(r.date, lang)}</div>
-                    <div class="text-[0.82rem] font-medium leading-snug group-hover:text-nure-blue transition-colors">{r.title.uk}</div>
+                    <div class="text-[0.82rem] font-medium leading-snug group-hover:text-nure-blue transition-colors">{r.title}</div>
                   </a>
                 ))}
               </div>

@@ -60,8 +60,8 @@ const milestones = [
           <div class="text-[0.78rem] text-text-muted mt-1">студентів</div>
         </div>
         <div class="text-center">
-          <div class="font-mono text-[2.5rem] font-extrabold leading-none">6</div>
-          <div class="text-[0.78rem] text-text-muted mt-1">факультетів</div>
+          <div class="font-mono text-[2.5rem] font-extrabold leading-none">7</div>
+          <div class="text-[0.78rem] text-text-muted mt-1">факультетів та ННІ</div>
         </div>
         <div class="text-center">
           <div class="font-mono text-[2.5rem] font-extrabold leading-none">40+</div>
@@ -83,13 +83,26 @@ const milestones = [
       </section>
 
       <section class="py-12 border-b border-border">
-        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Структура</div>
-        <h2 class="text-[1.5rem] font-bold tracking-tight mb-6">Факультети</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Структура 2026</div>
+            <h2 class="text-[1.5rem] font-bold tracking-tight">Факультети та інститут (7)</h2>
+          </div>
+          <div class="flex gap-4 font-mono text-[0.75rem]">
+            <a href="/faculties" class="text-nure-blue hover:underline">Усі підрозділи →</a>
+            <a href="/ecosystem" class="text-nure-blue hover:underline">Єдина екосистема →</a>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {facultyList.map(([key, f]) => (
             <a href={`/faculties/${key}`} class="border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative group">
-              <div class="font-mono text-[0.65rem] text-nure-blue tracking-wider mb-1">{f.code}</div>
-              <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5">{f.fullName.uk}</h3>
+              <div class="flex items-center gap-2 mb-1.5 pr-6">
+                <span class="font-mono text-[0.68rem] font-semibold text-nure-blue tracking-wider">{f.code}</span>
+                {f.legacyNote && (
+                  <span class="font-mono text-[0.58rem] text-text-muted">{f.legacyNote.uk}</span>
+                )}
+              </div>
+              <h3 class="text-[0.95rem] font-semibold leading-snug mb-1.5 group-hover:text-nure-blue transition-colors">{f.fullName.uk}</h3>
               <div class="text-[0.78rem] text-text-muted">{f.departments.length} кафедр · {f.specialties.length} спеціальностей</div>
               <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">↗</span>
             </a>

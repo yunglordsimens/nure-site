@@ -7,23 +7,26 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 const lang = 'uk' as const;
 
 const quickLinks = [
-  { title: 'Розклад занять', desc: 'Актуальний розклад для всіх груп', url: '/schedule', external: false },
-  { title: 'ЄДЕБО', desc: 'Електронний кабінет студента', url: 'https://cabinet.edbo.gov.ua/', external: true },
-  { title: 'Moodle', desc: 'Система дистанційного навчання', url: 'https://dl.nure.ua/', external: true },
-  { title: 'Бібліотека', desc: 'Каталог, електронні ресурси', url: '#library' },
-  { title: 'Академічна мобільність', desc: 'Erasmus+, обмінні програми', url: '#mobility' },
-  { title: 'Стипендії', desc: 'Умови та розміри', url: '#scholarships' },
+  { title: 'Розклад занять', desc: 'Інтерактивний розклад груп та перехід у CIST', url: '/schedule', external: false, badge: 'У порталі' },
+  { title: 'Moodle (dl.nure.ua)', desc: 'Дистанційні курси, матеріали та тестування', url: 'https://dl.nure.ua/', external: true, badge: 'Сервіс ХНУРЕ' },
+  { title: 'Каталог КНМЗ', desc: 'Освітні програми, силабуси та методичні комплекси', url: 'https://catalogue.nure.ua/knmz/', external: true, badge: 'Сервіс ХНУРЕ' },
+  { title: 'Репозиторій ElAr', desc: 'Відкритий архів наукових праць і кваліфікаційних робіт', url: 'https://openarchive.nure.ua/', external: true, badge: 'Сервіс ХНУРЕ' },
+  { title: 'Наукова бібліотека', desc: 'Каталог (500 000+ примірників), IEEE Xplore, Scopus', url: '#library', external: false, badge: 'У порталі' },
+  { title: 'Календар подій', desc: 'Конференції, хакатони та студентські івенти', url: '/events', external: false, badge: 'У порталі' },
+  { title: 'ЄДЕБО Кабінет', desc: 'Державний електронний кабінет студента та вступника', url: 'https://cabinet.edbo.gov.ua/', external: true, badge: 'Держпортал' },
+  { title: 'Академічна мобільність', desc: 'Erasmus+, обмінні програми у Європі', url: '#mobility', external: false, badge: 'У порталі' },
+  { title: 'Стипендії', desc: 'Умови призначення та актуальні розміри', url: '#scholarships', external: false, badge: 'У порталі' },
 ];
 
 const services = [
-  { title: 'Гуртожитки', desc: 'ХНУРЕ має 5 гуртожитків для студентів. Заселення відбувається на підставі наказу ректора. Вартість проживання — від 350 грн/місяць.', contact: 'Студмістечко: +380 57 702 16 45' },
+  { title: 'Гуртожитки', desc: 'ХНУРЕ має гуртожитки поруч із навчальними корпусами та метро. Заселення відбувається на підставі наказу ректора.', contact: 'Студмістечко: +380 57 702 16 45' },
   { title: 'Медпункт', desc: 'Медичний пункт працює у корпусі А. Надання першої медичної допомоги, профілактичні огляди, довідки.', contact: 'Корпус А, кім. 103 · Пн–Пт 8:00–16:00' },
   { title: 'Спортивний комплекс', desc: 'Спортзал, басейн, стадіон. Секції з футболу, баскетболу, волейболу, плавання, легкої атлетики.', contact: 'Спорткомплекс · вул. Бакуліна, 12' },
   { title: 'Психологічна підтримка', desc: 'Конфіденційні консультації з психологом університету. Підтримка у стресових ситуаціях та адаптації.', contact: 'Корпус А, кім. 215 · за записом' },
 ];
 ---
 
-<BaseLayout lang={lang} title="Студентам — ХНУРЕ" description="Ресурси для студентів ХНУРЕ — розклад, ЄДЕБО, бібліотека, гуртожитки, стипендії.">
+<BaseLayout lang={lang} title="Студентам — ХНУРЕ" description="Ресурси для студентів ХНУРЕ: розклад, Moodle, КНМЗ, ElAr, ЄДЕБО, бібліотека, гуртожитки, стипендії.">
   <Header lang={lang} />
 
   <main id="main-content" class="px-6 lg:px-8">
@@ -31,21 +34,37 @@ const services = [
 
       <Breadcrumb items={[{ label: 'Студентам' }]} />
 
-      <div class="pb-10 border-b border-border">
-        <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">Студентам</h1>
-        <p class="text-[1rem] text-text-secondary leading-relaxed max-w-[520px]">
-          Розклад, навчальні системи, бібліотека, гуртожитки та інші ресурси для студентів ХНУРЕ.
-        </p>
+      <div class="pb-10 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <h1 class="text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight mb-4">Студентам</h1>
+          <p class="text-[1rem] text-text-secondary leading-relaxed max-w-[580px]">
+            Розклад, дистанційне навчання, бібліотека, відкритий репозиторій ElAr, гуртожитки та стипендії в одному навігаційному центрі.
+          </p>
+        </div>
+
+        <a href="/ecosystem" class="inline-flex items-center gap-2 px-4 py-2.5 bg-nure-blue text-white text-[0.84rem] font-semibold rounded-md hover:bg-nure-blue-hover transition-colors shrink-0">
+          Єдина екосистема ХНУРЕ (всі сервіси) →
+        </a>
       </div>
 
       <section class="py-10 border-b border-border">
-        <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Швидкий доступ</div>
-        <h2 class="text-[1.35rem] font-bold tracking-tight mb-6">Основні сервіси</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Усе на долоні</div>
+            <h2 class="text-[1.35rem] font-bold tracking-tight">Основні сервіси</h2>
+          </div>
+          <a href="/ecosystem" class="font-mono text-[0.74rem] text-nure-blue hover:underline">Дивитися всі рівні екосистеми →</a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {quickLinks.map(link => (
-            <a href={link.url} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}
-              class="group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative">
-              <h3 class="text-[0.95rem] font-semibold mb-1">{link.title}</h3>
+            <a
+              href={link.url}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener' : undefined}
+              class="group border border-border rounded-lg p-5 hover:border-nure-blue hover:-translate-y-0.5 transition-all relative"
+            >
+              <div class="font-mono text-[0.6rem] text-nure-blue uppercase tracking-wider mb-1.5">{link.badge}</div>
+              <h3 class="text-[0.96rem] font-semibold mb-1 pr-6">{link.title}</h3>
               <p class="text-[0.82rem] text-text-muted">{link.desc}</p>
               <span class="absolute top-4 right-4 text-text-muted/30 group-hover:text-nure-blue transition-colors">{link.external ? '↗' : '→'}</span>
             </a>
@@ -59,7 +78,7 @@ const services = [
             <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Бібліотека</div>
             <h2 class="text-[1.35rem] font-bold tracking-tight mb-4">Наукова бібліотека ХНУРЕ</h2>
             <p class="text-[0.9rem] text-text-secondary leading-relaxed mb-3">
-              Фонд понад 500 000 примірників. Електронний каталог, доступ до міжнародних баз даних IEEE Xplore, Scopus, Web of Science. Читальні зали з Wi-Fi.
+              Фонд понад 500 000 примірників. Електронний каталог <a href="https://lib.nure.ua/" target="_blank" rel="noopener" class="text-nure-blue hover:underline">lib.nure.ua ↗</a>, доступ до міжнародних баз даних IEEE Xplore, Scopus, Web of Science. Читальні зали з Wi-Fi.
             </p>
             <div class="space-y-1.5 text-[0.85rem] text-text-secondary">
               <p>Корпус Б, 1-й поверх</p>
@@ -71,7 +90,7 @@ const services = [
             <div class="font-mono text-[0.68rem] text-nure-blue tracking-[0.15em] uppercase mb-1.5">Мобільність</div>
             <h2 class="text-[1.35rem] font-bold tracking-tight mb-4">Erasmus+ та обмінні програми</h2>
             <p class="text-[0.9rem] text-text-secondary leading-relaxed mb-3">
-              ХНУРЕ має партнерства з університетами Європи в рамках програми Erasmus+. Студенти можуть провести семестр або рік навчання за кордоном з фінансуванням.
+              ХНУРЕ має партнерства з університетами Європи в рамках програми Erasmus+. Студенти можуть провести семестр або рік навчання за кордоном з фінансуванням (<a href="https://i.nure.ua/" target="_blank" rel="noopener" class="text-nure-blue hover:underline">i.nure.ua ↗</a>).
             </p>
             <div class="space-y-1.5 text-[0.85rem] text-text-secondary">
               <p>Міжнародний відділ · Корпус А, кім. 321</p>

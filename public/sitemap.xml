@@ -6,34 +6,69 @@
   </url>
   <url><loc>https://nure-site.vercel.app/en/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://nure-site.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nure-site.vercel.app/ecosystem</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://nure-site.vercel.app/applicants</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://nure-site.vercel.app/students</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nure-site.vercel.app/science</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://nure-site.vercel.app/news</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://nure-site.vercel.app/contacts</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties/kn</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties/ki</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties/ikm</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties/kb</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties/am</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://nure-site.vercel.app/faculties/eb</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/121</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/122</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/123</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/124</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/125</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/126</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/141</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/151</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/163</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/171</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/172</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/applicants/specialties/186</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nure-site.vercel.app/news/nure-qs-europe-2026</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nure-site.vercel.app/news/the-natural-sciences</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nure-site.vercel.app/news/scopus-journal</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://nure-site.vercel.app/campus</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/campus</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://nure-site.vercel.app/events</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://nure-site.vercel.app/schedule</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://nure-site.vercel.app/faculties</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/kn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/kiit</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/akits</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/itm</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/kb</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/irtm</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/faculties/nnilbi</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <url><loc>https://nure-site.vercel.app/departments/pi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/ai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/ius</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/kmit</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/eom</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/apot</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/ist</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/mst</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/kitarbi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/peea</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/phys</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/inf</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/pm</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/ek</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/sgn</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/bit</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/iki</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/imi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/ivt</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/mires</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/irtzi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/meepp</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/fl</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/bmi</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/foet</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/departments/fvs</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F2</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F3</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F6</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F7</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F5</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/G5</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/G7</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/G20</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/G22</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F4</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/F1</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/C1</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/G6</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/applicants/specialties/E6</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <url><loc>https://nure-site.vercel.app/news/nure-qs-europe-2026</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/news/the-natural-sciences</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/news/scopus-journal</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nure-site.vercel.app/news/education-career-kremenchuk</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
 </urlset>
